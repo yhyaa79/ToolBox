@@ -374,14 +374,11 @@ async function runCompute() {
 function renderResult(outputs, tool) {
   const container = document.getElementById("tool-result");
   container.innerHTML = "";
-
   const outputSpecs = tool.outputs || [];
-
   for (const spec of outputSpecs) {
     const val = outputs?.[spec.name];
     const card = document.createElement("div");
     card.className = "result-card";
-
     const label = document.createElement("div");
     label.className = "result-label";
     label.textContent = spec.label + (spec.unit ? ` (${spec.unit})` : "");
@@ -395,7 +392,6 @@ function renderResult(outputs, tool) {
       dl.className = "btn btn-primary";
       dl.textContent = "دانلود نتیجه";
       card.appendChild(dl);
-      // Cleanup after 60s
       setTimeout(() => URL.revokeObjectURL(url), 60000);
     } else if (typeof val === "string" || typeof val === "number") {
       const pre = document.createElement("pre");
@@ -403,23 +399,40 @@ function renderResult(outputs, tool) {
       pre.textContent = String(val);
       card.appendChild(pre);
 
+      const btnRow = document.createElement("div");
+      btnRow.style.display = "flex";
+      btnRow.style.gap = "8px";
+
       const copy = document.createElement("button");
       copy.type = "button";
       copy.className = "btn btn-small";
       copy.textContent = "کپی";
       copy.addEventListener("click", () => ui.copyToClipboard(String(val)));
-      card.appendChild(copy);
+      btnRow.appendChild(copy);
+
+      const dl = document.createElement("button");
+      dl.type = "button";
+      dl.className = "btn btn-small";
+      dl.textContent = "دانلود";
+      dl.addEventListener("click", () => {
+        const blob = new Blob([String(val)], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${spec.name}.txt`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+      });
+      btnRow.appendChild(dl);
+      card.appendChild(btnRow);
     } else if (val !== undefined && val !== null) {
       const pre = document.createElement("pre");
       pre.className = "result-value";
       pre.textContent = JSON.stringify(val, null, 2);
       card.appendChild(pre);
     }
-
     container.appendChild(card);
   }
-
-  // "Continue with this output" button
   const chainBtn = document.createElement("button");
   chainBtn.type = "button";
   chainBtn.className = "btn";
@@ -427,6 +440,7 @@ function renderResult(outputs, tool) {
   chainBtn.addEventListener("click", openChainPicker);
   container.appendChild(chainBtn);
 }
+
 
 function extForBlob(blob) {
   const map = {

@@ -1,3 +1,2 @@
-from django.db import models
-
-# Create your models here.
+# path: text_tools/models.py
+"""No models. All text processing is client-side."""
