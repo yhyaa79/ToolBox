@@ -1,3 +1,2 @@
-from django.db import models
-
-# Create your models here.
+# path: calculator/models.py
+"""No models. All computation is client-side."""

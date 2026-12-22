@@ -2,15 +2,352 @@
   "version": 1,
   "tools": [
     {
+      "id": "calculator.basic.percentage",
+      "slug": "percentage-calculator",
+      "title": "ماشین‌حساب درصد",
+      "description": "X% از Y، X چند درصد از Y است، افزایش و کاهش درصدی",
+      "category": "calculator/basic",
+      "tags": [
+        "درصد",
+        "درصدگیری",
+        "افزایش",
+        "کاهش"
+      ],
+      "module": "js/tools/calc/basic/percentage.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "number",
+        "text"
+      ],
+      "icon": "percent"
+    },
+    {
+      "id": "calculator.basic.scientific",
+      "slug": "scientific-calculator",
+      "title": "ماشین‌حساب علمی",
+      "description": "جمع، ضرب، توان (^)، ریشه (sqrt)، مثلثات (sin/cos/tan)، لگاریتم (log/ln)، ثابت‌ها (pi/e)",
+      "category": "calculator/basic",
+      "tags": [
+        "ماشین‌حساب",
+        "علمی",
+        "ریاضی",
+        "مثلثات"
+      ],
+      "module": "js/tools/calc/basic/scientific.js",
+      "acceptsChain": [
+        "text",
+        "number"
+      ],
+      "producesChain": [
+        "number"
+      ],
+      "icon": "calculator"
+    },
+    {
+      "id": "calculator.crypto.dca",
+      "slug": "dca-calculator",
+      "title": "میانگین هزینه خرید (DCA)",
+      "description": "محاسبه میانگین قیمت خرید از چند خرید. فقط جنبه راهنما دارد.",
+      "category": "calculator/crypto",
+      "tags": [
+        "DCA",
+        "میانگین",
+        "خرید پله‌ای",
+        "کریپتو"
+      ],
+      "module": "js/tools/calc/crypto/dca.js",
+      "acceptsChain": [],
+      "producesChain": [
+        "number"
+      ],
+      "icon": "layers"
+    },
+    {
+      "id": "calculator.crypto.mining_profit",
+      "slug": "mining-profit-calculator",
+      "title": "سود تقریبی ماینینگ",
+      "description": "سود تقریبی ماینینگ بر اساس هش‌ریت، مصرف برق و پاداش. بدون API. فقط جنبه راهنما دارد.",
+      "category": "calculator/crypto",
+      "tags": [
+        "ماینینگ",
+        "هش‌ریت",
+        "برق",
+        "کریپتو"
+      ],
+      "module": "js/tools/calc/crypto/mining_profit.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "number"
+      ],
+      "icon": "cpu"
+    },
+    {
+      "id": "calculator.crypto.profit_loss",
+      "slug": "profit-loss-calculator",
+      "title": "سود و ضرر معامله",
+      "description": "محاسبه سود/ضرر با قیمت خرید و فروش و کارمزد. فقط جنبه راهنما دارد.",
+      "category": "calculator/crypto",
+      "tags": [
+        "سود",
+        "ضرر",
+        "معامله",
+        "کریپتو"
+      ],
+      "module": "js/tools/calc/crypto/profit_loss.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "number"
+      ],
+      "icon": "activity"
+    },
+    {
+      "id": "calculator.date.age",
+      "slug": "age-calculator",
+      "title": "محاسبه سن",
+      "description": "محاسبه سن دقیق از تاریخ تولد",
+      "category": "calculator/date",
+      "tags": [
+        "سن",
+        "تاریخ تولد",
+        "سالگرد"
+      ],
+      "module": "js/tools/calc/date/age.js",
+      "acceptsChain": [],
+      "producesChain": [
+        "number"
+      ],
+      "icon": "cake"
+    },
+    {
+      "id": "calculator.date.date_diff",
+      "slug": "date-diff-calculator",
+      "title": "فاصله بین دو تاریخ",
+      "description": "محاسبه فاصله بین دو تاریخ با نمایش شمسی و میلادی",
+      "category": "calculator/date",
+      "tags": [
+        "تاریخ",
+        "فاصله",
+        "شمسی",
+        "میلادی"
+      ],
+      "module": "js/tools/calc/date/date_diff.js",
+      "acceptsChain": [],
+      "producesChain": [
+        "number"
+      ],
+      "icon": "calendar"
+    },
+    {
+      "id": "calculator.finance.compound_interest",
+      "slug": "compound-interest-calculator",
+      "title": "سود مرکب",
+      "description": "محاسبه ارزش نهایی سرمایه با سود مرکب. فقط جنبه راهنما دارد.",
+      "category": "calculator/finance",
+      "tags": [
+        "سود مرکب",
+        "سرمایه‌گذاری",
+        "بهره"
+      ],
+      "module": "js/tools/calc/finance/compound_interest.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "number"
+      ],
+      "icon": "trending-up"
+    },
+    {
+      "id": "calculator.finance.inflation",
+      "slug": "inflation-calculator",
+      "title": "ماشین‌حساب تورم",
+      "description": "ارزش پول در آینده با نرخ تورم. فقط جنبه راهنما دارد.",
+      "category": "calculator/finance",
+      "tags": [
+        "تورم",
+        "ارزش پول",
+        "قدرت خرید"
+      ],
+      "module": "js/tools/calc/finance/inflation.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "number"
+      ],
+      "icon": "trending-down"
+    },
+    {
+      "id": "calculator.finance.loan",
+      "slug": "loan-calculator",
+      "title": "ماشین‌حساب قسط وام",
+      "description": "محاسبه قسط ماهانه، مجموع پرداخت و سود وام. فقط جنبه راهنما دارد.",
+      "category": "calculator/finance",
+      "tags": [
+        "وام",
+        "قسط",
+        "سود",
+        "بانک"
+      ],
+      "module": "js/tools/calc/finance/loan.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "number"
+      ],
+      "icon": "bank"
+    },
+    {
+      "id": "calculator.finance.roi",
+      "slug": "roi-calculator",
+      "title": "بازده سرمایه‌گذاری (ROI)",
+      "description": "محاسبه درصد بازده سرمایه‌گذاری. فقط جنبه راهنما دارد.",
+      "category": "calculator/finance",
+      "tags": [
+        "ROI",
+        "بازده",
+        "سرمایه‌گذاری"
+      ],
+      "module": "js/tools/calc/finance/roi.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "number"
+      ],
+      "icon": "chart"
+    },
+    {
+      "id": "calculator.health.bmi",
+      "slug": "bmi-calculator",
+      "title": "شاخص توده بدنی (BMI)",
+      "description": "محاسبه BMI با واحد متریک یا امپریال. فقط جنبه راهنما دارد.",
+      "category": "calculator/health",
+      "tags": [
+        "BMI",
+        "سلامت",
+        "وزن",
+        "قد"
+      ],
+      "module": "js/tools/calc/health/bmi.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "number"
+      ],
+      "icon": "heart"
+    },
+    {
+      "id": "calculator.health.calorie",
+      "slug": "calorie-calculator",
+      "title": "کالری روزانه",
+      "description": "کالری تقریبی روزانه (Mifflin-St Jeor). فقط جنبه راهنما دارد.",
+      "category": "calculator/health",
+      "tags": [
+        "کالری",
+        "BMR",
+        "TDEE",
+        "تغذیه"
+      ],
+      "module": "js/tools/calc/health/calorie.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "number"
+      ],
+      "icon": "flame"
+    },
+    {
+      "id": "calculator.math.factors",
+      "slug": "factors-calculator",
+      "title": "عوامل عدد",
+      "description": "فهرست عوامل، مجموع عوامل و تشخیص عدد اول",
+      "category": "calculator/math",
+      "tags": [
+        "عوامل",
+        "تجزیه",
+        "عدد اول"
+      ],
+      "module": "js/tools/calc/math/factors.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "number",
+        "text"
+      ],
+      "icon": "list"
+    },
+    {
+      "id": "calculator.math.gcd_lcm",
+      "slug": "gcd-lcm-calculator",
+      "title": "بزرگ‌ترین مقسوم‌علیه و کوچک‌ترین مضرب",
+      "description": "محاسبه GCD و LCM دو عدد صحیح",
+      "category": "calculator/math",
+      "tags": [
+        "GCD",
+        "LCM",
+        "مقسوم‌علیه",
+        "مضرب"
+      ],
+      "module": "js/tools/calc/math/gcd_lcm.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "number"
+      ],
+      "icon": "divide"
+    },
+    {
+      "id": "calculator.math.number_base",
+      "slug": "number-base-converter",
+      "title": "تبدیل مبنا (۲، ۸، ۱۰، ۱۶)",
+      "description": "تبدیل اعداد بین مبناهای باینری، اکتال، اعشاری و هگزادسیمال",
+      "category": "calculator/math",
+      "tags": [
+        "مبنا",
+        "باینری",
+        "هگز",
+        "اکتال"
+      ],
+      "module": "js/tools/calc/math/number_base.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ],
+      "icon": "hash"
+    },
+    {
       "id": "unit.length.cm_to_m",
       "slug": "cm-to-m",
       "title": "سانتی‌متر به متر",
       "description": "تبدیل طول از سانتی‌متر به متر",
       "category": "unit/length",
-      "tags": ["طول", "سانتی‌متر", "متر", "واحد"],
+      "tags": [
+        "طول",
+        "سانتی‌متر",
+        "متر",
+        "واحد"
+      ],
       "module": "js/tools/unit/length/cm_to_m.js",
-      "acceptsChain": ["number"],
-      "producesChain": ["number"],
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "number"
+      ],
       "icon": "ruler"
     },
     {
@@ -19,10 +356,19 @@
       "title": "متر به سانتی‌متر",
       "description": "تبدیل طول از متر به سانتی‌متر",
       "category": "unit/length",
-      "tags": ["طول", "متر", "سانتی‌متر", "واحد"],
+      "tags": [
+        "طول",
+        "متر",
+        "سانتی‌متر",
+        "واحد"
+      ],
       "module": "js/tools/unit/length/m_to_cm.js",
-      "acceptsChain": ["number"],
-      "producesChain": ["number"],
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "number"
+      ],
       "icon": "ruler"
     }
   ]
