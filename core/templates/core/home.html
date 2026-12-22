@@ -1,0 +1,39 @@
+<!-- path: core/templates/core/home.html -->
+{% extends "core/base.html" %}
+{% load static fa %}
+
+{% block title %}جعبه‌ابزار آنلاین — تبدیل سریع در مرورگر{% endblock %}
+{% block page %}home{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>جعبه‌ابزار آنلاین</h1>
+  <p class="hero-sub">
+    تبدیل‌ها همه در مرورگر شما انجام می‌شود؛ فایل شما آپلود نمی‌شود.
+  </p>
+</section>
+
+<section class="home-controls">
+  <div class="search-wrap">
+    <input type="search" id="home-search" class="search-input"
+           placeholder="جستجو در ابزارها… (مثلاً: متر، pdf، عکس)"
+           aria-label="جستجو در ابزارها">
+  </div>
+  <div id="category-filters" class="chip-row" role="tablist" aria-label="فیلتر دسته"></div>
+  <div id="tool-count" class="tool-count" aria-live="polite"></div>
+</section>
+
+<section id="tool-list" class="tool-grid" aria-live="polite">
+  <!-- populated by JS from manifest -->
+</section>
+
+<section class="ad-slot ad-slot-mid" data-ad-slot="mid" aria-hidden="true"></section>
+
+<script type="application/json" id="home-data">
+{"categories": {{ categories|length }}, "tools": {{ tools|length }}}
+</script>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{% static 'js/core/app.js' %}"></script>
+{% endblock %}

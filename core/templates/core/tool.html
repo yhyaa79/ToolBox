@@ -1,0 +1,35 @@
+<!-- path: core/templates/core/tool.html -->
+{% extends "core/base.html" %}
+{% load static fa %}
+
+{% block title %}{{ tool.title }} | جعبه‌ابزار{% endblock %}
+{% block page %}tool{% endblock %}
+{% block body_attrs %}data-tool-slug="{{ tool.slug }}"{% endblock %}
+
+{% block content %}
+<div class="tool-header">
+  <div class="tool-header-row">
+    <h1 id="tool-title">{{ tool.title }}</h1>
+    <label class="ephemeral-switch" title="در این حالت تاریخچه ذخیره نمی‌شود">
+      <input type="checkbox" id="ephemeral-toggle">
+      <span>حالت خصوصی</span>
+    </label>
+  </div>
+  <p id="tool-description" class="tool-desc">{{ tool.description }}</p>
+</div>
+
+<div id="chain-bar" class="chain-bar" hidden></div>
+
+<section id="tool-container" class="tool-pane">
+  <form id="tool-form" class="tool-form" novalidate>
+    <!-- built dynamically from tool.inputs -->
+  </form>
+  <div id="tool-result" class="tool-result" aria-live="polite"></div>
+</section>
+
+<section class="ad-slot ad-slot-bottom" data-ad-slot="bottom" aria-hidden="true"></section>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{% static 'js/core/app.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,19 @@
+# path: core/urls.py
+from django.urls import path
+
+from . import views, views_api
+
+urlpatterns = [
+    path("", views.home, name="home"),
+    path("tool/<slug:slug>/", views.tool_page, name="tool_page"),
+    path("privacy/", views.privacy, name="privacy"),
+
+    path("api/history/", views_api.history_collection, name="api_history_collection"),
+    path("api/history/bulk-merge/", views_api.history_bulk_merge, name="api_history_bulk_merge"),
+    path("api/history/<int:pk>/", views_api.history_delete, name="api_history_delete"),
+
+    path("api/auth/me/", views_api.auth_me, name="api_auth_me"),
+    path("api/auth/register/", views_api.auth_register, name="api_auth_register"),
+    path("api/auth/login/", views_api.auth_login, name="api_auth_login"),
+    path("api/auth/logout/", views_api.auth_logout, name="api_auth_logout"),
+]

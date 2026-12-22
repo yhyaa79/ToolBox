@@ -1,0 +1,55 @@
+<!-- path: core/templates/core/base.html -->
+{% load static %}<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>{% block title %}جعبه‌ابزار آنلاین{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body data-page="{% block page %}{{ page|default:'' }}{% endblock %}"
+      {% block body_attrs %}{% endblock %}>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">◆</span>
+        <span class="brand-text">جعبه‌ابزار</span>
+      </a>
+      <nav class="header-nav" aria-label="ناوبری اصلی">
+        <button type="button" class="btn btn-ghost" id="header-history-btn"
+                title="تاریخچه">تاریخچه</button>
+        <button type="button" class="btn btn-ghost" id="header-login-btn"
+                title="ورود">ورود</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Ad slot reserved (loads lazily, never inside processing/results area) -->
+  <div class="ad-slot ad-slot-top" data-ad-slot="top" aria-hidden="true"></div>
+
+  <main class="site-main container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>پردازش محلی — هیچ بایتی از فایل شما از مرورگر خارج نمی‌شود.</span>
+      <a href="/privacy/">حریم خصوصی</a>
+    </div>
+  </footer>
+
+  <!-- Privacy indicator (rendered by netmonitor.js) -->
+  <div id="privacy-indicator" class="privacy-indicator" role="status" aria-live="polite"></div>
+
+  <!-- Privacy modal container -->
+  <div id="modal-root"></div>
+
+  <!-- Toast container -->
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

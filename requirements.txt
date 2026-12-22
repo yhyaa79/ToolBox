@@ -1,0 +1,4 @@
+# path: requirements.txt
+Django>=5.0,<5.2
+python-dotenv>=1.0
+whitenoise>=6.6

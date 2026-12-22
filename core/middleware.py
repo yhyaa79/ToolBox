@@ -1,0 +1,36 @@
+# path: core/middleware.py
+"""Security headers middleware.
+
+CSP policy: all scripts must be external files (no inline <script> execution).
+Inline JSON data uses <script type="application/json"> which is not executable
+and does not require CSP nonce.
+"""
+import secrets
+
+
+class SecurityHeadersMiddleware:
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        request.csp_nonce = secrets.token_urlsafe(16)
+        response = self.get_response(request)
+        csp = (
+            "default-src 'self'; "
+            "script-src 'self'; "
+            "style-src 'self' 'unsafe-inline'; "
+            "img-src 'self' data: blob:; "
+            "font-src 'self'; "
+            "connect-src 'self'; "
+            "media-src 'self' blob:; "
+            "worker-src 'self' blob:; "
+            "frame-ancestors 'none'; "
+            "base-uri 'self'; "
+            "form-action 'self'"
+        )
+        response["Content-Security-Policy"] = csp
+        response["Referrer-Policy"] = "no-referrer"
+        response["X-Content-Type-Options"] = "nosniff"
+        response["X-Frame-Options"] = "DENY"
+        response["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
+        return response

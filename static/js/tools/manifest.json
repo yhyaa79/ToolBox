@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "tools": [
+    {
+      "id": "unit.length.cm_to_m",
+      "slug": "cm-to-m",
+      "title": "سانتی‌متر به متر",
+      "description": "تبدیل طول از سانتی‌متر به متر",
+      "category": "unit/length",
+      "tags": ["طول", "سانتی‌متر", "متر", "واحد"],
+      "module": "js/tools/unit/length/cm_to_m.js",
+      "acceptsChain": ["number"],
+      "producesChain": ["number"],
+      "icon": "ruler"
+    },
+    {
+      "id": "unit.length.m_to_cm",
+      "slug": "m-to-cm",
+      "title": "متر به سانتی‌متر",
+      "description": "تبدیل طول از متر به سانتی‌متر",
+      "category": "unit/length",
+      "tags": ["طول", "متر", "سانتی‌متر", "واحد"],
+      "module": "js/tools/unit/length/m_to_cm.js",
+      "acceptsChain": ["number"],
+      "producesChain": ["number"],
+      "icon": "ruler"
+    }
+  ]
+}
