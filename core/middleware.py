@@ -17,11 +17,11 @@ class SecurityHeadersMiddleware:
         response = self.get_response(request)
         csp = (
             "default-src 'self'; "
-            "script-src 'self'; "
+            "script-src 'self' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; "
             "style-src 'self' 'unsafe-inline'; "
             "img-src 'self' data: blob:; "
             "font-src 'self'; "
-            "connect-src 'self'; "
+            "connect-src 'self' blob: https://cdn.jsdelivr.net; "
             "media-src 'self' blob:; "
             "worker-src 'self' blob:; "
             "frame-ancestors 'none'; "

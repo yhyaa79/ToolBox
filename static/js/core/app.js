@@ -206,7 +206,9 @@ function buildInputRow(spec) {
     dz.className = "dropzone";
     const text = document.createElement("div");
     text.className = "dropzone-text";
-    text.textContent = "فایل را اینجا رها کنید یا کلیک کنید";
+    text.textContent = spec.multiple
+      ? "فایل‌ها را اینجا رها کنید یا کلیک کنید"
+      : "فایل را اینجا رها کنید یا کلیک کنید";
     dz.appendChild(text);
     const input = document.createElement("input");
     input.type = "file";
@@ -214,6 +216,7 @@ function buildInputRow(spec) {
     input.name = spec.name;
     if (spec.accept) input.accept = spec.accept;
     if (spec.required) input.required = true;
+    if (spec.multiple) input.multiple = true;
     dz.appendChild(input);
     row.appendChild(dz);
     attachDropzone(dz, input, text);
@@ -329,7 +332,7 @@ async function runCompute() {
     if (!el) continue;
     let value;
     if (spec.type === "file") {
-      value = el.files[0] || null;
+      value = spec.multiple ? Array.from(el.files) : (el.files[0] || null);
     } else if (spec.type === "checkbox") {
       value = el.checked;
     } else if (spec.type === "number") {
@@ -565,24 +568,54 @@ async function goToNextTool(nextSlug) {
   chain.push({ slug: data.tool.slug, title: data.tool.title });
 
   const outputs = data.currentOutputs || {};
+  let blobToStore = null;
   let scalarVal = null;
-  let blobKey = null;
 
+  // Prefer explicit "zip" output for chain (single artifact for multi-file results)
   for (const spec of data.tool.outputs || []) {
     const v = outputs[spec.name];
-    if (v instanceof Blob || v instanceof File) {
-      blobKey = "chain_" + Date.now().toString(36) + "_" +
-        Math.random().toString(36).slice(2, 8);
-      try {
-        await storeBlob(blobKey, v);
-      } catch (e) {
-        console.error("blob store failed:", e);
-        blobKey = null;
-      }
+    if (spec.name === "zip" && (v instanceof Blob || v instanceof File)) {
+      blobToStore = v;
       break;
     }
-    if (scalarVal === null && (typeof v === "string" || typeof v === "number")) {
-      scalarVal = v;
+  }
+  if (!blobToStore) {
+    for (const spec of data.tool.outputs || []) {
+      const v = outputs[spec.name];
+      if ((v instanceof Blob || v instanceof File) && spec.name !== "files") {
+        blobToStore = v;
+        break;
+      }
+    }
+  }
+  if (!blobToStore) {
+    for (const spec of data.tool.outputs || []) {
+      const v = outputs[spec.name];
+      if (Array.isArray(v) && v.length > 0 && (v[0] instanceof Blob || v[0] instanceof File)) {
+        blobToStore = v[0];
+        break;
+      }
+    }
+  }
+  if (!blobToStore) {
+    for (const spec of data.tool.outputs || []) {
+      const v = outputs[spec.name];
+      if (typeof v === "string" || typeof v === "number") {
+        scalarVal = v;
+        break;
+      }
+    }
+  }
+
+  let blobKey = null;
+  if (blobToStore) {
+    blobKey = "chain_" + Date.now().toString(36) + "_" +
+      Math.random().toString(36).slice(2, 8);
+    try {
+      await storeBlob(blobKey, blobToStore);
+    } catch (e) {
+      console.error("blob store failed:", e);
+      blobKey = null;
     }
   }
 
@@ -836,12 +869,31 @@ async function runSelfTests(tool) {
   for (const [i, ex] of (tool.examples || []).entries()) {
     const li = document.createElement("li");
     try {
-      const out = await tool.compute(ex.inputs, {});
-      const ok = deepEqual(out, ex.expect);
-      li.className = ok ? "pass" : "fail";
-      li.textContent = `مثال ${i + 1}: ${ok ? "✓ موفق" : "✗ ناموفق"}`;
-      if (!ok) {
-        li.textContent += ` (انتظار: ${JSON.stringify(ex.expect)} / دریافت: ${JSON.stringify(out)})`;
+      if (ex.test === "buildArgs" && typeof tool.buildArgs === "function") {
+        const args = tool.buildArgs("input", "output", ex.inputs || {});
+        const ok = JSON.stringify(args) === JSON.stringify(ex.expect);
+        li.className = ok ? "pass" : "fail";
+        li.textContent = `مثال ${i + 1}: buildArgs ${ok ? "✓ موفق" : "✗ ناموفق"}`;
+        if (!ok) {
+          li.textContent += ` (انتظار: ${JSON.stringify(ex.expect)} / دریافت: ${JSON.stringify(args)})`;
+        }
+      } else {
+        const actualInputs = typeof ex.inputs === "function" ? ex.inputs() : ex.inputs;
+        const out = await tool.compute(actualInputs, {});
+        let ok;
+        if (typeof ex.validate === "function") {
+          ok = await ex.validate(out);
+          li.className = ok ? "pass" : "fail";
+          li.textContent = `مثال ${i + 1}: ${ok ? "✓ موفق" : "✗ ناموفق"}`;
+          if (!ok) li.textContent += ` (خروجی: ${JSON.stringify(out).slice(0, 200)})`;
+        } else {
+          ok = deepEqual(out, ex.expect);
+          li.className = ok ? "pass" : "fail";
+          li.textContent = `مثال ${i + 1}: ${ok ? "✓ موفق" : "✗ ناموفق"}`;
+          if (!ok) {
+            li.textContent += ` (انتظار: ${JSON.stringify(ex.expect).slice(0, 150)} / دریافت: ${JSON.stringify(out).slice(0, 150)})`;
+          }
+        }
       }
     } catch (err) {
       li.className = "fail";
