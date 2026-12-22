@@ -564,21 +564,32 @@ async function goToNextTool(nextSlug) {
   if (!data.tool) return;
   chain.push({ slug: data.tool.slug, title: data.tool.title });
 
-  // Build URL param for next tool with the first scalar output value
   const outputs = data.currentOutputs || {};
   let scalarVal = null;
+  let blobKey = null;
+
   for (const spec of data.tool.outputs || []) {
     const v = outputs[spec.name];
-    if (typeof v === "string" || typeof v === "number") {
-      scalarVal = v;
+    if (v instanceof Blob || v instanceof File) {
+      blobKey = "chain_" + Date.now().toString(36) + "_" +
+        Math.random().toString(36).slice(2, 8);
+      try {
+        await storeBlob(blobKey, v);
+      } catch (e) {
+        console.error("blob store failed:", e);
+        blobKey = null;
+      }
       break;
+    }
+    if (scalarVal === null && (typeof v === "string" || typeof v === "number")) {
+      scalarVal = v;
     }
   }
 
   const params = new URLSearchParams();
   params.set("from", data.tool.slug);
   if (scalarVal !== null) params.set("v", String(scalarVal));
-
+  if (blobKey) params.set("bf", blobKey);
   window.location.href = `/tool/${encodeURIComponent(nextSlug)}/?${params.toString()}`;
 }
 
