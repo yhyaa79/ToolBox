@@ -1,9 +1,11 @@
 # path: core/middleware.py
 """Security headers middleware.
 
-CSP policy: all scripts must be external files (no inline <script> execution).
-Inline JSON data uses <script type="application/json"> which is not executable
-and does not require CSP nonce.
+CSP policy allows:
+  - 'self' for our own scripts/styles
+  - 'wasm-unsafe-eval' for FFmpeg.wasm, HEIC WASM
+  - blob: for dynamically-loaded workers (pdf.js worker, FFmpeg worker)
+  - https://cdn.jsdelivr.net for lazy-loaded CDN libraries
 """
 import secrets
 

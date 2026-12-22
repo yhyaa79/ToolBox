@@ -330,6 +330,2201 @@
       "icon": "hash"
     },
     {
+      "id": "file_converter.archive.tar_extract",
+      "slug": "tar-extract",
+      "title": "استخراج TAR",
+      "description": "استخراج فایل‌های tar / tar.gz (با fflate)",
+      "category": "file_converter/archive",
+      "tags": [
+        "tar",
+        "استخراج",
+        "آرشیو"
+      ],
+      "module": "js/tools/file/archive/tar_extract.js",
+      "acceptsChain": [
+        "application/x-tar",
+        "application/gzip",
+        "file"
+      ],
+      "producesChain": [
+        "file"
+      ],
+      "icon": "archive"
+    },
+    {
+      "id": "file_converter.archive.zip_create",
+      "slug": "zip-create",
+      "title": "ساخت ZIP",
+      "description": "بسته‌بندی چند فایل در ZIP (با fflate از CDN)",
+      "category": "file_converter/archive",
+      "tags": [
+        "zip",
+        "بسته",
+        "آرشیو"
+      ],
+      "module": "js/tools/file/archive/zip_create.js",
+      "acceptsChain": [
+        "file"
+      ],
+      "producesChain": [
+        "application/zip",
+        "file"
+      ],
+      "icon": "archive"
+    },
+    {
+      "id": "file_converter.archive.zip_extract",
+      "slug": "zip-extract",
+      "title": "استخراج ZIP",
+      "description": "استخراج فایل‌های ZIP در مرورگر (با fflate)",
+      "category": "file_converter/archive",
+      "tags": [
+        "zip",
+        "استخراج",
+        "آرشیو"
+      ],
+      "module": "js/tools/file/archive/zip_extract.js",
+      "acceptsChain": [
+        "application/zip",
+        "file"
+      ],
+      "producesChain": [
+        "file"
+      ],
+      "icon": "archive"
+    },
+    {
+      "id": "file_converter.data.csv_to_json",
+      "slug": "csv-file-to-json",
+      "title": "CSV به JSON",
+      "description": "تبدیل فایل CSV به JSON (خروجی فایل)",
+      "category": "file_converter/data",
+      "tags": [
+        "csv",
+        "json",
+        "تبدیل"
+      ],
+      "module": "js/tools/file/data/csv_to_json.js",
+      "acceptsChain": [
+        "text/csv",
+        "text/plain",
+        "file"
+      ],
+      "producesChain": [
+        "application/json",
+        "json",
+        "file"
+      ],
+      "icon": "table"
+    },
+    {
+      "id": "file_converter.data.csv_to_tsv",
+      "slug": "csv-to-tsv",
+      "title": "CSV به TSV",
+      "description": "تبدیل CSV به TSV",
+      "category": "file_converter/data",
+      "tags": [
+        "csv",
+        "tsv",
+        "تبدیل"
+      ],
+      "module": "js/tools/file/data/csv_to_tsv.js",
+      "acceptsChain": [
+        "text/csv",
+        "text/plain",
+        "file"
+      ],
+      "producesChain": [
+        "text/tab-separated-values",
+        "file"
+      ],
+      "icon": "table"
+    },
+    {
+      "id": "file_converter.data.csv_to_xlsx",
+      "slug": "csv-to-xlsx",
+      "title": "CSV به XLSX",
+      "description": "تبدیل CSV به اکسل (با SheetJS از CDN)",
+      "category": "file_converter/data",
+      "tags": [
+        "csv",
+        "xlsx",
+        "اکسل"
+      ],
+      "module": "js/tools/file/data/csv_to_xlsx.js",
+      "acceptsChain": [
+        "text/csv",
+        "text/plain",
+        "file"
+      ],
+      "producesChain": [
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "file"
+      ],
+      "icon": "grid"
+    },
+    {
+      "id": "file_converter.data.json_to_csv",
+      "slug": "json-file-to-csv",
+      "title": "JSON به CSV",
+      "description": "تبدیل فایل JSON (آرایه اشیاء) به CSV",
+      "category": "file_converter/data",
+      "tags": [
+        "json",
+        "csv",
+        "تبدیل"
+      ],
+      "module": "js/tools/file/data/json_to_csv.js",
+      "acceptsChain": [
+        "application/json",
+        "text/plain",
+        "file"
+      ],
+      "producesChain": [
+        "text/csv",
+        "file"
+      ],
+      "icon": "table"
+    },
+    {
+      "id": "file_converter.data.json_to_xml",
+      "slug": "json-to-xml",
+      "title": "JSON به XML",
+      "description": "تبدیل JSON به XML (سازنده محلی)",
+      "category": "file_converter/data",
+      "tags": [
+        "json",
+        "xml",
+        "تبدیل"
+      ],
+      "module": "js/tools/file/data/json_to_xml.js",
+      "acceptsChain": [
+        "application/json",
+        "text/plain",
+        "file"
+      ],
+      "producesChain": [
+        "application/xml",
+        "file"
+      ],
+      "icon": "code"
+    },
+    {
+      "id": "file_converter.data.json_to_yaml",
+      "slug": "json-to-yaml",
+      "title": "JSON به YAML",
+      "description": "تبدیل JSON به YAML (js-yaml از CDN)",
+      "category": "file_converter/data",
+      "tags": [
+        "json",
+        "yaml",
+        "تبدیل"
+      ],
+      "module": "js/tools/file/data/json_to_yaml.js",
+      "acceptsChain": [
+        "application/json",
+        "text/plain",
+        "file"
+      ],
+      "producesChain": [
+        "text/yaml",
+        "file"
+      ],
+      "icon": "code"
+    },
+    {
+      "id": "file_converter.data.tsv_to_csv",
+      "slug": "tsv-to-csv",
+      "title": "TSV به CSV",
+      "description": "تبدیل TSV (جداکننده tab) به CSV",
+      "category": "file_converter/data",
+      "tags": [
+        "tsv",
+        "csv",
+        "تبدیل"
+      ],
+      "module": "js/tools/file/data/tsv_to_csv.js",
+      "acceptsChain": [
+        "text/tab-separated-values",
+        "text/plain",
+        "file"
+      ],
+      "producesChain": [
+        "text/csv",
+        "file"
+      ],
+      "icon": "table"
+    },
+    {
+      "id": "file_converter.data.xlsx_to_csv",
+      "slug": "xlsx-to-csv",
+      "title": "XLSX به CSV",
+      "description": "تبدیل اکسل به CSV (با SheetJS از CDN)",
+      "category": "file_converter/data",
+      "tags": [
+        "xlsx",
+        "csv",
+        "اکسل"
+      ],
+      "module": "js/tools/file/data/xlsx_to_csv.js",
+      "acceptsChain": [
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "file"
+      ],
+      "producesChain": [
+        "text/csv",
+        "file"
+      ],
+      "icon": "grid"
+    },
+    {
+      "id": "file_converter.data.xml_to_json",
+      "slug": "xml-to-json",
+      "title": "XML به JSON",
+      "description": "تبدیل XML به JSON (پارسر محلی با DOMParser)",
+      "category": "file_converter/data",
+      "tags": [
+        "xml",
+        "json",
+        "تبدیل"
+      ],
+      "module": "js/tools/file/data/xml_to_json.js",
+      "acceptsChain": [
+        "application/xml",
+        "text/xml",
+        "text/plain",
+        "file"
+      ],
+      "producesChain": [
+        "application/json",
+        "json",
+        "file"
+      ],
+      "icon": "code"
+    },
+    {
+      "id": "file_converter.data.yaml_to_json",
+      "slug": "yaml-to-json",
+      "title": "YAML به JSON",
+      "description": "تبدیل YAML به JSON (js-yaml از CDN)",
+      "category": "file_converter/data",
+      "tags": [
+        "yaml",
+        "json",
+        "تبدیل"
+      ],
+      "module": "js/tools/file/data/yaml_to_json.js",
+      "acceptsChain": [
+        "text/yaml",
+        "text/plain",
+        "file"
+      ],
+      "producesChain": [
+        "application/json",
+        "json",
+        "file"
+      ],
+      "icon": "code"
+    },
+    {
+      "id": "file_converter.doc.docx_to_text",
+      "slug": "docx-to-text",
+      "title": "DOCX به متن",
+      "description": "استخراج متن از Word (با mammoth.js از CDN)",
+      "category": "file_converter/doc",
+      "tags": [
+        "docx",
+        "word",
+        "متن"
+      ],
+      "module": "js/tools/file/doc/docx_to_text.js",
+      "acceptsChain": [
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "file"
+      ],
+      "producesChain": [
+        "text",
+        "file"
+      ],
+      "icon": "file-text"
+    },
+    {
+      "id": "file_converter.doc.markdown_to_pdf",
+      "slug": "markdown-to-pdf",
+      "title": "Markdown به PDF",
+      "description": "تبدیل مارک‌داون به PDF (رندر HTML→Canvas→PDF؛ فارسی پشتیبانی می‌شود)",
+      "category": "file_converter/doc",
+      "tags": [
+        "markdown",
+        "pdf",
+        "تبدیل"
+      ],
+      "module": "js/tools/file/doc/markdown_to_pdf.js",
+      "acceptsChain": [
+        "text/markdown",
+        "text/plain",
+        "file"
+      ],
+      "producesChain": [
+        "application/pdf",
+        "pdf",
+        "file"
+      ],
+      "icon": "file-text"
+    },
+    {
+      "id": "file_converter.doc.txt_to_pdf",
+      "slug": "txt-to-pdf",
+      "title": "متن به PDF",
+      "description": "تبدیل متن ساده به PDF (رندر Canvas؛ فارسی/RTL پشتیبانی می‌شود)",
+      "category": "file_converter/doc",
+      "tags": [
+        "txt",
+        "pdf",
+        "متن"
+      ],
+      "module": "js/tools/file/doc/txt_to_pdf.js",
+      "acceptsChain": [
+        "text/plain",
+        "file"
+      ],
+      "producesChain": [
+        "application/pdf",
+        "pdf",
+        "file"
+      ],
+      "icon": "file-text"
+    },
+    {
+      "id": "file_converter.pdf.images_to_pdf",
+      "slug": "images-to-pdf",
+      "title": "تصاویر به PDF",
+      "description": "چند تصویر به یک PDF چندصفحه‌ای (با pdf-lib)",
+      "category": "file_converter/pdf",
+      "tags": [
+        "pdf",
+        "تصویر",
+        "چندصفحه"
+      ],
+      "module": "js/tools/file/pdf/images_to_pdf.js",
+      "acceptsChain": [
+        "image/*",
+        "image/png",
+        "image/jpeg",
+        "file"
+      ],
+      "producesChain": [
+        "application/pdf",
+        "pdf",
+        "file"
+      ],
+      "icon": "images"
+    },
+    {
+      "id": "file_converter.pdf.pdf_compress",
+      "slug": "pdf-compress",
+      "title": "فشرده‌سازی PDF",
+      "description": "فشرده‌سازی سبک (بازنویسی) یا شدید (تبدیل به تصویر)",
+      "category": "file_converter/pdf",
+      "tags": [
+        "pdf",
+        "فشرده",
+        "compress"
+      ],
+      "module": "js/tools/file/pdf/pdf_compress.js",
+      "acceptsChain": [
+        "application/pdf",
+        "pdf",
+        "file"
+      ],
+      "producesChain": [
+        "application/pdf",
+        "pdf",
+        "file"
+      ],
+      "icon": "minimize"
+    },
+    {
+      "id": "file_converter.pdf.pdf_info",
+      "slug": "pdf-info",
+      "title": "اطلاعات PDF",
+      "description": "تعداد صفحه، اندازه، متادیتا (با pdf.js)",
+      "category": "file_converter/pdf",
+      "tags": [
+        "pdf",
+        "اطلاعات",
+        "متادیتا"
+      ],
+      "module": "js/tools/file/pdf/pdf_info.js",
+      "acceptsChain": [
+        "application/pdf",
+        "pdf",
+        "file"
+      ],
+      "producesChain": [
+        "text",
+        "number"
+      ],
+      "icon": "info"
+    },
+    {
+      "id": "file_converter.pdf.pdf_merge",
+      "slug": "pdf-merge",
+      "title": "ادغام PDF",
+      "description": "ادغام چند PDF در یک فایل (با pdf-lib از CDN)",
+      "category": "file_converter/pdf",
+      "tags": [
+        "pdf",
+        "ادغام",
+        "merge"
+      ],
+      "module": "js/tools/file/pdf/pdf_merge.js",
+      "acceptsChain": [
+        "application/pdf",
+        "pdf",
+        "file"
+      ],
+      "producesChain": [
+        "application/pdf",
+        "pdf",
+        "file"
+      ],
+      "icon": "layers"
+    },
+    {
+      "id": "file_converter.pdf.pdf_split",
+      "slug": "pdf-split",
+      "title": "تفکیک PDF",
+      "description": "تفکیک PDF بر اساس محدوده صفحات + ZIP (با pdf-lib)",
+      "category": "file_converter/pdf",
+      "tags": [
+        "pdf",
+        "تفکیک",
+        "split"
+      ],
+      "module": "js/tools/file/pdf/pdf_split.js",
+      "acceptsChain": [
+        "application/pdf",
+        "pdf",
+        "file"
+      ],
+      "producesChain": [
+        "application/pdf",
+        "application/zip",
+        "file"
+      ],
+      "icon": "scissors"
+    },
+    {
+      "id": "file_converter.pdf.pdf_to_images",
+      "slug": "pdf-to-images",
+      "title": "PDF به تصاویر",
+      "description": "تبدیل هر صفحه PDF به PNG یا JPEG + بسته ZIP (با pdf.js از CDN)",
+      "category": "file_converter/pdf",
+      "tags": [
+        "pdf",
+        "تصویر",
+        "تبدیل"
+      ],
+      "module": "js/tools/file/pdf/pdf_to_images.js",
+      "acceptsChain": [
+        "application/pdf",
+        "pdf",
+        "file"
+      ],
+      "producesChain": [
+        "image/*",
+        "application/zip",
+        "file"
+      ],
+      "icon": "image"
+    },
+    {
+      "id": "file_converter.pdf.pdf_to_text",
+      "slug": "pdf-to-text",
+      "title": "PDF به متن",
+      "description": "استخراج متن از PDF (با pdf.js از CDN)",
+      "category": "file_converter/pdf",
+      "tags": [
+        "pdf",
+        "متن",
+        "استخراج"
+      ],
+      "module": "js/tools/file/pdf/pdf_to_text.js",
+      "acceptsChain": [
+        "application/pdf",
+        "pdf",
+        "file"
+      ],
+      "producesChain": [
+        "text",
+        "file"
+      ],
+      "icon": "file-text"
+    },
+    {
+      "id": "image_tools.convert.any_to_jpg",
+      "slug": "any-to-jpg",
+      "title": "هر فرمت به JPG",
+      "description": "تبدیل هر تصویر قابل خواندن به JPG با حذف متادیتا",
+      "category": "image_tools/convert",
+      "tags": [
+        "jpg",
+        "تبدیل",
+        "هر فرمت"
+      ],
+      "module": "js/tools/image/convert/any_to_jpg.js",
+      "acceptsChain": [
+        "image/*"
+      ],
+      "producesChain": [
+        "image/jpeg",
+        "file"
+      ],
+      "icon": "image"
+    },
+    {
+      "id": "image_tools.convert.any_to_png",
+      "slug": "any-to-png",
+      "title": "هر فرمت به PNG",
+      "description": "تبدیل هر تصویر قابل خواندن به PNG با حذف متادیتا",
+      "category": "image_tools/convert",
+      "tags": [
+        "png",
+        "تبدیل",
+        "هر فرمت"
+      ],
+      "module": "js/tools/image/convert/any_to_png.js",
+      "acceptsChain": [
+        "image/*"
+      ],
+      "producesChain": [
+        "image/png",
+        "file"
+      ],
+      "icon": "image"
+    },
+    {
+      "id": "image_tools.convert.any_to_webp",
+      "slug": "any-to-webp",
+      "title": "هر فرمت به WebP",
+      "description": "تبدیل هر تصویر قابل خواندن به WebP با حذف متادیتا",
+      "category": "image_tools/convert",
+      "tags": [
+        "webp",
+        "تبدیل",
+        "هر فرمت"
+      ],
+      "module": "js/tools/image/convert/any_to_webp.js",
+      "acceptsChain": [
+        "image/*"
+      ],
+      "producesChain": [
+        "image/webp",
+        "file"
+      ],
+      "icon": "image"
+    },
+    {
+      "id": "image_tools.convert.base64_to_image",
+      "slug": "base64-to-image",
+      "title": "Base64 به تصویر",
+      "description": "تبدیل data URL به فایل تصویر",
+      "category": "image_tools/convert",
+      "tags": [
+        "base64",
+        "decode",
+        "تصویر"
+      ],
+      "module": "js/tools/image/convert/base64_to_image.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "image/*",
+        "file"
+      ],
+      "icon": "image"
+    },
+    {
+      "id": "image_tools.convert.heic_to_jpg",
+      "slug": "heic-to-jpg",
+      "title": "HEIC به JPG",
+      "description": "تبدیل HEIC/HEIF به JPG (نیاز به کتابخانه WASM از CDN)",
+      "category": "image_tools/convert",
+      "tags": [
+        "heic",
+        "heif",
+        "jpg",
+        "iphone"
+      ],
+      "module": "js/tools/image/convert/heic_to_jpg.js",
+      "acceptsChain": [
+        "image/*"
+      ],
+      "producesChain": [
+        "image/jpeg",
+        "file"
+      ],
+      "icon": "image"
+    },
+    {
+      "id": "image_tools.convert.image_to_base64",
+      "slug": "image-to-base64",
+      "title": "تصویر به Base64",
+      "description": "تبدیل فایل تصویر به data URL با کدگذاری Base64",
+      "category": "image_tools/convert",
+      "tags": [
+        "base64",
+        "data url",
+        "تصویر"
+      ],
+      "module": "js/tools/image/convert/image_to_base64.js",
+      "acceptsChain": [
+        "image/*"
+      ],
+      "producesChain": [
+        "text"
+      ],
+      "icon": "image"
+    },
+    {
+      "id": "image_tools.convert.image_to_pdf",
+      "slug": "image-to-pdf",
+      "title": "تصویر به PDF",
+      "description": "تبدیل تصویر به PDF تک‌صفحه‌ای (pdf-lib از CDN)",
+      "category": "image_tools/convert",
+      "tags": [
+        "pdf",
+        "تصویر",
+        "تبدیل"
+      ],
+      "module": "js/tools/image/convert/image_to_pdf.js",
+      "acceptsChain": [
+        "image/*"
+      ],
+      "producesChain": [
+        "application/pdf",
+        "file"
+      ],
+      "icon": "image"
+    },
+    {
+      "id": "image_tools.convert.jpg_to_png",
+      "slug": "jpg-to-png",
+      "title": "JPG به PNG",
+      "description": "تبدیل JPG به PNG با حذف متادیتا (EXIF/GPS)",
+      "category": "image_tools/convert",
+      "tags": [
+        "jpg",
+        "png",
+        "تبدیل"
+      ],
+      "module": "js/tools/image/convert/jpg_to_png.js",
+      "acceptsChain": [
+        "image/*"
+      ],
+      "producesChain": [
+        "image/png",
+        "file"
+      ],
+      "icon": "image"
+    },
+    {
+      "id": "image_tools.convert.jpg_to_webp",
+      "slug": "jpg-to-webp",
+      "title": "JPG به WebP",
+      "description": "تبدیل JPG به WebP با حذف متادیتا",
+      "category": "image_tools/convert",
+      "tags": [
+        "jpg",
+        "webp",
+        "تبدیل"
+      ],
+      "module": "js/tools/image/convert/jpg_to_webp.js",
+      "acceptsChain": [
+        "image/*"
+      ],
+      "producesChain": [
+        "image/webp",
+        "file"
+      ],
+      "icon": "image"
+    },
+    {
+      "id": "image_tools.convert.png_to_jpg",
+      "slug": "png-to-jpg",
+      "title": "PNG به JPG",
+      "description": "تبدیل PNG به JPG با حذف متادیتا",
+      "category": "image_tools/convert",
+      "tags": [
+        "png",
+        "jpg",
+        "تبدیل"
+      ],
+      "module": "js/tools/image/convert/png_to_jpg.js",
+      "acceptsChain": [
+        "image/*"
+      ],
+      "producesChain": [
+        "image/jpeg",
+        "file"
+      ],
+      "icon": "image"
+    },
+    {
+      "id": "image_tools.convert.png_to_webp",
+      "slug": "png-to-webp",
+      "title": "PNG به WebP",
+      "description": "تبدیل PNG به WebP با حذف متادیتا",
+      "category": "image_tools/convert",
+      "tags": [
+        "png",
+        "webp",
+        "تبدیل"
+      ],
+      "module": "js/tools/image/convert/png_to_webp.js",
+      "acceptsChain": [
+        "image/*"
+      ],
+      "producesChain": [
+        "image/webp",
+        "file"
+      ],
+      "icon": "image"
+    },
+    {
+      "id": "image_tools.convert.svg_to_png",
+      "slug": "svg-to-png",
+      "title": "SVG به PNG",
+      "description": "تبدیل SVG به PNG (رندر در canvas)",
+      "category": "image_tools/convert",
+      "tags": [
+        "svg",
+        "png",
+        "وکتور"
+      ],
+      "module": "js/tools/image/convert/svg_to_png.js",
+      "acceptsChain": [
+        "image/*"
+      ],
+      "producesChain": [
+        "image/png",
+        "file"
+      ],
+      "icon": "image"
+    },
+    {
+      "id": "image_tools.convert.webp_to_jpg",
+      "slug": "webp-to-jpg",
+      "title": "WebP به JPG",
+      "description": "تبدیل WebP به JPG با حذف متادیتا",
+      "category": "image_tools/convert",
+      "tags": [
+        "webp",
+        "jpg",
+        "تبدیل"
+      ],
+      "module": "js/tools/image/convert/webp_to_jpg.js",
+      "acceptsChain": [
+        "image/*"
+      ],
+      "producesChain": [
+        "image/jpeg",
+        "file"
+      ],
+      "icon": "image"
+    },
+    {
+      "id": "image_tools.convert.webp_to_png",
+      "slug": "webp-to-png",
+      "title": "WebP به PNG",
+      "description": "تبدیل WebP به PNG با حذف متادیتا",
+      "category": "image_tools/convert",
+      "tags": [
+        "webp",
+        "png",
+        "تبدیل"
+      ],
+      "module": "js/tools/image/convert/webp_to_png.js",
+      "acceptsChain": [
+        "image/*"
+      ],
+      "producesChain": [
+        "image/png",
+        "file"
+      ],
+      "icon": "image"
+    },
+    {
+      "id": "image_tools.edit.compress",
+      "slug": "compress",
+      "title": "فشرده‌سازی تصویر",
+      "description": "کاهش حجم با تنظیم کیفیت JPG/WebP — نمایش حجم قبل و بعد",
+      "category": "image_tools/edit",
+      "tags": [
+        "compress",
+        "فشرده",
+        "کیفیت"
+      ],
+      "module": "js/tools/image/edit/compress.js",
+      "acceptsChain": [
+        "image/*"
+      ],
+      "producesChain": [
+        "image/*",
+        "file"
+      ],
+      "icon": "image"
+    },
+    {
+      "id": "image_tools.edit.crop",
+      "slug": "crop",
+      "title": "برش تصویر",
+      "description": "برش ناحیه انتخابی با مختصات عددی",
+      "category": "image_tools/edit",
+      "tags": [
+        "crop",
+        "برش",
+        "بریدن"
+      ],
+      "module": "js/tools/image/edit/crop.js",
+      "acceptsChain": [
+        "image/*"
+      ],
+      "producesChain": [
+        "image/*",
+        "file"
+      ],
+      "icon": "image"
+    },
+    {
+      "id": "image_tools.edit.grayscale",
+      "slug": "grayscale",
+      "title": "سیاه و سفید",
+      "description": "تبدیل تصویر به خاکستری",
+      "category": "image_tools/edit",
+      "tags": [
+        "grayscale",
+        "خاکستری",
+        "سیاه سفید"
+      ],
+      "module": "js/tools/image/edit/grayscale.js",
+      "acceptsChain": [
+        "image/*"
+      ],
+      "producesChain": [
+        "image/*",
+        "file"
+      ],
+      "icon": "image"
+    },
+    {
+      "id": "image_tools.edit.invert",
+      "slug": "invert",
+      "title": "معکوس رنگ",
+      "description": "معکوس کردن رنگ‌های تصویر",
+      "category": "image_tools/edit",
+      "tags": [
+        "invert",
+        "معکوس",
+        "نگاتیو"
+      ],
+      "module": "js/tools/image/edit/invert.js",
+      "acceptsChain": [
+        "image/*"
+      ],
+      "producesChain": [
+        "image/*",
+        "file"
+      ],
+      "icon": "image"
+    },
+    {
+      "id": "image_tools.edit.resize",
+      "slug": "resize",
+      "title": "تغییر اندازه تصویر",
+      "description": "تغییر عرض/ارتفاع با حفظ نسبت یا ابعاد دلخواه",
+      "category": "image_tools/edit",
+      "tags": [
+        "resize",
+        "ابعاد",
+        "اندازه"
+      ],
+      "module": "js/tools/image/edit/resize.js",
+      "acceptsChain": [
+        "image/*"
+      ],
+      "producesChain": [
+        "image/*",
+        "file"
+      ],
+      "icon": "image"
+    },
+    {
+      "id": "image_tools.edit.rotate_flip",
+      "slug": "rotate-flip",
+      "title": "چرخش و آینه",
+      "description": "چرخش ۹۰/۱۸۰/۲۷۰ درجه و آینه افقی/عمودی",
+      "category": "image_tools/edit",
+      "tags": [
+        "rotate",
+        "چرخش",
+        "flip",
+        "آینه"
+      ],
+      "module": "js/tools/image/edit/rotate_flip.js",
+      "acceptsChain": [
+        "image/*"
+      ],
+      "producesChain": [
+        "image/*",
+        "file"
+      ],
+      "icon": "image"
+    },
+    {
+      "id": "image_tools.edit.watermark_text",
+      "slug": "watermark-text",
+      "title": "واترمارک متنی",
+      "description": "افزودن متن واترمارک با موقعیت و شفافیت دلخواه",
+      "category": "image_tools/edit",
+      "tags": [
+        "watermark",
+        "واترمارک",
+        "متن"
+      ],
+      "module": "js/tools/image/edit/watermark_text.js",
+      "acceptsChain": [
+        "image/*"
+      ],
+      "producesChain": [
+        "image/*",
+        "file"
+      ],
+      "icon": "image"
+    },
+    {
+      "id": "image_tools.meta.exif_view",
+      "slug": "exif-view",
+      "title": "مشاهده EXIF",
+      "description": "خواندن متادیتای EXIF (شامل GPS، دوربین، تاریخ) — بدون آپلود",
+      "category": "image_tools/meta",
+      "tags": [
+        "exif",
+        "متادیتا",
+        "gps"
+      ],
+      "module": "js/tools/image/meta/exif_view.js",
+      "acceptsChain": [
+        "image/*"
+      ],
+      "producesChain": [
+        "text"
+      ],
+      "icon": "eye"
+    },
+    {
+      "id": "image_tools.meta.strip_metadata",
+      "slug": "strip-metadata",
+      "title": "حذف متادیتا",
+      "description": "حذف کامل EXIF/GPS/IPTC با بازکدگذاری تصویر",
+      "category": "image_tools/meta",
+      "tags": [
+        "متادیتا",
+        "exif",
+        "حریم خصوصی"
+      ],
+      "module": "js/tools/image/meta/strip_metadata.js",
+      "acceptsChain": [
+        "image/*"
+      ],
+      "producesChain": [
+        "image/*",
+        "file"
+      ],
+      "icon": "shield"
+    },
+    {
+      "id": "image_tools.util.favicon_generator",
+      "slug": "favicon-generator",
+      "title": "تولید Favicon",
+      "description": "تولید آیکون‌های ۱۶، ۳۲، ۴۸، ۱۸۰، ۵۱۲ و بسته ZIP",
+      "category": "image_tools/util",
+      "tags": [
+        "favicon",
+        "آیکون",
+        "zip"
+      ],
+      "module": "js/tools/image/util/favicon_generator.js",
+      "acceptsChain": [
+        "image/*"
+      ],
+      "producesChain": [
+        "application/zip",
+        "file"
+      ],
+      "icon": "star"
+    },
+    {
+      "id": "image_tools.util.image_info",
+      "slug": "image-info",
+      "title": "اطلاعات تصویر",
+      "description": "ابعاد، فرمت، حجم، نسبت ابعاد و شفافیت",
+      "category": "image_tools/util",
+      "tags": [
+        "اطلاعات",
+        "ابعاد",
+        "info"
+      ],
+      "module": "js/tools/image/util/image_info.js",
+      "acceptsChain": [
+        "image/*"
+      ],
+      "producesChain": [
+        "text",
+        "number"
+      ],
+      "icon": "info"
+    },
+    {
+      "id": "image_tools.util.palette_extract",
+      "slug": "palette-extract",
+      "title": "استخراج پالت رنگ",
+      "description": "استخراج رنگ‌های غالب تصویر",
+      "category": "image_tools/util",
+      "tags": [
+        "پالت",
+        "رنگ",
+        "palette"
+      ],
+      "module": "js/tools/image/util/palette_extract.js",
+      "acceptsChain": [
+        "image/*"
+      ],
+      "producesChain": [
+        "text"
+      ],
+      "icon": "droplet"
+    },
+    {
+      "id": "media_tools.audio.audio_info",
+      "slug": "audio-info",
+      "title": "اطلاعات فایل صوتی",
+      "description": "مدت، bitrate، کدک، نرخ نمونه‌برداری — بدون تغییر فایل",
+      "category": "media_tools/audio",
+      "tags": [
+        "اطلاعات",
+        "مدت",
+        "bitrate"
+      ],
+      "module": "js/tools/media/audio/audio_info.js",
+      "acceptsChain": [
+        "audio/*",
+        "audio/mpeg",
+        "file"
+      ],
+      "producesChain": [
+        "text"
+      ],
+      "icon": "info"
+    },
+    {
+      "id": "media_tools.audio.audio_trim",
+      "slug": "audio-trim",
+      "title": "برش زمانی صدا",
+      "description": "برش فایل صوتی از زمان شروع به مدت مشخص",
+      "category": "media_tools/audio",
+      "tags": [
+        "trim",
+        "برش",
+        "صدا"
+      ],
+      "module": "js/tools/media/audio/audio_trim.js",
+      "acceptsChain": [
+        "audio/*",
+        "audio/mpeg",
+        "file"
+      ],
+      "producesChain": [
+        "audio/*",
+        "file"
+      ],
+      "icon": "scissors"
+    },
+    {
+      "id": "media_tools.audio.change_bitrate",
+      "slug": "change-bitrate",
+      "title": "تغییر bitrate صدا",
+      "description": "تغییر bitrate فایل صوتی (MP3)",
+      "category": "media_tools/audio",
+      "tags": [
+        "bitrate",
+        "کیفیت",
+        "mp3"
+      ],
+      "module": "js/tools/media/audio/change_bitrate.js",
+      "acceptsChain": [
+        "audio/*",
+        "audio/mpeg",
+        "file"
+      ],
+      "producesChain": [
+        "audio/mpeg",
+        "audio/*",
+        "file"
+      ],
+      "icon": "activity"
+    },
+    {
+      "id": "media_tools.audio.flac_to_mp3",
+      "slug": "flac-to-mp3",
+      "title": "FLAC به MP3",
+      "description": "تبدیل FLAC (بدون اتلاف) به MP3",
+      "category": "media_tools/audio",
+      "tags": [
+        "flac",
+        "mp3",
+        "بدون اتلاف"
+      ],
+      "module": "js/tools/media/audio/flac_to_mp3.js",
+      "acceptsChain": [
+        "audio/flac",
+        "audio/*",
+        "file"
+      ],
+      "producesChain": [
+        "audio/mpeg",
+        "audio/*",
+        "file"
+      ],
+      "icon": "music"
+    },
+    {
+      "id": "media_tools.audio.m4a_to_mp3",
+      "slug": "m4a-to-mp3",
+      "title": "M4A به MP3",
+      "description": "تبدیل M4A (AAC) به MP3",
+      "category": "media_tools/audio",
+      "tags": [
+        "m4a",
+        "mp3",
+        "aac"
+      ],
+      "module": "js/tools/media/audio/m4a_to_mp3.js",
+      "acceptsChain": [
+        "audio/mp4",
+        "audio/*",
+        "file"
+      ],
+      "producesChain": [
+        "audio/mpeg",
+        "audio/*",
+        "file"
+      ],
+      "icon": "music"
+    },
+    {
+      "id": "media_tools.audio.mp3_to_ogg",
+      "slug": "mp3-to-ogg",
+      "title": "MP3 به OGG",
+      "description": "تبدیل MP3 به OGG (Vorbis)",
+      "category": "media_tools/audio",
+      "tags": [
+        "mp3",
+        "ogg",
+        "vorbis"
+      ],
+      "module": "js/tools/media/audio/mp3_to_ogg.js",
+      "acceptsChain": [
+        "audio/mpeg",
+        "audio/*",
+        "file"
+      ],
+      "producesChain": [
+        "audio/ogg",
+        "audio/*",
+        "file"
+      ],
+      "icon": "music"
+    },
+    {
+      "id": "media_tools.audio.mp3_to_wav",
+      "slug": "mp3-to-wav",
+      "title": "MP3 به WAV",
+      "description": "تبدیل MP3 به WAV بدون فشرده‌سازی",
+      "category": "media_tools/audio",
+      "tags": [
+        "mp3",
+        "wav",
+        "تبدیل"
+      ],
+      "module": "js/tools/media/audio/mp3_to_wav.js",
+      "acceptsChain": [
+        "audio/mpeg",
+        "audio/*",
+        "file"
+      ],
+      "producesChain": [
+        "audio/wav",
+        "audio/*",
+        "file"
+      ],
+      "icon": "music"
+    },
+    {
+      "id": "media_tools.audio.normalize_volume",
+      "slug": "normalize-volume",
+      "title": "نرمال‌سازی صدا",
+      "description": "نرمال‌سازی بلندی صدا با فیلتر loudnorm",
+      "category": "media_tools/audio",
+      "tags": [
+        "normalize",
+        "loudnorm",
+        "بلندی"
+      ],
+      "module": "js/tools/media/audio/normalize_volume.js",
+      "acceptsChain": [
+        "audio/*",
+        "audio/mpeg",
+        "file"
+      ],
+      "producesChain": [
+        "audio/*",
+        "file"
+      ],
+      "icon": "volume-2"
+    },
+    {
+      "id": "media_tools.audio.ogg_to_mp3",
+      "slug": "ogg-to-mp3",
+      "title": "OGG به MP3",
+      "description": "تبدیل OGG به MP3",
+      "category": "media_tools/audio",
+      "tags": [
+        "ogg",
+        "mp3",
+        "vorbis"
+      ],
+      "module": "js/tools/media/audio/ogg_to_mp3.js",
+      "acceptsChain": [
+        "audio/ogg",
+        "audio/*",
+        "file"
+      ],
+      "producesChain": [
+        "audio/mpeg",
+        "audio/*",
+        "file"
+      ],
+      "icon": "music"
+    },
+    {
+      "id": "media_tools.audio.wav_to_flac",
+      "slug": "wav-to-flac",
+      "title": "WAV به FLAC",
+      "description": "تبدیل WAV به FLAC (بدون اتلاف، حجم کمتر)",
+      "category": "media_tools/audio",
+      "tags": [
+        "wav",
+        "flac",
+        "بدون اتلاف"
+      ],
+      "module": "js/tools/media/audio/wav_to_flac.js",
+      "acceptsChain": [
+        "audio/wav",
+        "audio/*",
+        "file"
+      ],
+      "producesChain": [
+        "audio/flac",
+        "audio/*",
+        "file"
+      ],
+      "icon": "music"
+    },
+    {
+      "id": "media_tools.audio.wav_to_mp3",
+      "slug": "wav-to-mp3",
+      "title": "WAV به MP3",
+      "description": "تبدیل WAV به MP3 با bitrate قابل تنظیم",
+      "category": "media_tools/audio",
+      "tags": [
+        "wav",
+        "mp3",
+        "تبدیل"
+      ],
+      "module": "js/tools/media/audio/wav_to_mp3.js",
+      "acceptsChain": [
+        "audio/wav",
+        "audio/*",
+        "file"
+      ],
+      "producesChain": [
+        "audio/mpeg",
+        "audio/*",
+        "file"
+      ],
+      "icon": "music"
+    },
+    {
+      "id": "media_tools.video.change_resolution",
+      "slug": "change-resolution",
+      "title": "تغییر رزولوشن ویدیو",
+      "description": "تغییر ابعاد ویدیو با حفظ نسبت",
+      "category": "media_tools/video",
+      "tags": [
+        "resolution",
+        "رزولوشن",
+        "ابعاد"
+      ],
+      "module": "js/tools/media/video/change_resolution.js",
+      "acceptsChain": [
+        "video/*",
+        "video/mp4",
+        "file"
+      ],
+      "producesChain": [
+        "video/mp4",
+        "video/*",
+        "file"
+      ],
+      "icon": "film"
+    },
+    {
+      "id": "media_tools.video.compress",
+      "slug": "compress",
+      "title": "فشرده‌سازی ویدیو",
+      "description": "کاهش حجم با CRF قابل تنظیم (بالاتر = فشرده‌تر)",
+      "category": "media_tools/video",
+      "tags": [
+        "compress",
+        "فشرده",
+        "crf"
+      ],
+      "module": "js/tools/media/video/compress.js",
+      "acceptsChain": [
+        "video/*",
+        "video/mp4",
+        "file"
+      ],
+      "producesChain": [
+        "video/mp4",
+        "video/*",
+        "file"
+      ],
+      "icon": "minimize"
+    },
+    {
+      "id": "media_tools.video.extract_audio",
+      "slug": "extract-audio",
+      "title": "استخراج صدا",
+      "description": "استخراج صدا از هر ویدیو با فرمت انتخابی",
+      "category": "media_tools/video",
+      "tags": [
+        "استخراج",
+        "صدا",
+        "audio"
+      ],
+      "module": "js/tools/media/video/extract_audio.js",
+      "acceptsChain": [
+        "video/*",
+        "video/mp4",
+        "file"
+      ],
+      "producesChain": [
+        "audio/*",
+        "file"
+      ],
+      "icon": "music"
+    },
+    {
+      "id": "media_tools.video.mkv_to_mp4",
+      "slug": "mkv-to-mp4",
+      "title": "MKV به MP4",
+      "description": "تبدیل MKV به MP4",
+      "category": "media_tools/video",
+      "tags": [
+        "mkv",
+        "mp4",
+        "matroska"
+      ],
+      "module": "js/tools/media/video/mkv_to_mp4.js",
+      "acceptsChain": [
+        "video/x-matroska",
+        "video/*",
+        "file"
+      ],
+      "producesChain": [
+        "video/mp4",
+        "video/*",
+        "file"
+      ],
+      "icon": "film"
+    },
+    {
+      "id": "media_tools.video.mov_to_mp4",
+      "slug": "mov-to-mp4",
+      "title": "MOV به MP4",
+      "description": "تبدیل MOV (اپل) به MP4 سازگار با همه‌جا",
+      "category": "media_tools/video",
+      "tags": [
+        "mov",
+        "mp4",
+        "apple"
+      ],
+      "module": "js/tools/media/video/mov_to_mp4.js",
+      "acceptsChain": [
+        "video/quicktime",
+        "video/*",
+        "file"
+      ],
+      "producesChain": [
+        "video/mp4",
+        "video/*",
+        "file"
+      ],
+      "icon": "film"
+    },
+    {
+      "id": "media_tools.video.mp4_to_m4a",
+      "slug": "mp4-to-m4a",
+      "title": "MP4 به M4A",
+      "description": "استخراج صدای AAC (M4A) از MP4",
+      "category": "media_tools/video",
+      "tags": [
+        "mp4",
+        "m4a",
+        "aac"
+      ],
+      "module": "js/tools/media/video/mp4_to_m4a.js",
+      "acceptsChain": [
+        "video/*",
+        "video/mp4",
+        "file"
+      ],
+      "producesChain": [
+        "audio/mp4",
+        "audio/*",
+        "file"
+      ],
+      "icon": "music"
+    },
+    {
+      "id": "media_tools.video.mp4_to_mp3",
+      "slug": "mp4-to-mp3",
+      "title": "MP4 به MP3",
+      "description": "استخراج صدای MP3 از فایل MP4 — کاملاً محلی",
+      "category": "media_tools/video",
+      "tags": [
+        "mp4",
+        "mp3",
+        "استخراج صدا"
+      ],
+      "module": "js/tools/media/video/mp4_to_mp3.js",
+      "acceptsChain": [
+        "video/*",
+        "video/mp4",
+        "file"
+      ],
+      "producesChain": [
+        "audio/mpeg",
+        "audio/*",
+        "file"
+      ],
+      "icon": "music"
+    },
+    {
+      "id": "media_tools.video.mp4_to_ogg",
+      "slug": "mp4-to-ogg",
+      "title": "MP4 به OGG",
+      "description": "استخراج صدای OGG (Vorbis) از MP4",
+      "category": "media_tools/video",
+      "tags": [
+        "mp4",
+        "ogg",
+        "vorbis"
+      ],
+      "module": "js/tools/media/video/mp4_to_ogg.js",
+      "acceptsChain": [
+        "video/*",
+        "video/mp4",
+        "file"
+      ],
+      "producesChain": [
+        "audio/ogg",
+        "audio/*",
+        "file"
+      ],
+      "icon": "music"
+    },
+    {
+      "id": "media_tools.video.mp4_to_wav",
+      "slug": "mp4-to-wav",
+      "title": "MP4 به WAV",
+      "description": "استخراج صدای WAV بدون فشرده‌سازی از MP4",
+      "category": "media_tools/video",
+      "tags": [
+        "mp4",
+        "wav",
+        "استخراج صدا"
+      ],
+      "module": "js/tools/media/video/mp4_to_wav.js",
+      "acceptsChain": [
+        "video/*",
+        "video/mp4",
+        "file"
+      ],
+      "producesChain": [
+        "audio/wav",
+        "audio/*",
+        "file"
+      ],
+      "icon": "music"
+    },
+    {
+      "id": "media_tools.video.mp4_to_webm",
+      "slug": "mp4-to-webm",
+      "title": "MP4 به WebM",
+      "description": "تبدیل MP4 به WebM (VP9+Opus) — ممکن است کند باشد",
+      "category": "media_tools/video",
+      "tags": [
+        "mp4",
+        "webm",
+        "vp9"
+      ],
+      "module": "js/tools/media/video/mp4_to_webm.js",
+      "acceptsChain": [
+        "video/*",
+        "video/mp4",
+        "file"
+      ],
+      "producesChain": [
+        "video/webm",
+        "video/*",
+        "file"
+      ],
+      "icon": "film"
+    },
+    {
+      "id": "media_tools.video.mute",
+      "slug": "mute",
+      "title": "حذف صدای ویدیو",
+      "description": "حذف کامل صدا از ویدیو بدون بازکدگذاری",
+      "category": "media_tools/video",
+      "tags": [
+        "mute",
+        "بی‌صدا",
+        "حذف صدا"
+      ],
+      "module": "js/tools/media/video/mute.js",
+      "acceptsChain": [
+        "video/*",
+        "video/mp4",
+        "file"
+      ],
+      "producesChain": [
+        "video/*",
+        "file"
+      ],
+      "icon": "volume-x"
+    },
+    {
+      "id": "media_tools.video.trim",
+      "slug": "trim",
+      "title": "برش زمانی ویدیو",
+      "description": "برش از زمان شروع تا پایان مشخص",
+      "category": "media_tools/video",
+      "tags": [
+        "trim",
+        "برش",
+        "زمان"
+      ],
+      "module": "js/tools/media/video/trim.js",
+      "acceptsChain": [
+        "video/*",
+        "video/mp4",
+        "file"
+      ],
+      "producesChain": [
+        "video/*",
+        "file"
+      ],
+      "icon": "scissors"
+    },
+    {
+      "id": "media_tools.video.video_to_gif",
+      "slug": "video-to-gif",
+      "title": "ویدیو به GIF",
+      "description": "ساخت GIF با fps و عرض انتخابی — ممکن است سنگین باشد",
+      "category": "media_tools/video",
+      "tags": [
+        "gif",
+        "ویدیو",
+        "انیمیشن"
+      ],
+      "module": "js/tools/media/video/video_to_gif.js",
+      "acceptsChain": [
+        "video/*",
+        "video/mp4",
+        "file"
+      ],
+      "producesChain": [
+        "image/gif",
+        "file"
+      ],
+      "icon": "image"
+    },
+    {
+      "id": "media_tools.video.webm_to_mp4",
+      "slug": "webm-to-mp4",
+      "title": "WebM به MP4",
+      "description": "تبدیل WebM به MP4 (H.264+AAC)",
+      "category": "media_tools/video",
+      "tags": [
+        "webm",
+        "mp4",
+        "h264"
+      ],
+      "module": "js/tools/media/video/webm_to_mp4.js",
+      "acceptsChain": [
+        "video/webm",
+        "video/*",
+        "file"
+      ],
+      "producesChain": [
+        "video/mp4",
+        "video/*",
+        "file"
+      ],
+      "icon": "film"
+    },
+    {
+      "id": "text_tools.color.color_convert",
+      "slug": "color-convert",
+      "title": "تبدیل رنگ (HEX ↔ RGB ↔ HSL)",
+      "description": "تبدیل بین HEX، RGB و HSL",
+      "category": "text_tools/color",
+      "tags": [
+        "رنگ",
+        "hex",
+        "rgb",
+        "hsl"
+      ],
+      "module": "js/tools/text/color/color_convert.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text",
+        "number"
+      ],
+      "icon": "droplet"
+    },
+    {
+      "id": "text_tools.dev.hash",
+      "slug": "hash-generator",
+      "title": "هش (MD5, SHA-1, SHA-256)",
+      "description": "محاسبه هش متن با الگوریتم‌های رایج — کاملاً محلی",
+      "category": "text_tools/dev",
+      "tags": [
+        "hash",
+        "md5",
+        "sha"
+      ],
+      "module": "js/tools/text/dev/hash.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ],
+      "icon": "lock"
+    },
+    {
+      "id": "text_tools.dev.minify_css",
+      "slug": "minify-css",
+      "title": "مینی‌فای CSS",
+      "description": "حذف فاصله‌ها و کامنت‌های CSS",
+      "category": "text_tools/dev",
+      "tags": [
+        "css",
+        "minify",
+        "فشرده"
+      ],
+      "module": "js/tools/text/dev/minify_css.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ],
+      "icon": "minimize"
+    },
+    {
+      "id": "text_tools.dev.minify_js",
+      "slug": "minify-js",
+      "title": "مینی‌فای JS (سبک)",
+      "description": "حذف کامنت‌ها و فاصله‌های اضافی JS — بدون تغییر منطق",
+      "category": "text_tools/dev",
+      "tags": [
+        "js",
+        "minify",
+        "فشرده"
+      ],
+      "module": "js/tools/text/dev/minify_js.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ],
+      "icon": "minimize"
+    },
+    {
+      "id": "text_tools.dev.regex_test",
+      "slug": "regex-test",
+      "title": "تست Regex",
+      "description": "تست عبارت منظم با پرچم‌ها و هایلایت — با محافظت از بک‌ترکینگ",
+      "category": "text_tools/dev",
+      "tags": [
+        "regex",
+        "تست",
+        "الگو"
+      ],
+      "module": "js/tools/text/dev/regex_test.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text",
+        "number"
+      ],
+      "icon": "search"
+    },
+    {
+      "id": "text_tools.dev.uuid",
+      "slug": "uuid-generator",
+      "title": "تولید UUID v4",
+      "description": "تولید UUID نسخه ۴ با crypto.randomUUID",
+      "category": "text_tools/dev",
+      "tags": [
+        "uuid",
+        "guid",
+        "شناسه"
+      ],
+      "module": "js/tools/text/dev/uuid.js",
+      "acceptsChain": [],
+      "producesChain": [
+        "text"
+      ],
+      "icon": "hash"
+    },
+    {
+      "id": "text_tools.encoding.base64_decode",
+      "slug": "base64-decode",
+      "title": "رمزگشایی Base64",
+      "description": "تبدیل Base64 به متن UTF-8",
+      "category": "text_tools/encoding",
+      "tags": [
+        "base64",
+        "رمزگشایی",
+        "decode"
+      ],
+      "module": "js/tools/text/encoding/base64_decode.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ],
+      "icon": "unlock"
+    },
+    {
+      "id": "text_tools.encoding.base64_encode",
+      "slug": "base64-encode",
+      "title": "کدگذاری Base64",
+      "description": "تبدیل متن به Base64 با پشتیبانی کامل UTF-8",
+      "category": "text_tools/encoding",
+      "tags": [
+        "base64",
+        "کدگذاری",
+        "encoding"
+      ],
+      "module": "js/tools/text/encoding/base64_encode.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ],
+      "icon": "lock"
+    },
+    {
+      "id": "text_tools.encoding.html_escape",
+      "slug": "html-escape",
+      "title": "فرار HTML",
+      "description": "تبدیل کاراکترهای خاص به entity",
+      "category": "text_tools/encoding",
+      "tags": [
+        "html",
+        "escape",
+        "entity"
+      ],
+      "module": "js/tools/text/encoding/html_escape.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ],
+      "icon": "code"
+    },
+    {
+      "id": "text_tools.encoding.html_unescape",
+      "slug": "html-unescape",
+      "title": "رمزگشایی HTML",
+      "description": "تبدیل entity به کاراکتر اصلی",
+      "category": "text_tools/encoding",
+      "tags": [
+        "html",
+        "unescape",
+        "entity"
+      ],
+      "module": "js/tools/text/encoding/html_unescape.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ],
+      "icon": "code"
+    },
+    {
+      "id": "text_tools.encoding.jwt_decode",
+      "slug": "jwt-decode",
+      "title": "رمزگشایی JWT",
+      "description": "نمایش Header و Payload یک JWT — بدون بررسی امضا",
+      "category": "text_tools/encoding",
+      "tags": [
+        "jwt",
+        "توکن",
+        "decode"
+      ],
+      "module": "js/tools/text/encoding/jwt_decode.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text",
+        "json"
+      ],
+      "icon": "key"
+    },
+    {
+      "id": "text_tools.encoding.url_decode",
+      "slug": "url-decode",
+      "title": "رمزگشایی URL",
+      "description": "رمزگشایی percent-encoding",
+      "category": "text_tools/encoding",
+      "tags": [
+        "url",
+        "decode"
+      ],
+      "module": "js/tools/text/encoding/url_decode.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ],
+      "icon": "link"
+    },
+    {
+      "id": "text_tools.encoding.url_encode",
+      "slug": "url-encode",
+      "title": "کدگذاری URL",
+      "description": "کدگذاری percent-encoding برای URL",
+      "category": "text_tools/encoding",
+      "tags": [
+        "url",
+        "encode",
+        "percent"
+      ],
+      "module": "js/tools/text/encoding/url_encode.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ],
+      "icon": "link"
+    },
+    {
+      "id": "text_tools.format.csv_to_json",
+      "slug": "csv-to-json",
+      "title": "CSV به JSON",
+      "description": "تبدیل CSV به آرایه JSON با پشتیبانی نقل‌قول و جداکننده",
+      "category": "text_tools/format",
+      "tags": [
+        "csv",
+        "json",
+        "تبدیل"
+      ],
+      "module": "js/tools/text/format/csv_to_json.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "json",
+        "text"
+      ],
+      "icon": "table"
+    },
+    {
+      "id": "text_tools.format.json_format",
+      "slug": "json-format",
+      "title": "فرمت JSON",
+      "description": "زیبا یا فشرده کردن JSON با اعتبارسنجی و شماره خط",
+      "category": "text_tools/format",
+      "tags": [
+        "json",
+        "فرمت",
+        "زیبا"
+      ],
+      "module": "js/tools/text/format/json_format.js",
+      "acceptsChain": [
+        "json",
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ],
+      "icon": "braces"
+    },
+    {
+      "id": "text_tools.format.json_to_csv",
+      "slug": "json-to-csv",
+      "title": "JSON به CSV",
+      "description": "تبدیل آرایه JSON به CSV",
+      "category": "text_tools/format",
+      "tags": [
+        "json",
+        "csv",
+        "تبدیل"
+      ],
+      "module": "js/tools/text/format/json_to_csv.js",
+      "acceptsChain": [
+        "json",
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ],
+      "icon": "table"
+    },
+    {
+      "id": "text_tools.format.sql_format",
+      "slug": "sql-format",
+      "title": "فرمت SQL",
+      "description": "قالب‌بندی ساده SQL با خطوط جدید",
+      "category": "text_tools/format",
+      "tags": [
+        "sql",
+        "فرمت",
+        "query"
+      ],
+      "module": "js/tools/text/format/sql_format.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ],
+      "icon": "database"
+    },
+    {
+      "id": "text_tools.format.xml_format",
+      "slug": "xml-format",
+      "title": "فرمت XML",
+      "description": "زیبا کردن XML با تورفتگی",
+      "category": "text_tools/format",
+      "tags": [
+        "xml",
+        "فرمت",
+        "زیبا"
+      ],
+      "module": "js/tools/text/format/xml_format.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ],
+      "icon": "code"
+    },
+    {
+      "id": "text_tools.markdown.html_to_text",
+      "slug": "html-to-text",
+      "title": "HTML به متن",
+      "description": "استخراج متن خالص از HTML",
+      "category": "text_tools/markdown",
+      "tags": [
+        "html",
+        "text",
+        "استخراج"
+      ],
+      "module": "js/tools/text/markdown/html_to_text.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ],
+      "icon": "file-text"
+    },
+    {
+      "id": "text_tools.markdown.markdown_to_html",
+      "slug": "markdown-to-html",
+      "title": "Markdown به HTML",
+      "description": "تبدیل مارک‌داون به HTML با پارسر سبک محلی",
+      "category": "text_tools/markdown",
+      "tags": [
+        "markdown",
+        "html",
+        "تبدیل"
+      ],
+      "module": "js/tools/text/markdown/markdown_to_html.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ],
+      "icon": "file-text"
+    },
+    {
+      "id": "text_tools.text.case_convert",
+      "slug": "case-convert",
+      "title": "تبدیل حالت متن",
+      "description": "upper، lower، title، camel، snake، kebab",
+      "category": "text_tools/text",
+      "tags": [
+        "case",
+        "حالت",
+        "متن"
+      ],
+      "module": "js/tools/text/text/case_convert.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ],
+      "icon": "text"
+    },
+    {
+      "id": "text_tools.text.lorem_ipsum",
+      "slug": "lorem-ipsum",
+      "title": "متن نمونه Lorem",
+      "description": "تولید متن نمونه فارسی یا لاتین",
+      "category": "text_tools/text",
+      "tags": [
+        "lorem",
+        "نمونه",
+        "متن"
+      ],
+      "module": "js/tools/text/text/lorem_ipsum.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ],
+      "icon": "file-text"
+    },
+    {
+      "id": "text_tools.text.remove_duplicates_lines",
+      "slug": "remove-duplicates-lines",
+      "title": "حذف خطوط تکراری",
+      "description": "حذف خطوط تکراری با حفظ ترتیب",
+      "category": "text_tools/text",
+      "tags": [
+        "تکراری",
+        "خط",
+        "unique"
+      ],
+      "module": "js/tools/text/text/remove_duplicates_lines.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ],
+      "icon": "list"
+    },
+    {
+      "id": "text_tools.text.reverse",
+      "slug": "reverse",
+      "title": "معکوس متن",
+      "description": "معکوس کردن ترتیب کاراکترها",
+      "category": "text_tools/text",
+      "tags": [
+        "reverse",
+        "معکوس",
+        "متن"
+      ],
+      "module": "js/tools/text/text/reverse.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ],
+      "icon": "undo"
+    },
+    {
+      "id": "text_tools.text.sort_lines",
+      "slug": "sort-lines",
+      "title": "مرتب‌سازی خطوط",
+      "description": "مرتب‌سازی الفبایی یا عددی خطوط",
+      "category": "text_tools/text",
+      "tags": [
+        "sort",
+        "مرتب",
+        "خطوط"
+      ],
+      "module": "js/tools/text/text/sort_lines.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ],
+      "icon": "sort"
+    },
+    {
+      "id": "text_tools.text.word_count",
+      "slug": "word-count",
+      "title": "شمارش کلمات",
+      "description": "تعداد کلمه، حرف، خط و زمان تخمینی خواندن",
+      "category": "text_tools/text",
+      "tags": [
+        "شمارش",
+        "کلمه",
+        "خواندن"
+      ],
+      "module": "js/tools/text/text/word_count.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "number",
+        "text"
+      ],
+      "icon": "hash"
+    },
+    {
       "id": "unit.length.cm_to_m",
       "slug": "cm-to-m",
       "title": "سانتی‌متر به متر",

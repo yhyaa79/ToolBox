@@ -378,16 +378,19 @@ function renderResult(outputs, tool) {
   const container = document.getElementById("tool-result");
   container.innerHTML = "";
   const outputSpecs = tool.outputs || [];
+
   for (const spec of outputSpecs) {
     const val = outputs?.[spec.name];
     const card = document.createElement("div");
     card.className = "result-card";
+
     const label = document.createElement("div");
     label.className = "result-label";
     label.textContent = spec.label + (spec.unit ? ` (${spec.unit})` : "");
     card.appendChild(label);
 
     if (val instanceof Blob || val instanceof File) {
+      // Single blob/file output
       const url = URL.createObjectURL(val);
       const dl = document.createElement("a");
       dl.href = url;
@@ -396,7 +399,30 @@ function renderResult(outputs, tool) {
       dl.textContent = "دانلود نتیجه";
       card.appendChild(dl);
       setTimeout(() => URL.revokeObjectURL(url), 60000);
+    } else if (Array.isArray(val)) {
+      // Array of files/blobs (e.g., pdf-to-images "files" output)
+      const list = document.createElement("div");
+      list.style.cssText = "display:flex; flex-direction:column; gap:6px; margin-top:6px";
+      for (const item of val) {
+        if (item instanceof Blob || item instanceof File) {
+          const url = URL.createObjectURL(item);
+          const dl = document.createElement("a");
+          dl.href = url;
+          dl.download = item.name || "file";
+          dl.className = "btn btn-small";
+          dl.style.justifyContent = "flex-start";
+          dl.textContent = `${item.name || "file"} (${Math.round(item.size / 1024 * 10) / 10} KB)`;
+          list.appendChild(dl);
+          setTimeout(() => URL.revokeObjectURL(url), 60000);
+        } else {
+          const p = document.createElement("div");
+          p.textContent = String(item).slice(0, 200);
+          list.appendChild(p);
+        }
+      }
+      card.appendChild(list);
     } else if (typeof val === "string" || typeof val === "number") {
+      // String/number: show text + copy + download buttons
       const pre = document.createElement("pre");
       pre.className = "result-value";
       pre.textContent = String(val);
@@ -429,13 +455,17 @@ function renderResult(outputs, tool) {
       btnRow.appendChild(dl);
       card.appendChild(btnRow);
     } else if (val !== undefined && val !== null) {
+      // JSON / object
       const pre = document.createElement("pre");
       pre.className = "result-value";
       pre.textContent = JSON.stringify(val, null, 2);
       card.appendChild(pre);
     }
+
     container.appendChild(card);
   }
+
+  // "Continue with this output" button
   const chainBtn = document.createElement("button");
   chainBtn.type = "button";
   chainBtn.className = "btn";
@@ -444,22 +474,17 @@ function renderResult(outputs, tool) {
   container.appendChild(chainBtn);
 }
 
-
+// path: core/app.js — اگر وجود ندارد اضافه کنید
 function extForBlob(blob) {
   const map = {
-    "audio/mpeg": ".mp3",
-    "audio/wav": ".wav",
-    "audio/ogg": ".ogg",
-    "audio/mp4": ".m4a",
-    "video/mp4": ".mp4",
-    "video/webm": ".webm",
-    "image/png": ".png",
-    "image/jpeg": ".jpg",
-    "image/webp": ".webp",
-    "image/gif": ".gif",
-    "application/pdf": ".pdf",
-    "application/json": ".json",
-    "text/plain": ".txt",
+    "audio/mpeg": ".mp3", "audio/wav": ".wav", "audio/ogg": ".ogg",
+    "audio/mp4": ".m4a", "audio/flac": ".flac",
+    "video/mp4": ".mp4", "video/webm": ".webm",
+    "image/png": ".png", "image/jpeg": ".jpg", "image/webp": ".webp",
+    "image/gif": ".gif", "image/svg+xml": ".svg",
+    "application/pdf": ".pdf", "application/json": ".json",
+    "application/zip": ".zip", "text/plain": ".txt", "text/csv": ".csv",
+    "application/xml": ".xml", "text/yaml": ".yaml",
   };
   return map[blob.type] || "";
 }
