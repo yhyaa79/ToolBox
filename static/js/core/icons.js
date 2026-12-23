@@ -30,6 +30,11 @@ const P = {
   arrow: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
   zoomIn: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6M11 8v6"/>',
   zoomOut: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6"/>',
+  eraser: '<path d="m7 20-3.6-3.6a2 2 0 0 1 0-2.8l9.9-9.9a2 2 0 0 1 2.8 0l4.2 4.2a2 2 0 0 1 0 2.8L11 20Zm2-11 7 7M7 20h14"/>',
+  pasteIn: '<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1.5"/><path d="M12 10.5v6M9.5 14l2.5 2.5 2.5-2.5"/>',
+  expand: '<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>',
+  swap: '<path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/>',
+  file: '<path d="M6 3h8l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/>',
   check: '<path d="m5 12 5 5 9-10"/>',
 };
 

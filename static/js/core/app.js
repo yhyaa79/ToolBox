@@ -72,8 +72,17 @@ function categoryOf(t) {
   return t.categoryTitle || catName(t.category, t.slug);
 }
 
+// هر دسته رنگ خودش را دارد؛ ابزارها هم همان رنگ دسته را می‌گیرند
+const HUES = [222, 265, 172, 28, 340, 198, 140, 46, 302, 8];
+
+function kindFor(t) {
+  const names = [...new Set(data.manifest.map(categoryOf))];
+  const i = Math.max(0, names.indexOf(categoryOf(t)));
+  return { icon: toolKind(t).icon, hue: HUES[i % HUES.length] };
+}
+
 function toolCard(t, favs) {
-  const k = toolKind(t);
+  const k = kindFor(t);
   const on = favs.includes(t.slug);
   return `
     <div class="tool-card-wrap tinted" style="--hue:${k.hue}">
@@ -85,7 +94,7 @@ function toolCard(t, favs) {
         </span>
       </a>
       <button type="button" class="icon-btn fav-btn ${on ? "on" : ""}" data-fav="${ui.escapeAttr(t.slug)}"
-              aria-pressed="${on}" aria-label="نشان کردن ${ui.escapeAttr(t.title)}" title="نشان کردن">${icon("star")}</button>
+              aria-pressed="${on}" aria-label="نشان کردن ${ui.escapeAttr(t.title)}" data-tip="نشان کردن">${icon("star")}</button>
     </div>`;
 }
 
@@ -106,7 +115,9 @@ async function initHome() {
   const categories = [...new Set(data.manifest.map(categoryOf))];
   catFilters.innerHTML = ["", ...categories].map((name) => {
     const tools = name ? data.manifest.filter((t) => categoryOf(t) === name) : data.manifest;
-    const k = name ? kindOf(tools[0].category, tools[0].slug) : { icon: "grid", hue: 175 };
+    const k = name
+      ? { icon: kindOf(tools[0].category, tools[0].slug).icon, hue: kindFor(tools[0]).hue }
+      : { icon: "grid", hue: HUES[0] };
     return `
       <button type="button" class="cat-card tinted ${name === "" ? "active" : ""}" style="--hue:${k.hue}" data-cat="${ui.escapeAttr(name)}">
         <span class="tile-ic">${icon(k.icon)}</span>
@@ -165,7 +176,7 @@ async function initHome() {
       groups.get(name).push(t);
     }
     list.innerHTML = [...groups].map(([name, tools]) => `
-      <h3 class="group-title">${icon(kindOf(tools[0].category, tools[0].slug).icon)} ${ui.escapeHtml(name)}</h3>
+      <h3 class="group-title tinted" style="--hue:${kindFor(tools[0]).hue}">${icon(kindOf(tools[0].category, tools[0].slug).icon)} <span>${ui.escapeHtml(name)}</span></h3>
       ${grid(tools, favs)}
     `).join("");
   };
@@ -248,7 +259,7 @@ async function initTool() {
   if (titleEl && tool.title) titleEl.textContent = tool.title;
   if (descEl && tool.description) descEl.textContent = tool.description;
 
-  const kind = toolKind(data.toolMeta);
+  const kind = kindFor(data.toolMeta);
   const badge = document.getElementById("tool-badge");
   if (badge) {
     badge.className = "tile-ic tinted";
@@ -257,7 +268,7 @@ async function initTool() {
   }
 
   renderToolForm(tool);
-  renderSkeleton();
+  renderEmptyOutput();
   renderChainBar();
   renderRelated();
 
@@ -293,9 +304,9 @@ function renderToolForm(tool) {
   const actions = document.createElement("div");
   actions.className = "form-actions";
   actions.innerHTML = `
-    <button type="submit" class="btn btn-primary btn-big">${icon("wand")} انجام بده</button>
-    ${example ? `<button type="button" class="btn btn-big" id="btn-example">${icon("play")} نمونه</button>` : ""}
-    <button type="button" class="btn" id="btn-reset" title="پاک کردن">${icon("refresh")} پاک</button>
+    <button type="submit" class="btn btn-primary btn-run">${icon("wand")} انجام بده</button>
+    ${example ? `<button type="button" class="icon-btn boxed" id="btn-example" data-tip="امتحان با نمونه" aria-label="امتحان با نمونه">${icon("play")}</button>` : ""}
+    <button type="button" class="icon-btn boxed" id="btn-reset" data-tip="پاک کردن" aria-label="پاک کردن">${icon("eraser")}</button>
   `;
   form.appendChild(actions);
 
@@ -317,7 +328,7 @@ function renderToolForm(tool) {
     clearErrors();
     data.currentInputs = null;
     data.currentOutputs = null;
-    renderSkeleton();
+    renderEmptyOutput();
   });
 }
 
@@ -345,7 +356,7 @@ function setFlow(state) {
 }
 
 function onInputChange() {
-  if (!data.currentOutputs) return renderSkeleton();
+  if (!data.currentOutputs) return setFlow(hasInput() ? "ready" : "idle");
   setFlow("ready");
   document.getElementById("output-panel")?.classList.add("stale");
   const note = document.getElementById("stale-note");
@@ -414,39 +425,15 @@ function rememberKinds(outputs) {
   storage.set(KIND_KEY, { ...storage.get(KIND_KEY, {}), [data.toolMeta.slug]: kinds });
 }
 
-const SK_ART = {
-  image: '<rect x="8" y="12" width="48" height="40" rx="8"/><circle cx="23" cy="26" r="5"/><path d="m10 48 15-15 11 11 8-8 12 12"/>',
-  video: '<rect x="8" y="14" width="48" height="36" rx="8"/><path d="M27 24v16l14-8Z"/>',
-};
+const EMPTY_ART = { image: "image", video: "video", audio: "audio", pdf: "pdf", file: "file", text: "text", number: "calc" };
 
-function skeletonShape(kind) {
-  const lines = (widths) => widths.map((w) => `<div class="sk sk-line" style="width:${w}%"></div>`).join("");
-  const media = (k) => `<div class="sk sk-media"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${SK_ART[k]}</svg></div>`;
-  switch (kind) {
-    case "image": return media("image");
-    case "video": return `${media("video")}<div class="sk sk-line"></div>`;
-    case "audio": return `<div class="sk-box sk-wave">${Array.from({ length: 28 }, (_, i) =>
-      `<div class="sk" style="height:${24 + Math.abs(Math.sin(i * 1.3)) * 56}px"></div>`).join("")}</div>`;
-    case "pdf": return `<div class="sk-box" style="width:70%;margin:0 auto">${lines([55, 100, 92, 96, 70, 100, 84, 40])}</div>`;
-    case "number": return `<div class="sk sk-num"></div>`;
-    case "file": return `<div class="sk-box sk-row"><div class="sk"></div><div>${lines([60, 30])}</div></div>`;
-    default: return `<div class="sk-box">${lines([92, 100, 78, 96, 55])}</div>`;
-  }
-}
-
-function renderSkeleton(busy = false) {
+// حالت خالی: فقط آیکون کم‌رنگ متناسب با نوع خروجی
+function renderEmptyOutput() {
   resetOutput(false);
-  const live = busy || hasInput();
-  setFlow(busy ? "busy" : live ? "ready" : "idle");
-  const message = busy
-    ? '<span class="spinner"></span> در حال آماده‌سازی…'
-    : live ? "حالا «انجام بده» را بزنید" : "خروجی اینجا نمایش داده می‌شود";
+  setFlow(hasInput() ? "ready" : "idle");
+  const kinds = [...new Set(outputKinds())];
   document.getElementById("tool-result").innerHTML = `
-    <div class="skeleton ${live ? "live" : ""}">
-      ${outputKinds().map(skeletonShape).join("")}
-      <div class="sk sk-btn"></div>
-      <p class="sk-caption">${message}</p>
-    </div>`;
+    <div class="output-empty">${kinds.map((k) => icon(EMPTY_ART[k] || "file")).join("")}</div>`;
 }
 
 function renderRelated() {
@@ -484,7 +471,7 @@ function buildInputRow(spec) {
   if (spec.type === "file") {
     const dz = document.createElement("div");
     dz.className = "dropzone";
-    dz.innerHTML = `${icon("upload")}<div class="dropzone-text"></div><div class="dropzone-sub">یا فایل را اینجا بکشید</div>`;
+    dz.innerHTML = `${icon("upload")}<div class="dropzone-text"></div>`;
     const input = document.createElement("input");
     input.type = "file";
     input.id = `input-${spec.name}`;
@@ -498,14 +485,6 @@ function buildInputRow(spec) {
     previews.className = "input-previews";
     row.appendChild(previews);
     attachDropzone(dz, input, previews);
-    const note = document.createElement("p");
-    note.className = "dropzone-note";
-    note.innerHTML = '🔒 فایل روی دستگاه خودتان می‌ماند. <a href="#" class="why-link">چطور؟</a>';
-    note.querySelector(".why-link").addEventListener("click", (e) => {
-      e.preventDefault();
-      openPrivacyModal();
-    });
-    row.appendChild(note);
   } else {
     let el;
     switch (spec.type) {
@@ -567,7 +546,7 @@ function buildInputRow(spec) {
     if (spec.type === "textarea" && navigator.clipboard?.readText && window.isSecureContext) {
       const tools = document.createElement("div");
       tools.className = "field-tools";
-      tools.innerHTML = `<button type="button" class="btn btn-small">${icon("paste")} چسباندن</button>`;
+      tools.innerHTML = `<button type="button" class="icon-btn" data-tip="جای‌گذاری" aria-label="جای‌گذاری">${icon("pasteIn")}</button>`;
       tools.firstChild.addEventListener("click", async () => {
         try {
           el.value = await navigator.clipboard.readText();
@@ -576,7 +555,10 @@ function buildInputRow(spec) {
           ui.toast("دسترسی به حافظه ممکن نشد", "error");
         }
       });
-      row.appendChild(tools);
+      const head = document.createElement("div");
+      head.className = "field-head";
+      label.before(head);
+      head.append(label, tools);
     }
   }
 
@@ -591,7 +573,6 @@ function buildInputRow(spec) {
 
 function attachDropzone(dz, input, previews) {
   const textEl = dz.querySelector(".dropzone-text");
-  const subEl = dz.querySelector(".dropzone-sub");
   let urls = [];
 
   const removeAt = (index) => {
@@ -607,10 +588,8 @@ function attachDropzone(dz, input, previews) {
     urls = [];
     previews.innerHTML = "";
     dz.classList.toggle("filled", files.length > 0);
-    textEl.textContent = files.length
-      ? (input.multiple ? "انتخاب دوباره‌ی فایل‌ها" : "انتخاب فایل دیگر")
-      : (input.multiple ? "برای انتخاب فایل‌ها بزنید" : "برای انتخاب فایل بزنید");
-    subEl.textContent = "یا فایل را اینجا بکشید";
+    textEl.textContent = input.multiple ? "انتخاب فایل‌ها" : "انتخاب فایل";
+    dz.dataset.tip = "بزنید یا فایل را اینجا بکشید";
 
     files.forEach((file, i) => {
       const url = URL.createObjectURL(file);
@@ -618,10 +597,22 @@ function attachDropzone(dz, input, previews) {
       const box = filePreview(file, url);
       const remove = document.createElement("button");
       remove.type = "button";
-      remove.className = "btn btn-small btn-danger";
-      remove.innerHTML = `${icon("trash")} حذف`;
+      remove.className = "icon-btn btn-danger";
+      remove.innerHTML = icon("trash");
+      remove.dataset.tip = "حذف";
+      remove.setAttribute("aria-label", "حذف");
       remove.addEventListener("click", () => removeAt(i));
-      box.querySelector(".preview-stage").appendChild(remove);
+      box.querySelector(".preview-actions").appendChild(remove);
+      if (i === 0) {
+        const swap = document.createElement("button");
+        swap.type = "button";
+        swap.className = "icon-btn";
+        swap.innerHTML = icon("swap");
+        swap.dataset.tip = "انتخاب فایل دیگر";
+        swap.setAttribute("aria-label", "انتخاب فایل دیگر");
+        swap.addEventListener("click", () => input.click());
+        box.querySelector(".preview-actions").prepend(swap);
+      }
       previews.appendChild(box);
     });
   };
@@ -661,8 +652,44 @@ function clearErrors() {
   document.querySelectorAll(".form-error").forEach((e) => (e.textContent = ""));
 }
 
+// پنجره‌ی «در حال انجام»: تا پایان کار هیچ چیز قابل کلیک نیست
+function showBusy() {
+  const locked = [...document.querySelectorAll("body > header, body > main, body > footer, body > .drawer")];
+  locked.forEach((el) => (el.inert = true));
+  document.activeElement?.blur();
+
+  const k = kindFor(data.toolMeta);
+  const overlay = document.createElement("div");
+  overlay.className = "busy";
+  overlay.setAttribute("role", "alertdialog");
+  overlay.setAttribute("aria-modal", "true");
+  overlay.setAttribute("aria-label", "در حال انجام");
+  overlay.tabIndex = -1;
+  overlay.innerHTML = `
+    <div class="busy-card">
+      <div class="busy-ring">
+        <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <circle class="busy-track" cx="50" cy="50" r="44"/>
+          <circle class="busy-arc" cx="50" cy="50" r="44"/>
+        </svg>
+        ${icon(k.icon)}
+      </div>
+      <p>در حال انجام…</p>
+      <div class="busy-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>`;
+  document.body.appendChild(overlay);
+  document.body.classList.add("is-busy");
+  overlay.focus();
+
+  return () => {
+    overlay.remove();
+    document.body.classList.remove("is-busy");
+    locked.forEach((el) => (el.inert = false));
+  };
+}
+
 async function runCompute() {
-  if (!data.tool) return;
+  if (!data.tool || data.busy) return;
   const tool = data.tool;
 
   const inputs = {};
@@ -701,23 +728,38 @@ async function runCompute() {
     return;
   }
 
+  data.busy = true;
   ui.setBusy(true);
   data.currentOutputs = null;
-  renderSkeleton(true);
-  document.getElementById("output-panel")?.scrollIntoView({ block: "nearest" });
+  renderEmptyOutput();
+  setFlow("busy");
+  const hideBusy = showBusy();
+  const started = Date.now();
+  let outputs = null;
+  let failure = null;
   try {
-    const outputs = await tool.compute(inputs, {});
-    data.currentInputs = inputs;
-    data.currentOutputs = outputs;
-    rememberKinds(outputs);
-    renderResult(outputs, tool);
-    await recordHistory(inputs, outputs);
+    await new Promise((r) => setTimeout(r, 60)); // فرصت برای رسم پنجره
+    outputs = await tool.compute(inputs, {});
   } catch (err) {
-    renderSkeleton();
-    ui.toast(`خطا در پردازش: ${err.message || err}`, "error", 5000);
-  } finally {
-    ui.setBusy(false);
+    failure = err;
   }
+  // حداقل زمان نمایش تا پنجره چشمک نزند
+  await new Promise((r) => setTimeout(r, Math.max(0, 600 - (Date.now() - started))));
+  hideBusy();
+  ui.setBusy(false);
+  data.busy = false;
+
+  if (failure) {
+    renderEmptyOutput();
+    ui.toast(`خطا در پردازش: ${failure.message || failure}`, "error", 5000);
+    return;
+  }
+  data.currentInputs = inputs;
+  data.currentOutputs = outputs;
+  rememberKinds(outputs);
+  renderResult(outputs, tool);
+  document.getElementById("output-panel")?.scrollIntoView({ block: "nearest" });
+  await recordHistory(inputs, outputs);
 }
 
 function isFileMeta(v) {
@@ -751,9 +793,13 @@ function renderResult(outputs, tool) {
         const dl = document.createElement("a");
         dl.href = url;
         dl.download = file.name;
-        dl.className = "btn btn-primary btn-big";
-        dl.innerHTML = `${icon("download")} دانلود`;
-        card.append(filePreview(file, url), dl);
+        dl.className = "icon-btn accent";
+        dl.innerHTML = icon("download");
+        dl.dataset.tip = "دانلود";
+        dl.setAttribute("aria-label", "دانلود");
+        const preview = filePreview(file, url);
+        preview.querySelector(".preview-actions").appendChild(dl);
+        card.appendChild(preview);
       }
     } else if (isFileMeta(val)) {
       const p = document.createElement("p");
@@ -770,8 +816,8 @@ function renderResult(outputs, tool) {
       const row = document.createElement("div");
       row.className = "result-actions";
       row.innerHTML = `
-        <button type="button" class="btn btn-primary">${icon("copy")} کپی</button>
-        <button type="button" class="btn">${icon("download")} دانلود</button>`;
+        <button type="button" class="icon-btn" data-tip="کپی" aria-label="کپی">${icon("copy")}</button>
+        <button type="button" class="icon-btn" data-tip="دانلود" aria-label="دانلود">${icon("download")}</button>`;
       row.children[0].addEventListener("click", () => ui.copyToClipboard(text));
       row.children[1].addEventListener("click", () => {
         const a = document.createElement("a");
@@ -779,7 +825,10 @@ function renderResult(outputs, tool) {
         a.download = `${spec.name}.txt`;
         a.click();
       });
-      card.appendChild(row);
+      const head = document.createElement("div");
+      head.className = "field-head";
+      head.append(label, row);
+      card.append(head, pre);
     }
 
     container.appendChild(card);
@@ -789,8 +838,10 @@ function renderResult(outputs, tool) {
   if (registry.findCompatibleTools(data.manifest, produces, data.toolMeta.slug).length) {
     const chainBtn = document.createElement("button");
     chainBtn.type = "button";
-    chainBtn.className = "btn next-btn";
-    chainBtn.innerHTML = `ادامه با این نتیجه ${icon("arrow")}`;
+    chainBtn.className = "icon-btn boxed next-btn";
+    chainBtn.innerHTML = icon("arrow");
+    chainBtn.dataset.tip = "ادامه با ابزار دیگر";
+    chainBtn.setAttribute("aria-label", "ادامه با ابزار دیگر");
     chainBtn.addEventListener("click", openChainPicker);
     container.appendChild(chainBtn);
   }
@@ -825,7 +876,7 @@ function renderChainBar() {
   }
   bar.hidden = false;
   bar.innerHTML = `
-    <span class="chain-label">زنجیره:</span>
+    <span class="chain-label" data-tip="مراحل قبلی">${icon("history")}</span>
     ${c
       .map(
         (step, i) => `
@@ -836,7 +887,7 @@ function renderChainBar() {
       `
       )
       .join('<span class="chain-arrow">←</span>')}
-    <button type="button" class="btn btn-small" id="chain-clear">پاک‌کردن</button>
+    <button type="button" class="icon-btn" id="chain-clear" data-tip="پاک کردن مراحل" aria-label="پاک کردن مراحل">${icon("eraser")}</button>
   `;
   bar.querySelectorAll(".chain-remove").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -921,7 +972,7 @@ function openChainPicker() {
   content.className = "picker";
   content.innerHTML = compat
     .map((t) => {
-      const k = toolKind(t);
+      const k = kindFor(t);
       return `
         <button type="button" class="tinted" style="--hue:${k.hue}" data-slug="${ui.escapeAttr(t.slug)}">
           <span class="tile-ic">${icon(k.icon)}</span>${ui.escapeHtml(t.title)}
@@ -1122,7 +1173,7 @@ async function openHistoryDrawer() {
   drawer.innerHTML = `
     <div class="drawer-header">
       <strong>تاریخچه</strong>
-      <button type="button" class="icon-btn" id="drawer-close" aria-label="بستن">${icon("close")}</button>
+      <button type="button" class="icon-btn" id="drawer-close" aria-label="بستن" data-tip="بستن">${icon("close")}</button>
     </div>
     <div class="drawer-body" id="drawer-body"><div class="loading"><span class="spinner"></span></div></div>
   `;
@@ -1156,13 +1207,11 @@ async function renderHistoryDrawer() {
   };
   if (!items.length) return empty();
 
-  body.innerHTML = `<p class="history-note">برای دیدن هر مورد، روی آن بزنید.${
-    auth.isAuthenticated() ? "" : " (فقط روی همین مرورگر)"
-  }</p>`;
+  body.innerHTML = "";
 
   for (const it of items) {
     const tool = findToolForHistory(it);
-    const k = tool ? toolKind(tool) : kindOf(it.toolTitle);
+    const k = tool ? kindFor(tool) : kindOf(it.toolTitle);
     const row = document.createElement("div");
     row.className = "history-item tinted";
     row.style.setProperty("--hue", k.hue);
@@ -1175,7 +1224,7 @@ async function renderHistoryDrawer() {
           <span class="history-item-meta">${new Date(it.createdAt).toLocaleString("fa-IR", { dateStyle: "medium", timeStyle: "short" })}</span>
         </span>
       </button>
-      <button type="button" class="icon-btn btn-danger" aria-label="حذف" title="حذف">${icon("trash")}</button>
+      <button type="button" class="icon-btn btn-danger" aria-label="حذف" data-tip="حذف">${icon("trash")}</button>
     `;
     const [openBtn, delBtn] = row.children;
 
@@ -1246,37 +1295,6 @@ function wireEphemeralToggle() {
       "info",
       2200
     );
-  });
-}
-
-// ============================================================
-// Privacy modal
-// ============================================================
-function openPrivacyModal() {
-  const counters = netmonitor.getCounters();
-  const content = document.createElement("div");
-  content.innerHTML = `
-    <p>
-      تمام پردازش‌های این ابزار در مرورگر شما انجام می‌شود. هیچ بایتی از فایل
-      شما به سرور ارسال نمی‌شود. کد تبدیل در جاوااسکریپت روی دستگاه شما اجرا
-      می‌شود و فایل‌ها هرگز از مرورگر خارج نمی‌شوند.
-    </p>
-    <p>
-      در گوشه‌ی پایین صفحه یک شمارنده‌ی زنده هست که حجم داده‌های ارسالی به سرور
-      را نشان می‌دهد. هنگام یک تبدیل محلی، این عدد روی صفر می‌ماند.
-    </p>
-    <p style="background:var(--bg-muted);padding:10px;border-radius:6px;font-family:var(--font-mono);font-size:.85em">
-      بایت ارسال‌شده (تبدیل محلی): ${counters.userBytes} بایت<br>
-      متادیتا/API: ${counters.metaBytes} بایت در ${counters.requests} درخواست
-    </p>
-    <p>
-      می‌توانید خودتان در تب Network مرورگر (F12) بررسی کنید که هنگام یک تبدیل،
-      هیچ درخواستی با محتوای فایل شما ارسال نمی‌شود.
-    </p>
-  `;
-  ui.openModal({
-    title: "چطور مطمئن شوم؟",
-    content,
   });
 }
 

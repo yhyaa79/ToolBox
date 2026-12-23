@@ -8,9 +8,8 @@
 
 {% block content %}
 <div class="tool-page">
-  <a class="back-link" href="/">
+  <a class="icon-btn back-link" href="/" data-tip="همه ابزارها" aria-label="همه ابزارها">
     <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    همه ابزارها
   </a>
 
   <div class="tool-header">
@@ -19,10 +18,10 @@
       <h1 id="tool-title">{{ tool.title }}</h1>
       <p id="tool-description" class="tool-desc">{{ tool.description }}</p>
     </div>
-    <label class="ephemeral-switch" title="در این حالت تاریخچه ذخیره نمی‌شود">
+    <label class="check">
       <input type="checkbox" id="ephemeral-toggle">
-      <span class="switch" aria-hidden="true"></span>
-      <span>حالت خصوصی</span>
+      <span class="check-box" aria-hidden="true"></span>
+      <span>خصوصی</span>
     </label>
   </div>
 
@@ -30,35 +29,29 @@
 
   <section id="tool-container">
     <div class="panel">
-      <h2 class="panel-title"><b>۱</b> ورودی</h2>
+      <h2 class="panel-title">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+        ورودی
+      </h2>
       <form id="tool-form" class="tool-form" novalidate></form>
     </div>
 
     <div id="flow" class="flow" data-state="idle" aria-hidden="true">
-      <svg viewBox="0 0 160 150" fill="none">
-        <defs>
-          <linearGradient id="flow-grad" x1="80" y1="0" x2="80" y2="150" gradientUnits="userSpaceOnUse">
-            <stop offset="0" class="flow-stop-a" stop-opacity="0"/>
-            <stop offset=".45" class="flow-stop-a"/>
-            <stop offset="1" class="flow-stop-b"/>
-          </linearGradient>
-        </defs>
-        <path d="M60 0h40c0 34-2 58 0 74 1 9 7 12 17 12h8c8 0 11 8 5 14l-43 43c-4 4-10 4-14 0l-43-43c-6-6-3-14 5-14h8c10 0 16-3 17-12 2-16 0-40 0-74Z" fill="url(#flow-grad)"/>
-        <g class="flow-chevrons" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m68 36 12 11 12-11"/>
-          <path d="m68 62 12 11 12-11"/>
-          <path d="m68 88 12 11 12-11"/>
-        </g>
-        <g class="flow-sparks" stroke="currentColor" stroke-width="3" stroke-linecap="round">
-          <path d="M30 34v14M23 41h14M132 52v10M127 57h10"/>
-          <circle cx="128" cy="22" r="3"/><circle cx="36" cy="70" r="2.5"/>
-        </g>
+      <svg viewBox="0 0 64 104" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path class="flow-line" d="M32 6v26M32 80v18" stroke="currentColor" stroke-width="3" stroke-dasharray="1 9"/>
+        <circle class="flow-node" cx="32" cy="56" r="21"/>
+        <path class="flow-arrow" d="M32 46v19M24 58l8 8 8-8" stroke-width="3.4"/>
       </svg>
     </div>
 
     <div class="panel panel-out" id="output-panel">
-      <h2 class="panel-title"><b>۲</b> خروجی</h2>
-      <p class="stale-note" id="stale-note" hidden>ورودی تغییر کرد؛ دوباره «انجام بده» را بزنید.</p>
+      <h2 class="panel-title">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg>
+        خروجی
+        <span class="stale-note" id="stale-note" data-tip="ورودی تغییر کرد؛ دوباره انجام دهید" tabindex="0" hidden>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></svg>
+        </span>
+      </h2>
       <div id="tool-result" class="tool-result" aria-live="polite"></div>
     </div>
   </section>

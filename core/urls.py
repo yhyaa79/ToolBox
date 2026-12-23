@@ -1,5 +1,6 @@
 # path: core/urls.py
 from django.urls import path
+from django.views.generic import TemplateView
 
 from . import views, views_api
 
@@ -7,6 +8,8 @@ urlpatterns = [
     path("", views.home, name="home"),
     path("tool/<slug:slug>/", views.tool_page, name="tool_page"),
     path("privacy/", views.privacy, name="privacy"),
+    path("about/", TemplateView.as_view(template_name="core/about.html"), name="about"),
+    path("help/", TemplateView.as_view(template_name="core/help.html"), name="help"),
 
     path("api/history/", views_api.history_collection, name="api_history_collection"),
     path("api/history/bulk-merge/", views_api.history_bulk_merge, name="api_history_bulk_merge"),

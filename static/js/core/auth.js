@@ -53,18 +53,13 @@ function setState(data) {
 export function renderHeaderState() {
   const btn = document.getElementById("header-login-btn");
   if (!btn) return;
-  const text = btn.querySelector(".login-text") || btn;
-  if (state.authenticated) {
-    text.textContent = state.username;
-    btn.title = "خروج";
-    btn.onclick = () => {
-      if (confirm("خروج از حساب؟")) logout();
-    };
-  } else {
-    text.textContent = "ورود";
-    btn.title = "ورود یا ثبت‌نام";
-    btn.onclick = () => openModal("login");
-  }
+  const label = state.authenticated ? `خروج (${state.username})` : "ورود";
+  btn.dataset.tip = label;
+  btn.setAttribute("aria-label", label);
+  btn.classList.toggle("logged", state.authenticated);
+  btn.onclick = state.authenticated
+    ? () => { if (confirm("خروج از حساب؟")) logout(); }
+    : () => openModal("login");
 }
 
 export async function logout() {

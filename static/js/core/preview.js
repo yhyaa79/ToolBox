@@ -39,13 +39,16 @@ function fallback(file, message) {
 export function filePreview(file, url) {
   const kind = fileKind(file);
   const name = file.name || "فایل";
+  const wrap = el("div", "preview-wrap");
   const box = el("figure", `preview preview-${kind}`);
+  const actions = el("div", "preview-actions");
   const stage = el("div", "preview-stage");
   const cantShow = () => stage.replaceChildren(fallback(file, "مرورگر نمی‌تواند این قالب را نشان دهد"));
 
   if (kind === "image") {
-    const button = el("button", "zoomable", `<span class="zoom-hint">${icon("zoomIn")} بزرگ‌نمایی</span>`);
+    const button = el("button", "zoomable");
     button.type = "button";
+    button.setAttribute("aria-label", "بزرگ‌نمایی");
     const img = el("img");
     img.alt = name;
     img.onerror = cantShow;
@@ -53,6 +56,12 @@ export function filePreview(file, url) {
     button.prepend(img);
     button.addEventListener("click", () => openLightbox(url, name));
     stage.append(button);
+    const zoom = el("button", "icon-btn", icon("expand"));
+    zoom.type = "button";
+    zoom.dataset.tip = "بزرگ‌نمایی";
+    zoom.setAttribute("aria-label", "بزرگ‌نمایی");
+    zoom.addEventListener("click", () => openLightbox(url, name));
+    actions.append(zoom);
   } else if (kind === "video" || kind === "audio") {
     if (kind === "audio") stage.append(el("span", "audio-art", icon("audio")));
     const media = el(kind);
@@ -66,11 +75,14 @@ export function filePreview(file, url) {
     const frame = el("iframe");
     frame.title = name;
     frame.src = url;
-    const open = el("a", "btn btn-small", `${icon("zoomIn")} باز کردن تمام‌صفحه`);
+    const open = el("a", "icon-btn", icon("expand"));
+    open.dataset.tip = "تمام‌صفحه";
+    open.setAttribute("aria-label", "تمام‌صفحه");
     open.href = url;
     open.target = "_blank";
     open.rel = "noopener";
-    stage.append(frame, open);
+    stage.append(frame);
+    actions.append(open);
   } else if (kind === "text") {
     const pre = el("pre", "result-value");
     pre.dir = "auto";
@@ -82,10 +94,13 @@ export function filePreview(file, url) {
     stage.append(fallback(file, "این نوع فایل پیش‌نمایش ندارد"));
   }
 
-  const caption = el("figcaption");
+  const caption = el("div", "preview-name");
   caption.textContent = `${name} · ${formatSize(file.size)}`;
-  box.append(stage, caption);
-  return box;
+  const head = el("div", "preview-head");
+  head.append(caption, actions);
+  box.append(stage);
+  wrap.append(head, box);
+  return wrap;
 }
 
 export function openLightbox(url, name) {
@@ -97,10 +112,10 @@ export function openLightbox(url, name) {
   root.innerHTML = `
     <div class="lightbox-box">
       <div class="lightbox-bar">
-        <button type="button" class="icon-btn" data-z="out" aria-label="کوچک‌تر">${icon("zoomOut")}</button>
+        <button type="button" class="icon-btn" data-z="out" aria-label="کوچک‌تر" data-tip="کوچک‌تر">${icon("zoomOut")}</button>
         <span class="lightbox-zoom">۱۰۰٪</span>
-        <button type="button" class="icon-btn" data-z="in" aria-label="بزرگ‌تر">${icon("zoomIn")}</button>
-        <button type="button" class="icon-btn lightbox-close" aria-label="بستن">${icon("close")}</button>
+        <button type="button" class="icon-btn" data-z="in" aria-label="بزرگ‌تر" data-tip="بزرگ‌تر">${icon("zoomIn")}</button>
+        <button type="button" class="icon-btn lightbox-close" aria-label="بستن" data-tip="بستن">${icon("close")}</button>
       </div>
       <div class="lightbox-stage"><img alt=""></div>
     </div>`;
