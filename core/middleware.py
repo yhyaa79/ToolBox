@@ -4,7 +4,7 @@
 CSP policy allows:
   - 'self' for our own scripts/styles
   - 'wasm-unsafe-eval' for FFmpeg.wasm, HEIC WASM
-  - blob: for dynamically-loaded workers (pdf.js worker, FFmpeg worker)
+  - blob: for dynamically-loaded workers (pdf.js worker, FFmpeg worker) and PDF preview
   - https://cdn.jsdelivr.net for lazy-loaded CDN libraries
 """
 import secrets
@@ -25,6 +25,7 @@ class SecurityHeadersMiddleware:
             "font-src 'self'; "
             "connect-src 'self' blob: https://cdn.jsdelivr.net; "
             "media-src 'self' blob:; "
+            "frame-src 'self' blob:; "
             "worker-src 'self' blob:; "
             "frame-ancestors 'none'; "
             "base-uri 'self'; "

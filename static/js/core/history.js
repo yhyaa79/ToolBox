@@ -1,6 +1,7 @@
 // path: static/js/core/history.js
 // Guest history in localStorage. Syncs with API after login.
-// File bytes are NEVER stored - only small summaries.
+// File bytes are NEVER stored. Full text stays in this browser only;
+// the server receives the same short summaries as before.
 
 import * as storage from "./storage.js";
 
@@ -12,6 +13,10 @@ const SERVER_MAX_BYTES = 100 * 1024;
 function getCsrfToken() {
   const m = document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/);
   return m ? decodeURIComponent(m[1]) : "";
+}
+
+function jsonHeaders() {
+  return { "Content-Type": "application/json", "X-CSRFToken": getCsrfToken() };
 }
 
 export function getAll() {
@@ -48,32 +53,59 @@ export function add(item) {
   return entry;
 }
 
+function update(id, patch) {
+  save(getAll().map((x) => (x.id === id ? { ...x, ...patch } : x)));
+}
+
 export function remove(id) {
-  const items = getAll().filter((x) => x.id !== id);
-  save(items);
+  save(getAll().filter((x) => x.id !== id));
 }
 
 export function clear() {
   save([]);
 }
 
+// فقط خلاصه‌ی کوتاه به سرور می‌رود (بدون فیلد data)
+function forServer(x) {
+  const body = {
+    toolId: x.toolSlug || x.toolId,
+    toolTitle: x.toolTitle,
+    inputSummary: x.inputSummary,
+    outputSummary: x.outputSummary,
+  };
+  body.sizeBytes = JSON.stringify(body).length * 2;
+  return body;
+}
+
+// Save one new entry to the server (authenticated user)
+export async function pushToServer(entry) {
+  const body = forServer(entry);
+  if (body.sizeBytes > SERVER_MAX_BYTES) return;
+  const res = await fetch("/api/history/", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: jsonHeaders(),
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) return;
+  const data = await res.json();
+  update(entry.id, { serverId: data.id, synced: true });
+}
+
 // Merge local guest history into server once logged in.
 export async function mergeGuestToServer() {
-  const guest = getAll();
-  if (!guest.length) return { created: 0 };
-  const small = guest.filter((x) => (x.sizeBytes || 0) <= SERVER_MAX_BYTES);
-  if (!small.length) return { created: 0 };
+  const pending = getAll().filter((x) => !x.synced);
+  if (!pending.length) return { created: 0 };
 
   const res = await fetch("/api/history/bulk-merge/", {
     method: "POST",
     credentials: "same-origin",
-    headers: {
-      "Content-Type": "application/json",
-      "X-CSRFToken": getCsrfToken(),
-    },
-    body: JSON.stringify({ items: small }),
+    headers: jsonHeaders(),
+    body: JSON.stringify({ items: pending.map(forServer) }),
   });
   if (!res.ok) return { created: 0 };
+  const ids = new Set(pending.map((x) => x.id));
+  save(getAll().map((x) => (ids.has(x.id) ? { ...x, synced: true } : x)));
   return res.json();
 }
 

@@ -53,14 +53,15 @@ function setState(data) {
 export function renderHeaderState() {
   const btn = document.getElementById("header-login-btn");
   if (!btn) return;
+  const text = btn.querySelector(".login-text") || btn;
   if (state.authenticated) {
-    btn.textContent = state.username;
+    text.textContent = state.username;
     btn.title = "خروج";
     btn.onclick = () => {
       if (confirm("خروج از حساب؟")) logout();
     };
   } else {
-    btn.textContent = "ورود";
+    text.textContent = "ورود";
     btn.title = "ورود یا ثبت‌نام";
     btn.onclick = () => openModal("login");
   }

@@ -126,9 +126,13 @@ export function renderIndicator() {
   if (!el) return;
   state.indicatorEl = el;
   el.innerHTML = `
-    <strong>پردازش محلی — فایل شما آپلود نمی‌شود</strong>
-    <span>بایت ارسال‌شده به سرور: <span class="sent-bytes">۰ بایت</span></span>
-    <span class="meta-bytes">متادیتا/API: ۰ بایت · ۰ درخواست</span>
+    <details>
+      <summary>🔒 فایل شما آپلود نمی‌شود</summary>
+      <div class="privacy-details">
+        <span>از فایل شما ارسال شده: <span class="sent-bytes">۰ بایت</span></span>
+        <span class="meta-bytes">متادیتا/API: ۰ بایت · ۰ درخواست</span>
+      </div>
+    </details>
   `;
   render();
 }
