@@ -5,8 +5,9 @@
 
 import { makePair } from "../_base.js";
 
-export default makePair({
+const tool = makePair({
   category: "length",
   from: "cm",
   to: "m",
 });
+export default { ...tool, slug: "cm-to-m" };

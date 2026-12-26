@@ -69,7 +69,8 @@ function getFavorites() {
 
 // نام فارسی دسته‌ی هر ابزار
 function categoryOf(t) {
-  return t.categoryTitle || catName(t.category, t.slug);
+  const root = t.category.split("/")[0];
+  return ({ calculator: "حساب و تاریخ", unit_converter: "تبدیل واحد", image_tools: "عکس", media_tools: "صدا و ویدیو", file_converter: "فایل و PDF", text_tools: "متن" })[root] || t.categoryTitle || catName(t.category, t.slug);
 }
 
 // هر دسته رنگ خودش را دارد؛ ابزارها هم همان رنگ دسته را می‌گیرند
@@ -112,27 +113,28 @@ async function initHome() {
   let selectedCat = "";
   let query = "";
 
-  const categories = [...new Set(data.manifest.map(categoryOf))];
+  const priorities = ["date-converter", "unit-converter", "compress", "resize", "crop", "any-to-jpg", "image-info", "strip-metadata", "images-to-pdf", "pdf-merge", "pdf-split", "pdf-compress", "pdf-to-text", "txt-to-pdf", "word-count", "remove-duplicates-lines", "sort-lines", "reverse", "mp4-to-mp3", "video-compress", "mute", "trim", "audio-trim", "wav-to-mp3", "audio-info", "percentage-calculator", "age-calculator"];
+  const priority = t => { const i = priorities.indexOf(t.slug); return i < 0 ? 999 : i; };
+  data.manifest.sort((a,b) => priority(a) - priority(b));
+  const categories = ["حساب و تاریخ", "تبدیل واحد", "عکس", "فایل و PDF", "صدا و ویدیو", "متن"].filter(name => data.manifest.some(t => categoryOf(t) === name));
   catFilters.innerHTML = ["", ...categories].map((name) => {
     const tools = name ? data.manifest.filter((t) => categoryOf(t) === name) : data.manifest;
     const k = name
       ? { icon: kindOf(tools[0].category, tools[0].slug).icon, hue: kindFor(tools[0]).hue }
       : { icon: "grid", hue: HUES[0] };
     return `
-      <button type="button" class="cat-card tinted ${name === "" ? "active" : ""}" style="--hue:${k.hue}" data-cat="${ui.escapeAttr(name)}">
+      <button type="button" class="cat-card tinted ${name === "" ? "active" : ""}" style="--hue:${k.hue}" data-cat="${ui.escapeAttr(name)}" aria-pressed="${name === ""}">
         <span class="tile-ic">${icon(k.icon)}</span>
         <span>${name ? ui.escapeHtml(name) : "همه"}<small>${tools.length.toLocaleString("fa-IR")} ابزار</small></span>
       </button>`;
   }).join("");
 
-  const tagCounts = new Map();
-  for (const t of data.manifest) for (const tag of t.tags || []) tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
-  const topTags = [...tagCounts].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([tag]) => tag);
-  if (tagCloud) {
-    tagCloud.innerHTML = topTags
-      .map((tag) => `<button type="button" class="chip" data-tag="${ui.escapeAttr(tag)}">${ui.escapeHtml(tag)}</button>`)
-      .join("");
-  }
+  const suggestions = ["تبدیل وزن", "تبدیل تاریخ", "کم کردن حجم عکس", "شمارش کلمات"];
+  if (tagCloud) tagCloud.innerHTML = suggestions.map((tag) => `<button type="button" class="chip" data-tag="${ui.escapeAttr(tag)}">${ui.escapeHtml(tag)}</button>`).join("");
+  let expanded = false;
+  const popular = ["date-converter", "unit-converter", "compress", "percentage-calculator", "word-count", "images-to-pdf"];
+  const resetSearch = document.getElementById("search-clear");
+  resetSearch?.addEventListener("click", () => { searchInput.value = ""; setQuery(""); searchInput.focus(); });
 
   // ابزارهای نشان‌شده و اخیراً استفاده‌شده
   const renderQuick = () => {
@@ -152,38 +154,34 @@ async function initHome() {
   const render = () => {
     const favs = getFavorites();
     const searching = !!normalize(query);
+    if (resetSearch) resetSearch.hidden = !query;
+    document.getElementById("listing-title").textContent = searching ? "نتیجهٔ جستجو" : selectedCat || (expanded ? "همهٔ ابزارها" : "کارهای روزمره");
     main.classList.toggle("searching", searching);
     renderQuick();
 
     if (searching) {
-      const { found, related } = search(data.manifest, query, categoryOf);
+      const { found } = search(data.manifest, query, categoryOf);
       count.textContent = `${fa(found.length)} نتیجه`;
       if (found.length) {
-        list.innerHTML = grid(found, favs) +
-          (related.length ? `<h3 class="group-title">ابزارهای مشابه</h3>${grid(related, favs)}` : "");
+        list.innerHTML = grid(found, favs);
       } else {
-        list.innerHTML = `<div class="empty-state">${icon("search")}<p>ابزاری برای «${ui.escapeHtml(query)}» پیدا نشد. این‌ها را ببینید:</p></div>${grid(data.manifest.slice(0, 9), favs)}`;
+        list.innerHTML = `<div class="empty-state">${icon("search")}<p>ابزاری برای «${ui.escapeHtml(query)}» پیدا نشد. نام کوتاه‌تری بنویسید یا جستجو را پاک کنید.</p><button type="button" class="btn" id="empty-clear">پاک کردن جستجو</button></div>`;
       }
+      document.getElementById("empty-clear")?.addEventListener("click", () => { searchInput.value = ""; setQuery(""); searchInput.focus(); });
       return;
     }
 
     const filtered = selectedCat ? data.manifest.filter((t) => categoryOf(t) === selectedCat) : data.manifest;
-    count.textContent = `${fa(filtered.length)} ابزار`;
-    const groups = new Map();
-    for (const t of filtered) {
-      const name = categoryOf(t);
-      if (!groups.has(name)) groups.set(name, []);
-      groups.get(name).push(t);
-    }
-    list.innerHTML = [...groups].map(([name, tools]) => `
-      <h3 class="group-title tinted" style="--hue:${kindFor(tools[0]).hue}">${icon(kindOf(tools[0].category, tools[0].slug).icon)} <span>${ui.escapeHtml(name)}</span></h3>
-      ${grid(tools, favs)}
-    `).join("");
+    const shown = expanded ? filtered : selectedCat ? filtered.slice(0, 8) : popular.map((slug) => filtered.find((t) => t.slug === slug)).filter(Boolean);
+    count.textContent = `${fa(shown.length)} از ${fa(filtered.length)} ابزار`;
+    list.innerHTML = grid(shown, favs) + (shown.length < filtered.length ? '<button type="button" class="btn browse-more" id="show-more">دیدن همهٔ ابزارهای این بخش</button>' : "");
+    document.getElementById("show-more")?.addEventListener("click", () => { expanded = true; render(); });
   };
 
   const selectCategory = (name) => {
     selectedCat = name;
-    catFilters.querySelectorAll(".cat-card").forEach((c) => c.classList.toggle("active", c.dataset.cat === name));
+    expanded = false;
+    catFilters.querySelectorAll(".cat-card").forEach((c) => { c.classList.toggle("active", c.dataset.cat === name); c.setAttribute("aria-pressed", String(c.dataset.cat === name)); });
   };
 
   const setQuery = (value) => {
@@ -195,7 +193,7 @@ async function initHome() {
 
   searchInput.addEventListener("input", (e) => setQuery(e.target.value));
   searchInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && query) list.querySelector(".tool-card")?.click();
+    if (e.key === "Enter") { e.preventDefault(); document.getElementById("listing-title")?.scrollIntoView({block:"start"}); }
   });
 
   tagCloud?.addEventListener("click", (e) => {
@@ -226,6 +224,7 @@ async function initHome() {
   });
 
   setQuery(searchInput.value);
+  if (new URLSearchParams(location.search).has("focus")) searchInput.focus();
 }
 
 // ============================================================
@@ -292,9 +291,17 @@ function renderToolForm(tool) {
   if (!form) return;
   form.innerHTML = "";
 
+  const advanced = document.createElement("details");
+  advanced.className = "advanced-settings";
+  advanced.innerHTML = '<summary>تنظیمات بیشتر <small>اختیاری</small></summary>';
   for (const spec of tool.inputs || []) {
-    form.appendChild(buildInputRow(spec));
+    (spec.advanced ? advanced : form).appendChild(buildInputRow(spec));
   }
+  if (advanced.children.length > 1) form.appendChild(advanced);
+  const feedback = document.createElement("div");
+  feedback.id = "compute-feedback";
+  feedback.setAttribute("role", "status");
+  form.appendChild(feedback);
 
   const example = (tool.examples || []).find((ex) =>
     !ex.test && ex.inputs && typeof ex.inputs === "object" &&
@@ -304,11 +311,33 @@ function renderToolForm(tool) {
   const actions = document.createElement("div");
   actions.className = "form-actions";
   actions.innerHTML = `
-    <button type="submit" class="btn btn-primary btn-run">${icon("wand")} انجام بده</button>
-    ${example ? `<button type="button" class="icon-btn boxed" id="btn-example" data-tip="امتحان با نمونه" aria-label="امتحان با نمونه">${icon("play")}</button>` : ""}
-    <button type="button" class="icon-btn boxed" id="btn-reset" data-tip="پاک کردن" aria-label="پاک کردن">${icon("eraser")}</button>
+    <button type="submit" class="btn btn-primary btn-run">${icon("wand")} دریافت نتیجه</button>
+    ${example ? `<button type="button" class="icon-btn boxed" id="btn-example" data-tip="امتحان با نمونه" aria-label="امتحان با نمونه">${icon("play")} امتحان با نمونه</button>` : ""}
+    <button type="button" class="icon-btn boxed" id="btn-reset" data-tip="پاک کردن" aria-label="پاک کردن">${icon("eraser")} پاک کردن</button>
   `;
   form.appendChild(actions);
+  const syncFields = () => {
+    for (const spec of tool.inputs || []) {
+      const el = document.getElementById(`input-${spec.name}`);
+      if (spec.dependsOn) {
+        const source = document.getElementById(`input-${spec.dependsOn}`);
+        const group = source.value.split(":")[0];
+        const allowed = spec.options.filter(o => o.value.startsWith(`${group}:`));
+        const value = el.value;
+        el.replaceChildren(...allowed.map(o => Object.assign(document.createElement("option"), {value:o.value,textContent:o.label,defaultSelected:o.value === String(spec.default)})));
+        el.value = allowed.some(o => o.value === value) ? value : allowed[0].value;
+      }
+      if (spec.visibleWhen) {
+        const visible = spec.visibleWhen.values.includes(document.getElementById(`input-${spec.visibleWhen.field}`).value);
+        el.closest(".form-row").hidden = !visible;
+        el.disabled = !visible;
+      }
+    }
+  };
+  form.addEventListener("change", syncFields);
+  form.addEventListener("reset", () => queueMicrotask(syncFields));
+  syncFields();
+  tool.enhanceForm?.(form);
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -319,6 +348,7 @@ function renderToolForm(tool) {
 
   form.querySelector("#btn-example")?.addEventListener("click", async () => {
     fillInputs(example.inputs);
+    syncFields();
     await runCompute();
   });
 
@@ -326,6 +356,7 @@ function renderToolForm(tool) {
     form.reset();
     form.querySelectorAll('input[type="file"]').forEach((i) => i.dispatchEvent(new Event("change")));
     clearErrors();
+    document.getElementById("compute-feedback").textContent = "";
     data.currentInputs = null;
     data.currentOutputs = null;
     renderEmptyOutput();
@@ -359,6 +390,7 @@ function onInputChange() {
   if (!data.currentOutputs) return setFlow(hasInput() ? "ready" : "idle");
   setFlow("ready");
   document.getElementById("output-panel")?.classList.add("stale");
+  document.getElementById("compute-feedback").textContent = "اطلاعات تغییر کرد؛ برای نتیجهٔ تازه دوباره «دریافت نتیجه» را بزنید.";
   const note = document.getElementById("stale-note");
   if (note) note.hidden = false;
 }
@@ -431,16 +463,17 @@ const EMPTY_ART = { image: "image", video: "video", audio: "audio", pdf: "pdf", 
 function renderEmptyOutput() {
   resetOutput(false);
   setFlow(hasInput() ? "ready" : "idle");
+  document.getElementById("tool-result")?.classList.remove("numeric-results");
   const kinds = [...new Set(outputKinds())];
   document.getElementById("tool-result").innerHTML = `
-    <div class="output-empty">${kinds.map((k) => icon(EMPTY_ART[k] || "file")).join("")}</div>`;
+    <div class="output-empty">${kinds.map((k) => icon(EMPTY_ART[k] || "file")).join("")}<p>نتیجه اینجا نمایش داده می‌شود.</p><small>اطلاعات را وارد کنید و «دریافت نتیجه» را بزنید.</small></div>`;
 }
 
 function renderRelated() {
   const box = document.getElementById("related");
   if (!box) return;
   const tools = data.manifest
-    .filter((t) => categoryOf(t) === categoryOf(data.toolMeta) && t.slug !== data.toolMeta.slug)
+    .filter((t) => t.category === data.toolMeta.category && t.slug !== data.toolMeta.slug)
     .slice(0, 3);
   if (!tools.length) return;
   box.hidden = false;
@@ -471,7 +504,8 @@ function buildInputRow(spec) {
   if (spec.type === "file") {
     const dz = document.createElement("div");
     dz.className = "dropzone";
-    dz.innerHTML = `${icon("upload")}<div class="dropzone-text"></div>`;
+    dz.innerHTML = `${icon("upload")}<div class="dropzone-text"></div><small>از گوشی یا رایانهٔ خود انتخاب کنید</small><small class="file-formats"></small>`;
+    dz.querySelector(".file-formats").textContent = spec.accept ? `نوع فایل: ${spec.accept}` : "";
     const input = document.createElement("input");
     input.type = "file";
     input.id = `input-${spec.name}`;
@@ -510,8 +544,9 @@ function buildInputRow(spec) {
       }
       case "number": {
         el = document.createElement("input");
-        el.type = "number";
-        el.step = "any";
+        el.type = "text";
+        el.inputMode = "decimal";
+        el.dir = "ltr";
         break;
       }
       case "date": {
@@ -527,6 +562,13 @@ function buildInputRow(spec) {
     el.id = `input-${spec.name}`;
     el.name = spec.name;
     if (spec.required) el.required = true;
+    if (spec.default !== undefined) {
+      if (spec.type === "checkbox") el.defaultChecked = !!spec.default;
+      else if (spec.type === "select") Array.from(el.options).forEach(o => o.defaultSelected = o.value === String(spec.default));
+      else el.defaultValue = spec.default;
+    }
+    if (spec.min !== undefined) el.min = spec.min;
+    if (spec.max !== undefined) el.max = spec.max;
     if (spec.placeholder) el.placeholder = spec.placeholder;
     else if (spec.type === "textarea") el.placeholder = "اینجا بنویسید…";
     if (spec.type === "textarea") el.dir = "auto";
@@ -564,6 +606,13 @@ function buildInputRow(spec) {
 
   const err = document.createElement("div");
   err.className = "form-error";
+  err.id = `error-${spec.name}`;
+  const control = row.querySelector("input, select, textarea");
+  control?.setAttribute("aria-describedby", `error-${spec.name}`);
+  if (spec.help) {
+    const help = document.createElement("small"); help.className = "field-hint"; help.id = `help-${spec.name}`; help.textContent = spec.help; row.appendChild(help);
+    control?.setAttribute("aria-describedby", `help-${spec.name} error-${spec.name}`);
+  }
   err.dataset.errorFor = spec.name;
   err.setAttribute("aria-live", "polite");
   row.appendChild(err);
@@ -646,45 +695,23 @@ function attachDropzone(dz, input, previews) {
 function showFieldError(name, message) {
   const el = document.querySelector(`[data-error-for="${name}"]`);
   if (el) el.textContent = message;
+  document.getElementById(`input-${name}`)?.setAttribute("aria-invalid", "true");
 }
 
 function clearErrors() {
+  document.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
   document.querySelectorAll(".form-error").forEach((e) => (e.textContent = ""));
 }
 
 // پنجره‌ی «در حال انجام»: تا پایان کار هیچ چیز قابل کلیک نیست
 function showBusy() {
-  const locked = [...document.querySelectorAll("body > header, body > main, body > footer, body > .drawer")];
-  locked.forEach((el) => (el.inert = true));
-  document.activeElement?.blur();
-
-  const k = kindFor(data.toolMeta);
-  const overlay = document.createElement("div");
-  overlay.className = "busy";
-  overlay.setAttribute("role", "alertdialog");
-  overlay.setAttribute("aria-modal", "true");
-  overlay.setAttribute("aria-label", "در حال انجام");
-  overlay.tabIndex = -1;
-  overlay.innerHTML = `
-    <div class="busy-card">
-      <div class="busy-ring">
-        <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
-          <circle class="busy-track" cx="50" cy="50" r="44"/>
-          <circle class="busy-arc" cx="50" cy="50" r="44"/>
-        </svg>
-        ${icon(k.icon)}
-      </div>
-      <p>در حال انجام…</p>
-      <div class="busy-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-    </div>`;
-  document.body.appendChild(overlay);
-  document.body.classList.add("is-busy");
-  overlay.focus();
-
+  const button = document.querySelector(".btn-run");
+  const previous = button?.innerHTML;
+  if (button) button.textContent = "در حال آماده‌سازی نتیجه…";
+  document.getElementById("tool-container")?.setAttribute("aria-busy", "true");
   return () => {
-    overlay.remove();
-    document.body.classList.remove("is-busy");
-    locked.forEach((el) => (el.inert = false));
+    if (button) button.innerHTML = previous;
+    document.getElementById("tool-container")?.removeAttribute("aria-busy");
   };
 }
 
@@ -697,14 +724,14 @@ async function runCompute() {
 
   for (const spec of tool.inputs || []) {
     const el = document.querySelector(`#input-${spec.name}`);
-    if (!el) continue;
+    if (!el || el.disabled) continue;
     let value;
     if (spec.type === "file") {
       value = spec.multiple ? Array.from(el.files) : (el.files[0] || null);
     } else if (spec.type === "checkbox") {
       value = el.checked;
     } else if (spec.type === "number") {
-      const raw = el.value;
+      const raw = el.value.trim().replace(/[۰-۹]/g, c => String(c.charCodeAt(0) - 1776)).replace(/[٠-٩]/g, c => String(c.charCodeAt(0) - 1632)).replace(/٫/g, ".").replace(/[٬,]/g, "");
       value = raw === "" ? null : Number(raw);
     } else {
       value = el.value;
@@ -719,12 +746,19 @@ async function runCompute() {
     if (spec.type === "number" && value !== null && value !== undefined && !Number.isFinite(value)) {
       errors.push({ name: spec.name, message: `${spec.label} باید عدد باشد` });
     }
+    if (spec.type === "number" && Number.isFinite(value)) {
+      if (spec.min !== undefined && value < spec.min) errors.push({name:spec.name, message:`حداقل مقدار ${spec.min} است`});
+      if (spec.max !== undefined && value > spec.max) errors.push({name:spec.name, message:`حداکثر مقدار ${spec.max} است`});
+    }
     inputs[spec.name] = value;
   }
 
   clearErrors();
   if (errors.length) {
     for (const e of errors) showFieldError(e.name, e.message);
+    const first = document.getElementById(`input-${errors[0].name}`);
+    const details = first?.closest("details"); if (details) details.open = true;
+    first?.focus();
     return;
   }
 
@@ -733,8 +767,11 @@ async function runCompute() {
   data.currentOutputs = null;
   renderEmptyOutput();
   setFlow("busy");
+  const formControls = [...document.querySelectorAll("#tool-form input, #tool-form select, #tool-form textarea, #tool-form button")].filter(el => !el.disabled);
+  formControls.forEach(el => { el.disabled = true; });
   const hideBusy = showBusy();
-  const started = Date.now();
+  const feedback = document.getElementById("compute-feedback");
+  feedback.textContent = (tool.inputs || []).some(i => i.type === "file" && /video|audio/.test(i.accept || "")) ? "در حال پردازش فایل؛ فایل‌های بزرگ ممکن است چند دقیقه زمان ببرند. این صفحه را باز نگه دارید." : "در حال آماده‌سازی نتیجه…";
   let outputs = null;
   let failure = null;
   try {
@@ -743,22 +780,24 @@ async function runCompute() {
   } catch (err) {
     failure = err;
   }
-  // حداقل زمان نمایش تا پنجره چشمک نزند
-  await new Promise((r) => setTimeout(r, Math.max(0, 600 - (Date.now() - started))));
+
   hideBusy();
+  formControls.forEach(el => { el.disabled = false; });
   ui.setBusy(false);
   data.busy = false;
 
   if (failure) {
+    feedback.textContent = `انجام نشد: ${failure.message || failure}. اطلاعات یا فایل را بررسی کنید و دوباره تلاش کنید.`;
     renderEmptyOutput();
     ui.toast(`خطا در پردازش: ${failure.message || failure}`, "error", 5000);
     return;
   }
+  feedback.textContent = "نتیجه آماده است.";
   data.currentInputs = inputs;
   data.currentOutputs = outputs;
   rememberKinds(outputs);
   renderResult(outputs, tool);
-  document.getElementById("output-panel")?.scrollIntoView({ block: "nearest" });
+  document.getElementById("output-panel")?.scrollIntoView({ block: "start" });
   await recordHistory(inputs, outputs);
 }
 
@@ -771,12 +810,19 @@ function renderResult(outputs, tool) {
   resetOutput(true);
   setFlow("done");
   container.innerHTML = "";
+  const fileResult = Object.values(outputs || {}).some(v => v instanceof Blob || (Array.isArray(v) && v.some(x => x instanceof Blob)));
+  const details = document.createElement("details");
+  details.className = "result-details advanced-settings";
+  details.innerHTML = '<summary>جزئیات فایل</summary>';
+  const numericResults = !fileResult && (tool.outputs || []).filter(spec => typeof outputs?.[spec.name] === "number").length > 1;
+  container.classList.toggle("numeric-results", numericResults);
 
   for (const spec of tool.outputs || []) {
     const val = outputs?.[spec.name];
     if (val === undefined || val === null) continue;
     const card = document.createElement("div");
     card.className = "result-card";
+    if (typeof val === "number") card.classList.add("numeric-card");
 
     const label = document.createElement("div");
     label.className = "result-label";
@@ -793,8 +839,8 @@ function renderResult(outputs, tool) {
         const dl = document.createElement("a");
         dl.href = url;
         dl.download = file.name;
-        dl.className = "icon-btn accent";
-        dl.innerHTML = icon("download");
+        dl.className = "btn btn-primary download-result";
+        dl.innerHTML = `${icon("download")} ذخیرهٔ فایل`;
         dl.dataset.tip = "دانلود";
         dl.setAttribute("aria-label", "دانلود");
         const preview = filePreview(file, url);
@@ -810,14 +856,15 @@ function renderResult(outputs, tool) {
       const text = typeof val === "object" ? JSON.stringify(val, null, 2) : String(val);
       const pre = document.createElement("pre");
       pre.className = "result-value";
-      pre.textContent = text;
+      pre.textContent = typeof val === "number" ? val.toLocaleString("fa-IR", {maximumFractionDigits:10}) : text;
+      pre.dir = "auto";
       card.appendChild(pre);
 
       const row = document.createElement("div");
       row.className = "result-actions";
       row.innerHTML = `
-        <button type="button" class="icon-btn" data-tip="کپی" aria-label="کپی">${icon("copy")}</button>
-        <button type="button" class="icon-btn" data-tip="دانلود" aria-label="دانلود">${icon("download")}</button>`;
+        <button type="button" class="icon-btn" data-tip="کپی" aria-label="کپی">${icon("copy")} کپی</button>
+        <button type="button" class="icon-btn" data-tip="دانلود" aria-label="دانلود">${icon("download")} ذخیره</button>`;
       row.children[0].addEventListener("click", () => ui.copyToClipboard(text));
       row.children[1].addEventListener("click", () => {
         const a = document.createElement("a");
@@ -825,21 +872,23 @@ function renderResult(outputs, tool) {
         a.download = `${spec.name}.txt`;
         a.click();
       });
+      if (typeof val === "number") row.children[1].remove();
       const head = document.createElement("div");
       head.className = "field-head";
       head.append(label, row);
       card.append(head, pre);
     }
 
-    container.appendChild(card);
+    (fileResult && !(val instanceof Blob) && !(Array.isArray(val) && val.some(x => x instanceof Blob)) ? details : container).appendChild(card);
   }
+  if (details.children.length > 1) container.appendChild(details);
 
   const produces = tool.producesChain || [];
   if (registry.findCompatibleTools(data.manifest, produces, data.toolMeta.slug).length) {
     const chainBtn = document.createElement("button");
     chainBtn.type = "button";
     chainBtn.className = "icon-btn boxed next-btn";
-    chainBtn.innerHTML = icon("arrow");
+    chainBtn.innerHTML = `${icon("arrow")} استفاده در ابزار دیگر`;
     chainBtn.dataset.tip = "ادامه با ابزار دیگر";
     chainBtn.setAttribute("aria-label", "ادامه با ابزار دیگر");
     chainBtn.addEventListener("click", openChainPicker);
@@ -887,7 +936,7 @@ function renderChainBar() {
       `
       )
       .join('<span class="chain-arrow">←</span>')}
-    <button type="button" class="icon-btn" id="chain-clear" data-tip="پاک کردن مراحل" aria-label="پاک کردن مراحل">${icon("eraser")}</button>
+    <button type="button" class="icon-btn" id="chain-clear" data-tip="پاک کردن مراحل" aria-label="پاک کردن مراحل">${icon("eraser")} پاک کردن</button>
   `;
   bar.querySelectorAll(".chain-remove").forEach((btn) => {
     btn.addEventListener("click", () => {

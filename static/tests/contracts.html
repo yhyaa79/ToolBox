@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>Tool contract checks</title><h1>Tool contract checks</h1><pre id="status">Running…</pre><script type="module">
+const manifest=(await (await fetch('/static/js/tools/manifest.json',{cache:'no-cache'})).json()).tools;
+const failures=[];let passed=0;
+for(const meta of manifest) {
+ try {
+  const tool=(await import('/static/'+meta.module)).default;
+  if(typeof tool.compute!=='function') throw Error('missing compute');
+  if(tool.slug!==meta.slug) throw Error(`route mismatch: ${tool.slug}`);
+  passed++;
+ } catch(e) {failures.push(`${meta.slug}: ${e.message}`);}
+}
+const xml=(await import('/static/js/tools/file/data/xml_to_json.js')).default;
+try {
+ const result=await xml.compute({file:new File(['<root><item id="1">hello</item><item>world</item></root>'],'test.xml',{type:'application/xml'})});
+ const value=JSON.parse(result.json);if(value.root.item.length!==2||value.root.item[0]['@id']!=='1') throw Error('XML structure lost');
+ let rejected=false;try {await xml.compute({file:new File(['<invalid>'],'bad.xml')});}catch {rejected=true;}if(!rejected) throw Error('invalid XML accepted');
+} catch(e) {failures.push('XML conversion: '+e.message);}
+document.getElementById('status').textContent=JSON.stringify({passed,total:manifest.length,failures},null,2);
+</script>

@@ -1,3 +1,4 @@
+import { enhanceCropForm } from "../_crop_ui.js";
 // path: static/js/tools/image/edit/crop.js
 import {
   validateImageFile, decodeImage, stripExtension, makeOutputFile,
@@ -59,25 +60,26 @@ export default {
   id: "image_tools.edit.crop",
   slug: "crop",
   title: "برش تصویر",
-  description: "برش ناحیه انتخابی با مختصات عددی (x, y, عرض, ارتفاع)",
+  description: "عکس را انتخاب کنید و با کشیدن روی آن، قسمت دلخواه را ببُرید.",
   category: "image_tools/edit",
   tags: ["crop", "برش", "بریدن"],
   inputs: [
     { name: "file", type: "file", label: "فایل تصویر", accept: "image/*", required: true },
-    { name: "x", type: "number", label: "مبدأ X", unit: "px", required: true },
-    { name: "y", type: "number", label: "مبدأ Y", unit: "px", required: true },
-    { name: "width", type: "number", label: "عرض", unit: "px", required: true },
-    { name: "height", type: "number", label: "ارتفاع", unit: "px", required: true },
+    { name: "x", type: "number", advanced: true, min: 0, label: "مبدأ X", unit: "px", required: true },
+    { name: "y", type: "number", advanced: true, min: 0, label: "مبدأ Y", unit: "px", required: true },
+    { name: "width", type: "number", advanced: true, min: 1, label: "عرض", unit: "px", required: true },
+    { name: "height", type: "number", advanced: true, min: 1, label: "ارتفاع", unit: "px", required: true },
   ],
   outputs: [
     { name: "file", type: "file", label: "تصویر برش‌خورده" },
-    { name: "width", type: "number", label: "عرض", unit: "px" },
-    { name: "height", type: "number", label: "ارتفاع", unit: "px" },
+    { name: "width", type: "number", advanced: true, min: 1, label: "عرض", unit: "px" },
+    { name: "height", type: "number", advanced: true, min: 1, label: "ارتفاع", unit: "px" },
     { name: "size_kb", type: "number", label: "حجم", unit: "KB" },
     { name: "metadata_note", type: "text", label: "حریم خصوصی" },
   ],
   acceptsChain: ["image/*"],
   producesChain: ["image/*", "file"],
   compute,
+  enhanceForm: enhanceCropForm,
   examples: [],
 };

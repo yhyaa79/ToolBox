@@ -37,7 +37,7 @@ export default {
   tags: ["سن", "تاریخ تولد", "سالگرد"],
   inputs: [
     { name: "birth_date", type: "date", label: "تاریخ تولد", required: true },
-    { name: "as_of_date", type: "date", label: "محاسبه تا تاریخ (پیش‌فرض: امروز)", required: false },
+    { name: "as_of_date", advanced: true, type: "date", label: "محاسبه تا تاریخ (پیش‌فرض: امروز)", required: false },
   ],
   outputs: [
     { name: "years", type: "number", label: "سال" },

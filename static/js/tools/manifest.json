@@ -1693,7 +1693,7 @@
     },
     {
       "id": "media_tools.video.compress",
-      "slug": "compress",
+      "slug": "video-compress",
       "title": "فشرده‌سازی ویدیو",
       "description": "کاهش حجم با CRF قابل تنظیم (بالاتر = فشرده‌تر)",
       "category": "media_tools/video",
@@ -1702,7 +1702,7 @@
         "فشرده",
         "crf"
       ],
-      "module": "js/tools/media/video/compress.js",
+      "module": "js/tools/everyday/video-compress.js",
       "acceptsChain": [
         "video/*",
         "video/mp4",
@@ -2565,6 +2565,35 @@
         "number"
       ],
       "icon": "ruler"
+    },
+    {
+      "id": "everyday.units",
+      "slug": "unit-converter",
+      "title": "تبدیل وزن، طول و دما",
+      "description": "اطلاعات را وارد کنید و نتیجه را بگیرید.",
+      "category": "unit_converter",
+      "tags": [
+        "تبدیل وزن",
+        "کیلو",
+        "گرم",
+        "طول",
+        "دما"
+      ],
+      "module": "js/tools/everyday/units.js"
+    },
+    {
+      "id": "everyday.date",
+      "slug": "date-converter",
+      "title": "تبدیل تاریخ شمسی و میلادی",
+      "description": "اطلاعات را وارد کنید و نتیجه را بگیرید.",
+      "category": "calculator/date",
+      "tags": [
+        "تبدیل تاریخ",
+        "تقویم",
+        "شمسی",
+        "میلادی"
+      ],
+      "module": "js/tools/everyday/date.js"
     }
   ]
 }

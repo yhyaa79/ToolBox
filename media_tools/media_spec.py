@@ -62,7 +62,7 @@ TOOLS = [
        "برش از زمان شروع تا پایان مشخص",
        ["trim", "برش", "زمان"],
        _V_ACCEPTS, ["video/*", "file"], "scissors"),
-    _t("video", "compress", "compress", "فشرده‌سازی ویدیو",
+    _t("video", "video-compress", "compress", "فشرده‌سازی ویدیو",
        "کاهش حجم با CRF قابل تنظیم (بالاتر = فشرده‌تر)",
        ["compress", "فشرده", "crf"],
        _V_ACCEPTS, ["video/mp4", "video/*", "file"], "minimize"),

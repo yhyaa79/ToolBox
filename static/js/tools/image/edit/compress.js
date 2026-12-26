@@ -35,9 +35,9 @@ export default {
   tags: ["compress", "فشرده", "کیفیت"],
   inputs: [
     { name: "file", type: "file", label: "فایل تصویر", accept: "image/*", required: true },
-    { name: "quality", type: "number", label: "کیفیت (۱۰ تا ۱۰۰)", required: true },
+    { name: "quality", advanced: true, default: 75, min: 10, max: 100, type: "number", label: "کیفیت (۱۰ تا ۱۰۰)", required: true },
     {
-      name: "format", type: "select", label: "فرمت خروجی", required: true,
+      name: "format", advanced: true, type: "select", label: "فرمت خروجی", required: true,
       options: [
         { value: "jpg", label: "JPG" },
         { value: "webp", label: "WebP" },
