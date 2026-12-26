@@ -1,6 +1,8 @@
 // path: static/js/core/ui.js
 // Shared UI primitives: toast, modal, copy, spinner, dropzone helpers.
 
+import { icon } from "./icons.js";
+
 let busyCount = 0;
 
 export function escapeHtml(s) {
@@ -87,7 +89,8 @@ export function openModal({ title, content, footer, onClose, className = "" }) {
   closeBtn.type = "button";
   closeBtn.className = "modal-close";
   closeBtn.setAttribute("aria-label", "بستن");
-  closeBtn.textContent = "×";
+  closeBtn.dataset.tip = "بستن";
+  closeBtn.innerHTML = icon("close");
   closeBtn.addEventListener("click", closeModal);
   header.appendChild(h2);
   header.appendChild(closeBtn);

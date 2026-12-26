@@ -116,7 +116,9 @@ async function initHome() {
   const priorities = ["date-converter", "unit-converter", "compress", "resize", "crop", "any-to-jpg", "image-info", "strip-metadata", "images-to-pdf", "pdf-merge", "pdf-split", "pdf-compress", "pdf-to-text", "txt-to-pdf", "word-count", "remove-duplicates-lines", "sort-lines", "reverse", "mp4-to-mp3", "video-compress", "mute", "trim", "audio-trim", "wav-to-mp3", "audio-info", "percentage-calculator", "age-calculator"];
   const priority = t => { const i = priorities.indexOf(t.slug); return i < 0 ? 999 : i; };
   data.manifest.sort((a,b) => priority(a) - priority(b));
-  const categories = ["حساب و تاریخ", "تبدیل واحد", "عکس", "فایل و PDF", "صدا و ویدیو", "متن"].filter(name => data.manifest.some(t => categoryOf(t) === name));
+  const order = ["حساب و تاریخ", "تبدیل واحد", "عکس", "فایل و PDF", "صدا و ویدیو", "متن"];
+  const categories = [...new Set([...order, ...data.manifest.map(categoryOf)])]
+    .filter(name => data.manifest.some(t => categoryOf(t) === name));
   catFilters.innerHTML = ["", ...categories].map((name) => {
     const tools = name ? data.manifest.filter((t) => categoryOf(t) === name) : data.manifest;
     const k = name
@@ -174,6 +176,17 @@ async function initHome() {
     const filtered = selectedCat ? data.manifest.filter((t) => categoryOf(t) === selectedCat) : data.manifest;
     const shown = expanded ? filtered : selectedCat ? filtered.slice(0, 8) : popular.map((slug) => filtered.find((t) => t.slug === slug)).filter(Boolean);
     count.textContent = `${fa(shown.length)} از ${fa(filtered.length)} ابزار`;
+    if (expanded && !selectedCat) {
+      count.textContent = `${fa(shown.length)} ابزار`;
+      list.innerHTML = categories.map(name => {
+        const tools = shown.filter(t => categoryOf(t) === name);
+        return `<section class="tool-group">
+          <h3 class="group-title">${ui.escapeHtml(name)} <span class="tool-count">${fa(tools.length)}</span></h3>
+          ${grid(tools, favs)}
+        </section>`;
+      }).join("");
+      return;
+    }
     list.innerHTML = grid(shown, favs) + (shown.length < filtered.length ? '<button type="button" class="btn browse-more" id="show-more">دیدن همهٔ ابزارهای این بخش</button>' : "");
     document.getElementById("show-more")?.addEventListener("click", () => { expanded = true; render(); });
   };
@@ -186,7 +199,7 @@ async function initHome() {
 
   const setQuery = (value) => {
     query = value.trim();
-    if (query) selectCategory("");
+    if (query && selectedCat) selectCategory("");
     tagCloud?.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c.dataset.tag === query));
     render();
   };
@@ -207,9 +220,9 @@ async function initHome() {
     const btn = e.target.closest(".cat-card");
     if (!btn) return;
     searchInput.value = "";
-    setQuery("");
     selectCategory(btn.dataset.cat);
-    render();
+    expanded = !selectedCat;
+    setQuery("");
     count.closest(".home-section").scrollIntoView();
   });
 
@@ -223,7 +236,9 @@ async function initHome() {
     render();
   });
 
+  expanded = location.hash === "#all";
   setQuery(searchInput.value);
+  if (expanded) count.closest(".home-section").scrollIntoView();
   if (new URLSearchParams(location.search).has("focus")) searchInput.focus();
 }
 
@@ -268,16 +283,13 @@ async function initTool() {
 
   renderToolForm(tool);
   renderEmptyOutput();
-  renderChainBar();
   renderRelated();
 
   // Chain URL params
   const params = new URLSearchParams(window.location.search);
   const from = params.get("from");
-  const v = params.get("v");
-  if (from) {
-    await handleChainIncoming(v, params.get("bf"));
-  }
+  if (from) await handleChainIncoming(params);
+  if (from || window.history.state?.transferred) renderChainBar();
   if (params.get("h")) restoreFromHistory();
 
   // Self-test
@@ -311,9 +323,9 @@ function renderToolForm(tool) {
   const actions = document.createElement("div");
   actions.className = "form-actions";
   actions.innerHTML = `
-    <button type="submit" class="btn btn-primary btn-run">${icon("wand")} دریافت نتیجه</button>
-    ${example ? `<button type="button" class="icon-btn boxed" id="btn-example" data-tip="امتحان با نمونه" aria-label="امتحان با نمونه">${icon("play")} امتحان با نمونه</button>` : ""}
-    <button type="button" class="icon-btn boxed" id="btn-reset" data-tip="پاک کردن" aria-label="پاک کردن">${icon("eraser")} پاک کردن</button>
+    <button type="submit" class="btn btn-primary btn-run">${icon("arrow")} دریافت نتیجه</button>
+    ${example ? `<button type="button" class="icon-btn" id="btn-example" data-tip="امتحان با نمونه" aria-label="امتحان با نمونه">${icon("play")}</button>` : ""}
+    <button type="button" class="icon-btn" id="btn-reset" data-tip="پاک کردن" aria-label="پاک کردن">${icon("eraser")}</button>
   `;
   form.appendChild(actions);
   const syncFields = () => {
@@ -373,22 +385,8 @@ function fillInputs(values) {
   }
 }
 
-function hasInput() {
-  return (data.tool.inputs || []).some((spec) => {
-    const el = document.getElementById(`input-${spec.name}`);
-    if (!el || spec.type === "select" || spec.type === "checkbox") return false;
-    return spec.type === "file" ? el.files.length > 0 : el.value.trim() !== "";
-  });
-}
-
-function setFlow(state) {
-  const flow = document.getElementById("flow");
-  if (flow) flow.dataset.state = state;
-}
-
 function onInputChange() {
-  if (!data.currentOutputs) return setFlow(hasInput() ? "ready" : "idle");
-  setFlow("ready");
+  if (!data.currentOutputs) return;
   document.getElementById("output-panel")?.classList.add("stale");
   document.getElementById("compute-feedback").textContent = "اطلاعات تغییر کرد؛ برای نتیجهٔ تازه دوباره «دریافت نتیجه» را بزنید.";
   const note = document.getElementById("stale-note");
@@ -405,6 +403,7 @@ function resetOutput(hasResult) {
   panel?.classList.toggle("has-result", hasResult);
   const note = document.getElementById("stale-note");
   if (note) note.hidden = true;
+  panel?.querySelector(".panel-title .result-actions")?.remove();
 }
 
 function objectUrl(blob) {
@@ -462,11 +461,10 @@ const EMPTY_ART = { image: "image", video: "video", audio: "audio", pdf: "pdf", 
 // حالت خالی: فقط آیکون کم‌رنگ متناسب با نوع خروجی
 function renderEmptyOutput() {
   resetOutput(false);
-  setFlow(hasInput() ? "ready" : "idle");
   document.getElementById("tool-result")?.classList.remove("numeric-results");
   const kinds = [...new Set(outputKinds())];
   document.getElementById("tool-result").innerHTML = `
-    <div class="output-empty">${kinds.map((k) => icon(EMPTY_ART[k] || "file")).join("")}<p>نتیجه اینجا نمایش داده می‌شود.</p><small>اطلاعات را وارد کنید و «دریافت نتیجه» را بزنید.</small></div>`;
+    <div class="output-empty">${kinds.map((k) => icon(EMPTY_ART[k] || "file")).join("")}<p>اطلاعات را وارد کنید و «دریافت نتیجه» را بزنید.</p></div>`;
 }
 
 function renderRelated() {
@@ -477,8 +475,9 @@ function renderRelated() {
     .slice(0, 3);
   if (!tools.length) return;
   box.hidden = false;
-  box.innerHTML = `<h2>ابزارهای مشابه</h2><div class="tool-grid">${tools.map((t) => toolCard(t, getFavorites())).join("")}</div>`;
-  box.querySelectorAll(".fav-btn").forEach((b) => b.remove());
+  box.innerHTML = `<h2>ابزارهای مشابه</h2><div class="related-links">${tools.map(t => `
+    <a href="/tool/${encodeURIComponent(t.slug)}/">${ui.escapeHtml(t.title)}${icon("arrow")}</a>
+  `).join("")}</div>`;
 }
 
 function buildInputRow(spec) {
@@ -766,7 +765,6 @@ async function runCompute() {
   ui.setBusy(true);
   data.currentOutputs = null;
   renderEmptyOutput();
-  setFlow("busy");
   const formControls = [...document.querySelectorAll("#tool-form input, #tool-form select, #tool-form textarea, #tool-form button")].filter(el => !el.disabled);
   formControls.forEach(el => { el.disabled = true; });
   const hideBusy = showBusy();
@@ -792,7 +790,7 @@ async function runCompute() {
     ui.toast(`خطا در پردازش: ${failure.message || failure}`, "error", 5000);
     return;
   }
-  feedback.textContent = "نتیجه آماده است.";
+  feedback.textContent = "";
   data.currentInputs = inputs;
   data.currentOutputs = outputs;
   rememberKinds(outputs);
@@ -808,7 +806,6 @@ function isFileMeta(v) {
 function renderResult(outputs, tool) {
   const container = document.getElementById("tool-result");
   resetOutput(true);
-  setFlow("done");
   container.innerHTML = "";
   const fileResult = Object.values(outputs || {}).some(v => v instanceof Blob || (Array.isArray(v) && v.some(x => x instanceof Blob)));
   const details = document.createElement("details");
@@ -817,9 +814,9 @@ function renderResult(outputs, tool) {
   const numericResults = !fileResult && (tool.outputs || []).filter(spec => typeof outputs?.[spec.name] === "number").length > 1;
   container.classList.toggle("numeric-results", numericResults);
 
-  for (const spec of tool.outputs || []) {
-    const val = outputs?.[spec.name];
-    if (val === undefined || val === null) continue;
+  const visibleOutputs = (tool.outputs || []).filter(spec => outputs?.[spec.name] != null);
+  for (const spec of visibleOutputs) {
+    const val = outputs[spec.name];
     const card = document.createElement("div");
     card.className = "result-card";
     if (typeof val === "number") card.classList.add("numeric-card");
@@ -839,12 +836,14 @@ function renderResult(outputs, tool) {
         const dl = document.createElement("a");
         dl.href = url;
         dl.download = file.name;
-        dl.className = "btn btn-primary download-result";
-        dl.innerHTML = `${icon("download")} ذخیرهٔ فایل`;
+        dl.className = "icon-btn download-result";
+        dl.innerHTML = `${icon("download")}`;
         dl.dataset.tip = "دانلود";
         dl.setAttribute("aria-label", "دانلود");
         const preview = filePreview(file, url);
-        preview.querySelector(".preview-actions").appendChild(dl);
+        const actions = preview.querySelector(".preview-actions");
+        actions.appendChild(dl);
+        addTransferAction(actions, file);
         card.appendChild(preview);
       }
     } else if (isFileMeta(val)) {
@@ -863,8 +862,8 @@ function renderResult(outputs, tool) {
       const row = document.createElement("div");
       row.className = "result-actions";
       row.innerHTML = `
-        <button type="button" class="icon-btn" data-tip="کپی" aria-label="کپی">${icon("copy")} کپی</button>
-        <button type="button" class="icon-btn" data-tip="دانلود" aria-label="دانلود">${icon("download")} ذخیره</button>`;
+        <button type="button" class="icon-btn" data-tip="کپی" aria-label="کپی">${icon("copy")}</button>
+        <button type="button" class="icon-btn" data-tip="دانلود" aria-label="دانلود">${icon("download")}</button>`;
       row.children[0].addEventListener("click", () => ui.copyToClipboard(text));
       row.children[1].addEventListener("click", () => {
         const a = document.createElement("a");
@@ -873,30 +872,41 @@ function renderResult(outputs, tool) {
         a.click();
       });
       if (typeof val === "number") row.children[1].remove();
-      const head = document.createElement("div");
-      head.className = "field-head";
-      head.append(label, row);
-      card.append(head, pre);
+      if (typeof val === "number" || typeof val === "string") addTransferAction(row, val);
+      if (visibleOutputs.length === 1 && spec.label === "نتیجه" && !spec.unit) {
+        label.remove();
+        document.querySelector("#output-panel .panel-title").appendChild(row);
+      } else {
+        const head = document.createElement("div");
+        head.className = "field-head";
+        head.append(label, row);
+        card.prepend(head);
+      }
     }
 
     (fileResult && !(val instanceof Blob) && !(Array.isArray(val) && val.some(x => x instanceof Blob)) ? details : container).appendChild(card);
   }
   if (details.children.length > 1) container.appendChild(details);
-
-  const produces = tool.producesChain || [];
-  if (registry.findCompatibleTools(data.manifest, produces, data.toolMeta.slug).length) {
-    const chainBtn = document.createElement("button");
-    chainBtn.type = "button";
-    chainBtn.className = "icon-btn boxed next-btn";
-    chainBtn.innerHTML = `${icon("arrow")} استفاده در ابزار دیگر`;
-    chainBtn.dataset.tip = "ادامه با ابزار دیگر";
-    chainBtn.setAttribute("aria-label", "ادامه با ابزار دیگر");
-    chainBtn.addEventListener("click", openChainPicker);
-    container.appendChild(chainBtn);
-  }
 }
 
-// path: core/app.js — اگر وجود ندارد اضافه کنید
+function addTransferAction(actions, value) {
+  const type = value instanceof File ? value.type || "file" : typeof value === "number" ? "number" : "text";
+  const targets = registry.findCompatibleTools(data.manifest, [type], data.toolMeta.slug);
+  if (value instanceof File && data.toolMeta.slug !== "zip-create") {
+    const archive = registry.findToolBySlug(data.manifest, "zip-create");
+    if (archive && !targets.includes(archive)) targets.push(archive);
+  }
+  if (!targets.length) return;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "icon-btn transfer-btn";
+  btn.dataset.tip = "استفاده از این نتیجه در ابزار دیگر";
+  btn.setAttribute("aria-label", btn.dataset.tip);
+  btn.innerHTML = icon("transfer");
+  btn.addEventListener("click", () => openChainPicker(targets, value));
+  actions.appendChild(btn);
+}
+
 function extForBlob(blob) {
   const map = {
     "audio/mpeg": ".mp3", "audio/wav": ".wav", "audio/ogg": ".ogg",
@@ -931,12 +941,12 @@ function renderChainBar() {
         (step, i) => `
         <span class="chain-step">
           ${ui.escapeHtml(step.title || step.slug)}
-          <button type="button" class="chain-remove" data-idx="${i}" aria-label="حذف مرحله">×</button>
+          <button type="button" class="chain-remove" data-idx="${i}" data-tip="حذف مرحله" aria-label="حذف مرحله">${icon("close")}</button>
         </span>
       `
       )
       .join('<span class="chain-arrow">←</span>')}
-    <button type="button" class="icon-btn" id="chain-clear" data-tip="پاک کردن مراحل" aria-label="پاک کردن مراحل">${icon("eraser")} پاک کردن</button>
+    <button type="button" class="icon-btn" id="chain-clear" data-tip="پاک کردن مراحل" aria-label="پاک کردن مراحل">${icon("eraser")}</button>
   `;
   bar.querySelectorAll(".chain-remove").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -950,38 +960,40 @@ function renderChainBar() {
   });
 }
 
-// مرحله‌ی قبل در goToNextTool به زنجیره اضافه شده؛ اینجا فقط ورودی پر می‌شود
-async function handleChainIncoming(v, blobKey) {
-  if (!data.tool) return;
-  const inputs = data.tool.inputs || [];
-  if (v !== null) {
-    const first = inputs.find((i) => ["number", "text", "textarea"].includes(i.type));
-    const el = first && document.getElementById(`input-${first.name}`);
-    if (el) {
-      el.value = v;
-      ui.toast("ورودی از مرحله‌ی قبل پر شد", "info", 2200);
+async function handleChainIncoming(params) {
+  const key = params.get("bf");
+  try {
+    const value = key ? await takeTransfer(key) : params.get("v");
+    if (value == null) throw new Error();
+    const inputs = data.tool.inputs || [];
+    const file = value instanceof File;
+    const preferred = file ? "file" : typeof value === "number" ? "number" : "textarea";
+    const spec = inputs.find(i => i.type === preferred)
+      || (!file && inputs.find(i => ["text", "textarea", "number"].includes(i.type)));
+    const el = spec && document.getElementById(`input-${spec.name}`);
+    if (!el || el.disabled) throw new Error();
+    if (file) {
+      const dt = new DataTransfer();
+      dt.items.add(value);
+      el.files = dt.files;
+    } else {
+      el.value = String(value);
+      if (!el.value && value !== "") throw new Error();
+      el.dispatchEvent(new Event("input", { bubbles: true }));
     }
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    const details = el.closest("details");
+    if (details) details.open = true;
+    document.getElementById("compute-feedback").textContent = `«${spec.label}» از نتیجهٔ قبلی پر شد.`;
+    el.focus({ preventScroll: true });
+  } catch {
+    document.getElementById("compute-feedback").textContent = "انتقال نتیجه انجام نشد. ورودی را وارد کنید یا به ابزار قبلی برگردید.";
   }
-  if (blobKey) {
-    try {
-      const file = await takeBlob(blobKey);
-      const spec = inputs.find((i) => i.type === "file");
-      const el = spec && document.getElementById(`input-${spec.name}`);
-      if (file && el) {
-        const dt = new DataTransfer();
-        dt.items.add(file);
-        el.files = dt.files;
-        el.dispatchEvent(new Event("change"));
-        ui.toast("فایل مرحله‌ی قبل آماده است", "info", 2200);
-      }
-    } catch (err) {
-      console.error("blob load failed:", err);
-    }
-  }
-  onInputChange();
+  const url = new URL(location.href);
+  for (const name of ["from", "bf", "v"]) url.searchParams.delete(name);
+  window.history.replaceState({ transferred: true }, "", url);
 }
 
-// انتقال فایل بین ابزارها (فقط داخل همین مرورگر)
 function blobDb(mode, run) {
   return new Promise((resolve, reject) => {
     const open = indexedDB.open("tbox-chain", 1);
@@ -997,105 +1009,62 @@ function blobDb(mode, run) {
   });
 }
 
-function storeBlob(key, blob) {
-  const name = blob.name || `input${extForBlob(blob)}`;
-  return blobDb("readwrite", (s) => {
-    s.clear();
-    s.put({ blob, name }, key);
+async function takeTransfer(key) {
+  const record = await blobDb("readwrite", store => {
+    const request = store.get(key);
+    store.delete(key);
+    return request;
   });
+  if (record?.blob) return new File([record.blob], record.name, { type: record.blob.type });
+  return record?.value;
 }
 
-async function takeBlob(key) {
-  const rec = await blobDb("readonly", (s) => s.get(key));
-  if (!rec) return null;
-  await blobDb("readwrite", (s) => s.delete(key));
-  return new File([rec.blob], rec.name, { type: rec.blob.type });
-}
-
-function openChainPicker() {
-  if (!data.tool) return;
-  const produces = data.tool.producesChain || [];
-  const compat = registry.findCompatibleTools(data.manifest, produces, data.toolMeta.slug);
-
+function openChainPicker(targets, value) {
   const content = document.createElement("div");
   content.className = "picker";
-  content.innerHTML = compat
-    .map((t) => {
-      const k = kindFor(t);
-      return `
-        <button type="button" class="tinted" style="--hue:${k.hue}" data-slug="${ui.escapeAttr(t.slug)}">
-          <span class="tile-ic">${icon(k.icon)}</span>${ui.escapeHtml(t.title)}
-        </button>`;
-    })
-    .join("");
-  content.querySelectorAll("button").forEach((b) => {
-    b.addEventListener("click", () => goToNextTool(b.dataset.slug));
-  });
-
-  ui.openModal({ title: "حالا چه کاری؟", content });
-}
-
-async function goToNextTool(nextSlug) {
-  if (!data.tool) return;
-  chain.push({ slug: data.toolMeta.slug, title: data.tool.title });
-
-  const outputs = data.currentOutputs || {};
-  let blobToStore = null;
-  let scalarVal = null;
-
-  // Prefer explicit "zip" output for chain (single artifact for multi-file results)
-  for (const spec of data.tool.outputs || []) {
-    const v = outputs[spec.name];
-    if (spec.name === "zip" && (v instanceof Blob || v instanceof File)) {
-      blobToStore = v;
-      break;
-    }
-  }
-  if (!blobToStore) {
-    for (const spec of data.tool.outputs || []) {
-      const v = outputs[spec.name];
-      if ((v instanceof Blob || v instanceof File) && spec.name !== "files") {
-        blobToStore = v;
-        break;
-      }
-    }
-  }
-  if (!blobToStore) {
-    for (const spec of data.tool.outputs || []) {
-      const v = outputs[spec.name];
-      if (Array.isArray(v) && v.length > 0 && (v[0] instanceof Blob || v[0] instanceof File)) {
-        blobToStore = v[0];
-        break;
-      }
-    }
-  }
-  if (!blobToStore) {
-    for (const spec of data.tool.outputs || []) {
-      const v = outputs[spec.name];
-      if (typeof v === "string" || typeof v === "number") {
-        scalarVal = v;
-        break;
-      }
-    }
-  }
-
-  let blobKey = null;
-  if (blobToStore) {
-    blobKey = "chain_" + Date.now().toString(36) + "_" +
-      Math.random().toString(36).slice(2, 8);
+  const searchBox = document.createElement("input");
+  searchBox.type = "search";
+  searchBox.placeholder = "جستجوی ابزار";
+  searchBox.setAttribute("aria-label", searchBox.placeholder);
+  const list = document.createElement("div");
+  const status = document.createElement("p");
+  status.setAttribute("role", "status");
+  if (targets.length > 6) content.append(searchBox);
+  content.append(list, status);
+  const render = () => {
+    const matches = searchBox.value.trim() ? search(targets, searchBox.value, categoryOf).found : targets;
+    list.innerHTML = matches.map(t => `
+      <button type="button" data-slug="${ui.escapeAttr(t.slug)}">
+        ${icon(kindFor(t).icon)}${ui.escapeHtml(t.title)}
+      </button>`).join("");
+    status.textContent = matches.length ? "" : "ابزاری پیدا نشد.";
+  };
+  render();
+  searchBox.addEventListener("input", render);
+  list.addEventListener("click", async event => {
+    const btn = event.target.closest("button");
+    if (!btn || list.inert) return;
+    list.inert = true;
+    searchBox.disabled = true;
+    status.textContent = "در حال انتقال…";
     try {
-      await storeBlob(blobKey, blobToStore);
-    } catch (e) {
-      console.error("blob store failed:", e);
-      blobKey = null;
+      const key = crypto.getRandomValues(new Uint32Array(4)).join("-");
+      await blobDb("readwrite", store => store.put({ value }, key));
+      if (!content.isConnected) {
+        await takeTransfer(key);
+        return;
+      }
+      chain.push({ slug: data.toolMeta.slug, title: data.tool.title });
+      const params = new URLSearchParams({ from: data.toolMeta.slug, bf: key });
+      location.href = `/tool/${encodeURIComponent(btn.dataset.slug)}/?${params}`;
+    } catch {
+      list.inert = false;
+      searchBox.disabled = false;
+      status.textContent = "انتقال انجام نشد. دوباره تلاش کنید.";
     }
-  }
-
-  const params = new URLSearchParams();
-  params.set("from", data.toolMeta.slug);
-  if (scalarVal !== null) params.set("v", String(scalarVal));
-  if (blobKey) params.set("bf", blobKey);
-  window.location.href = `/tool/${encodeURIComponent(nextSlug)}/?${params.toString()}`;
+  });
+  ui.openModal({ title: "استفاده از نتیجه در کدام ابزار؟", content });
+  if (searchBox.isConnected) searchBox.focus();
 }
 
 // ============================================================
@@ -1230,13 +1199,17 @@ async function openHistoryDrawer() {
   document.body.appendChild(backdrop);
   document.body.appendChild(drawer);
 
-  drawer.querySelector("#drawer-close").addEventListener("click", closeHistoryDrawer);
+  const close = drawer.querySelector("#drawer-close");
+  close.addEventListener("click", closeHistoryDrawer);
+  close.focus();
 
   await renderHistoryDrawer();
 }
 
 function closeHistoryDrawer() {
+  const wasOpen = document.querySelector(".drawer");
   document.querySelectorAll(".drawer-backdrop, .drawer").forEach((el) => el.remove());
+  if (wasOpen) document.getElementById("header-history-btn")?.focus();
 }
 
 async function renderHistoryDrawer() {
@@ -1258,20 +1231,29 @@ async function renderHistoryDrawer() {
 
   body.innerHTML = "";
 
+  let previousDate;
   for (const it of items) {
+    const created = new Date(it.createdAt);
+    const date = created.toLocaleDateString("fa-IR", { dateStyle: "long" });
+    if (date !== previousDate) {
+      const heading = document.createElement("h3");
+      heading.className = "history-date";
+      heading.textContent = created.toDateString() === new Date().toDateString() ? "امروز" : date;
+      body.appendChild(heading);
+      previousDate = date;
+    }
     const tool = findToolForHistory(it);
     const k = tool ? kindFor(tool) : kindOf(it.toolTitle);
     const row = document.createElement("div");
-    row.className = "history-item tinted";
-    row.style.setProperty("--hue", k.hue);
+    row.className = "history-item";
     row.innerHTML = `
       <button type="button" class="history-open">
-        <span class="tile-ic">${icon(k.icon)}</span>
+        ${icon(k.icon)}
         <span class="history-text">
           <span class="history-item-title">${ui.escapeHtml(it.toolTitle || it.toolId || "")}</span>
           <span class="history-item-meta" dir="auto">${previewText(it.outputSummary)}</span>
-          <span class="history-item-meta">${new Date(it.createdAt).toLocaleString("fa-IR", { dateStyle: "medium", timeStyle: "short" })}</span>
         </span>
+        <span class="history-time">${created.toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit" })}</span>
       </button>
       <button type="button" class="icon-btn btn-danger" aria-label="حذف" data-tip="حذف">${icon("trash")}</button>
     `;
@@ -1289,7 +1271,9 @@ async function renderHistoryDrawer() {
           if (!(await history.deleteOnServer(it.serverId))) throw new Error("سرور");
         }
         history.remove(it.id);
+        const heading = row.previousElementSibling;
         row.remove();
+        if (heading?.matches(".history-date") && !heading.nextElementSibling?.matches(".history-item")) heading.remove();
         if (!body.querySelector(".history-item")) empty();
       } catch (err) {
         ui.toast("حذف ناموفق: " + (err.message || err), "error");
@@ -1319,6 +1303,7 @@ function previewText(summary) {
   const v = Object.values(summary)[0];
   if (v === undefined || v === null) return "";
   if (isFileMeta(v)) return ui.escapeHtml(v.name || "فایل");
+  if (typeof v === "number") return v.toLocaleString("fa-IR");
   return ui.escapeHtml(String(typeof v === "object" ? JSON.stringify(v) : v).slice(0, 80));
 }
 

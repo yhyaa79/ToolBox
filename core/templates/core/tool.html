@@ -8,7 +8,7 @@
 
 {% block content %}
 <div class="tool-page">
-  <a class="icon-btn back-link" href="/" data-tip="همه ابزارها" aria-label="همه ابزارها">
+  <a class="icon-btn back-link" href="/#all" data-tip="همه ابزارها" aria-label="همه ابزارها">
     <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     <span>همهٔ ابزارها</span>
   </a>
@@ -32,23 +32,15 @@
     <div class="panel">
       <h2 class="panel-title">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-        ۱. اطلاعات را وارد کنید
+        ورودی
       </h2>
       <form id="tool-form" class="tool-form" novalidate></form>
-    </div>
-
-    <div id="flow" class="flow" data-state="idle" aria-hidden="true">
-      <svg viewBox="0 0 64 104" fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <path class="flow-line" d="M32 6v26M32 80v18" stroke="currentColor" stroke-width="3" stroke-dasharray="1 9"/>
-        <circle class="flow-node" cx="32" cy="56" r="21"/>
-        <path class="flow-arrow" d="M32 46v19M24 58l8 8 8-8" stroke-width="3.4"/>
-      </svg>
     </div>
 
     <div class="panel panel-out" id="output-panel">
       <h2 class="panel-title">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg>
-        ۲. نتیجه را بگیرید
+        نتیجه
         <span class="stale-note" id="stale-note" data-tip="ورودی تغییر کرد؛ دوباره انجام دهید" tabindex="0" hidden>
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></svg>
         </span>

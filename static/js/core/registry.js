@@ -56,6 +56,7 @@ export async function importTool(meta) {
   // Module path in manifest is relative to /static/
   const url = `/static/${meta.module}`;
   const mod = await import(/* @vite-ignore */ url);
-  if (!mod.default) throw new Error("ماژول ابزار export default ندارد");
-  return mod.default;
+  const tool = Array.isArray(mod.default) ? findToolBySlug(mod.default, meta.slug) : mod.default;
+  if (!tool) throw new Error("ابزار در ماژول پیدا نشد");
+  return tool;
 }

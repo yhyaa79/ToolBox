@@ -82,7 +82,7 @@
     if (el) schedule(el); else hide();
   });
   document.addEventListener("pointerout", function (e) {
-    if (e.pointerType === "mouse" && !e.relatedTarget) hide();
+    if (e.pointerType === "mouse" && closestTip(e.relatedTarget) !== target) hide();
   });
   document.addEventListener("focusin", function (e) {
     var el = closestTip(e.target);

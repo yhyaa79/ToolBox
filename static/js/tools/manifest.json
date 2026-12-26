@@ -2594,6 +2594,809 @@
         "میلادی"
       ],
       "module": "js/tools/everyday/date.js"
+    },
+    {
+      "id": "text_tools.persian.persian_digits",
+      "slug": "persian-digits",
+      "title": "تبدیل ارقام فارسی و انگلیسی",
+      "description": "تبدیل رقم‌های فارسی، عربی و لاتین در متن",
+      "category": "text_tools/persian",
+      "categoryTitle": "متن",
+      "tags": [],
+      "module": "js/tools/workbench/persian.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "text_tools.persian.persian_normalize",
+      "slug": "persian-normalize",
+      "title": "یکسان‌سازی حروف فارسی",
+      "description": "تبدیل ي و ى و ك به ی و ک و حذف کشیدگی",
+      "category": "text_tools/persian",
+      "categoryTitle": "متن",
+      "tags": [],
+      "module": "js/tools/workbench/persian.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "text_tools.persian.remove_diacritics",
+      "slug": "remove-diacritics",
+      "title": "حذف اعراب",
+      "description": "حذف حرکت‌ها و تشدید از متن فارسی و عربی",
+      "category": "text_tools/persian",
+      "categoryTitle": "متن",
+      "tags": [],
+      "module": "js/tools/workbench/persian.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "text_tools.persian.persian_spacing",
+      "slug": "persian-spacing",
+      "title": "اصلاح فاصله و نشانه‌گذاری",
+      "description": "تنظیم فاصله‌ها و تبدیل ویرگول، پرسش و نقطه‌ویرگول لاتین در متن فارسی",
+      "category": "text_tools/persian",
+      "categoryTitle": "متن",
+      "tags": [],
+      "module": "js/tools/workbench/persian.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "text_tools.persian.number_to_persian_words",
+      "slug": "number-to-persian-words",
+      "title": "عدد به حروف فارسی",
+      "description": "نوشتن عدد صحیح مثبت یا منفی تا ۱۵ رقم به حروف",
+      "category": "text_tools/persian",
+      "categoryTitle": "متن",
+      "tags": [],
+      "module": "js/tools/workbench/persian.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "text_tools.persian.persian_slug",
+      "slug": "persian-slug",
+      "title": "ساخت نامک فارسی",
+      "description": "ساخت نامک با خط تیره برای نشانی صفحه",
+      "category": "text_tools/persian",
+      "categoryTitle": "متن",
+      "tags": [],
+      "module": "js/tools/workbench/persian.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "text_tools.persian.word_frequency",
+      "slug": "word-frequency",
+      "title": "فراوانی کلمات",
+      "description": "شمارش واژه‌ها با یکسان‌سازی حروف فارسی و نمایش پرتکرارترین‌ها",
+      "category": "text_tools/persian",
+      "categoryTitle": "متن",
+      "tags": [],
+      "module": "js/tools/workbench/persian.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "text_tools.persian.line_numbering",
+      "slug": "line-numbering",
+      "title": "شماره‌گذاری خطوط",
+      "description": "افزودن شمارهٔ فارسی به هر خط از عدد دلخواه",
+      "category": "text_tools/persian",
+      "categoryTitle": "متن",
+      "tags": [],
+      "module": "js/tools/workbench/persian.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "text_tools.persian.line_filter",
+      "slug": "line-filter",
+      "title": "فیلتر خطوط",
+      "description": "نگه داشتن یا حذف خطوط حاوی یک عبارت دقیق",
+      "category": "text_tools/persian",
+      "categoryTitle": "متن",
+      "tags": [],
+      "module": "js/tools/workbench/persian.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "text_tools.persian.text_replace",
+      "slug": "text-replace",
+      "title": "جستجو و جایگزینی متن",
+      "description": "جایگزینی همهٔ موارد یک عبارت با متن دلخواه یا حذف آن",
+      "category": "text_tools/persian",
+      "categoryTitle": "متن",
+      "tags": [],
+      "module": "js/tools/workbench/persian.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "web.data.json_pointer",
+      "slug": "json-pointer",
+      "title": "استخراج مقدار از JSON",
+      "description": "انتخاب مقدار با مسیر JSON Pointer مانند /items/0/name",
+      "category": "web/data",
+      "categoryTitle": "وب و داده",
+      "tags": [],
+      "module": "js/tools/workbench/web.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "web.data.json_keys",
+      "slug": "json-keys",
+      "title": "فهرست کلیدهای JSON",
+      "description": "نمایش کلیدهای سطح اول یک شیء به صورت آرایه",
+      "category": "web/data",
+      "categoryTitle": "وب و داده",
+      "tags": [],
+      "module": "js/tools/workbench/web.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "web.data.jsonl_to_json",
+      "slug": "jsonl-to-json",
+      "title": "تبدیل JSONL به JSON",
+      "description": "تبدیل مقادیر JSON در خطوط جداگانه به آرایه",
+      "category": "web/data",
+      "categoryTitle": "وب و داده",
+      "tags": [],
+      "module": "js/tools/workbench/web.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "web.data.json_to_jsonl",
+      "slug": "json-to-jsonl",
+      "title": "تبدیل JSON به JSONL",
+      "description": "نوشتن هر عضو آرایهٔ JSON در یک خط",
+      "category": "web/data",
+      "categoryTitle": "وب و داده",
+      "tags": [],
+      "module": "js/tools/workbench/web.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "web.data.url_parts",
+      "slug": "url-parts",
+      "title": "تجزیهٔ نشانی وب",
+      "description": "نمایش دامنه، پورت، مسیر، پارامترها و قطعهٔ پایانی URL",
+      "category": "web/data",
+      "categoryTitle": "وب و داده",
+      "tags": [],
+      "module": "js/tools/workbench/web.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "web.data.query_to_json",
+      "slug": "query-to-json",
+      "title": "پارامترهای URL به JSON",
+      "description": "تبدیل رشتهٔ پرس‌وجو به آرایهٔ مقادیر برای هر کلید",
+      "category": "web/data",
+      "categoryTitle": "وب و داده",
+      "tags": [],
+      "module": "js/tools/workbench/web.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "web.data.utm_builder",
+      "slug": "utm-builder",
+      "title": "ساخت لینک کمپین UTM",
+      "description": "افزودن منبع، رسانه و نام کمپین به نشانی صفحه",
+      "category": "web/data",
+      "categoryTitle": "وب و داده",
+      "tags": [],
+      "module": "js/tools/workbench/web.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "web.data.url_clean",
+      "slug": "url-clean",
+      "title": "حذف پارامترهای ردیابی",
+      "description": "حذف پارامترهای UTM و شناسه‌های gclid و fbclid از لینک",
+      "category": "web/data",
+      "categoryTitle": "وب و داده",
+      "tags": [],
+      "module": "js/tools/workbench/web.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "web.data.unicode_points",
+      "slug": "unicode-points",
+      "title": "کد یونیکد نویسه‌ها",
+      "description": "نمایش کد هر نویسه به صورت U+ و مقدار شانزده‌شانزدهی",
+      "category": "web/data",
+      "categoryTitle": "وب و داده",
+      "tags": [],
+      "module": "js/tools/workbench/web.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "web.data.utf8_size",
+      "slug": "utf8-size",
+      "title": "حجم متن UTF-8",
+      "description": "اندازهٔ متن بر حسب بایت و کیبی‌بایت و تعداد نویسه‌های یونیکد",
+      "category": "web/data",
+      "categoryTitle": "وب و داده",
+      "tags": [],
+      "module": "js/tools/workbench/web.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "calculator.business.discount_stack",
+      "slug": "discount-stack",
+      "title": "تخفیف پیاپی",
+      "description": "محاسبهٔ قیمت نهایی و درصد مؤثر دو تخفیف متوالی",
+      "category": "calculator/business",
+      "categoryTitle": "حساب و تاریخ",
+      "tags": [],
+      "module": "js/tools/workbench/finance.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "calculator.business.vat_calculator",
+      "slug": "vat-calculator",
+      "title": "مالیات بر ارزش افزوده",
+      "description": "افزودن یا استخراج مالیات با نرخ دلخواه",
+      "category": "calculator/business",
+      "categoryTitle": "حساب و تاریخ",
+      "tags": [],
+      "module": "js/tools/workbench/finance.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "calculator.business.profit_margin",
+      "slug": "profit-margin",
+      "title": "حاشیه سود و درصد افزایش قیمت",
+      "description": "محاسبهٔ سود نسبت به فروش و هزینهٔ هر واحد",
+      "category": "calculator/business",
+      "categoryTitle": "حساب و تاریخ",
+      "tags": [],
+      "module": "js/tools/workbench/finance.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "calculator.business.target_margin",
+      "slug": "target-margin",
+      "title": "قیمت‌گذاری با حاشیه سود",
+      "description": "محاسبهٔ قیمت فروش برای رسیدن به حاشیه سود هدف",
+      "category": "calculator/business",
+      "categoryTitle": "حساب و تاریخ",
+      "tags": [],
+      "module": "js/tools/workbench/finance.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "calculator.business.break_even",
+      "slug": "break-even",
+      "title": "نقطهٔ سر به سر",
+      "description": "تعداد فروش لازم برای پوشش هزینه‌های ثابت و متغیر",
+      "category": "calculator/business",
+      "categoryTitle": "حساب و تاریخ",
+      "tags": [],
+      "module": "js/tools/workbench/finance.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "calculator.business.bill_split",
+      "slug": "bill-split",
+      "title": "تقسیم صورت‌حساب",
+      "description": "تقسیم مبلغ و انعام بین افراد با توزیع باقی‌ماندهٔ تومان",
+      "category": "calculator/business",
+      "categoryTitle": "حساب و تاریخ",
+      "tags": [],
+      "module": "js/tools/workbench/finance.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "calculator.business.unit_price",
+      "slug": "unit-price",
+      "title": "مقایسهٔ قیمت بسته‌ها",
+      "description": "مقایسهٔ قیمت هر واحد در دو بسته با واحد اندازه‌گیری یکسان",
+      "category": "calculator/business",
+      "categoryTitle": "حساب و تاریخ",
+      "tags": [],
+      "module": "js/tools/workbench/finance.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "calculator.business.savings_goal",
+      "slug": "savings-goal",
+      "title": "برنامهٔ پس‌انداز ماهانه",
+      "description": "واریز لازم در پایان هر ماه با سود ماهانه و نرخ اسمی سالانه",
+      "category": "calculator/business",
+      "categoryTitle": "حساب و تاریخ",
+      "tags": [],
+      "module": "js/tools/workbench/finance.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "calculator.business.effective_rate",
+      "slug": "effective-rate",
+      "title": "نرخ مؤثر سالانه",
+      "description": "تبدیل نرخ اسمی سالانه به نرخ مؤثر با تعداد دوره‌های ترکیب سود",
+      "category": "calculator/business",
+      "categoryTitle": "حساب و تاریخ",
+      "tags": [],
+      "module": "js/tools/workbench/finance.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "calculator.business.cagr",
+      "slug": "cagr",
+      "title": "نرخ رشد مرکب سالانه",
+      "description": "محاسبهٔ میانگین رشد سالانه از مقدار آغاز و پایان",
+      "category": "calculator/business",
+      "categoryTitle": "حساب و تاریخ",
+      "tags": [],
+      "module": "js/tools/workbench/finance.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "calculator.statistics.descriptive_statistics",
+      "slug": "descriptive-statistics",
+      "title": "آمار توصیفی",
+      "description": "تعداد، مجموع، میانگین، میانه، کمینه و بیشینهٔ داده‌ها",
+      "category": "calculator/statistics",
+      "categoryTitle": "حساب و تاریخ",
+      "tags": [],
+      "module": "js/tools/workbench/math.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "calculator.statistics.standard_deviation",
+      "slug": "standard-deviation",
+      "title": "انحراف معیار و واریانس",
+      "description": "محاسبهٔ پراکندگی جامعه و نمونه برای دست‌کم دو عدد",
+      "category": "calculator/statistics",
+      "categoryTitle": "حساب و تاریخ",
+      "tags": [],
+      "module": "js/tools/workbench/math.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "calculator.statistics.weighted_mean",
+      "slug": "weighted-mean",
+      "title": "میانگین وزنی",
+      "description": "محاسبهٔ میانگین با وزن‌های نامنفی مانند تعداد واحدهای درسی",
+      "category": "calculator/statistics",
+      "categoryTitle": "حساب و تاریخ",
+      "tags": [],
+      "module": "js/tools/workbench/math.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "calculator.statistics.quadratic_equation",
+      "slug": "quadratic-equation",
+      "title": "حل معادلهٔ درجه دوم",
+      "description": "ریشه‌های حقیقی و مختلط معادلهٔ ax² + bx + c = 0",
+      "category": "calculator/statistics",
+      "categoryTitle": "حساب و تاریخ",
+      "tags": [],
+      "module": "js/tools/workbench/math.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "calculator.statistics.combinations",
+      "slug": "combinations",
+      "title": "ترکیب بدون تکرار",
+      "description": "تعداد انتخاب‌های بدون ترتیب از حداکثر ۱۰۰۰ عضو",
+      "category": "calculator/statistics",
+      "categoryTitle": "حساب و تاریخ",
+      "tags": [],
+      "module": "js/tools/workbench/math.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "calculator.statistics.permutations",
+      "slug": "permutations",
+      "title": "جایگشت بدون تکرار",
+      "description": "تعداد انتخاب‌های مرتب از حداکثر ۱۰۰۰ عضو",
+      "category": "calculator/statistics",
+      "categoryTitle": "حساب و تاریخ",
+      "tags": [],
+      "module": "js/tools/workbench/math.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "calculator.statistics.circle_metrics",
+      "slug": "circle-metrics",
+      "title": "مساحت و محیط دایره",
+      "description": "محاسبهٔ قطر، محیط و مساحت از شعاع",
+      "category": "calculator/statistics",
+      "categoryTitle": "حساب و تاریخ",
+      "tags": [],
+      "module": "js/tools/workbench/math.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "calculator.statistics.triangle_metrics",
+      "slug": "triangle-metrics",
+      "title": "مساحت مثلث از سه ضلع",
+      "description": "محاسبهٔ محیط و مساحت مثلث با فرمول هرون",
+      "category": "calculator/statistics",
+      "categoryTitle": "حساب و تاریخ",
+      "tags": [],
+      "module": "js/tools/workbench/math.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "calculator.statistics.box_volume",
+      "slug": "box-volume",
+      "title": "حجم و سطح مکعب‌مستطیل",
+      "description": "محاسبهٔ حجم، مساحت سطح و قطر فضایی",
+      "category": "calculator/statistics",
+      "categoryTitle": "حساب و تاریخ",
+      "tags": [],
+      "module": "js/tools/workbench/math.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "calculator.statistics.cylinder_volume",
+      "slug": "cylinder-volume",
+      "title": "حجم و سطح استوانه",
+      "description": "محاسبهٔ حجم و مساحت جانبی و کل استوانهٔ بسته",
+      "category": "calculator/statistics",
+      "categoryTitle": "حساب و تاریخ",
+      "tags": [],
+      "module": "js/tools/workbench/math.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.css.color_contrast",
+      "slug": "color-contrast",
+      "title": "کنتراست رنگ متن",
+      "description": "مقایسهٔ نسبت کنتراست دو رنگ با آستانه‌های WCAG برای متن عادی و بزرگ",
+      "category": "design/css",
+      "categoryTitle": "رنگ و طراحی",
+      "tags": [
+        "WCAG",
+        "contrast"
+      ],
+      "module": "js/tools/workbench/design.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.css.color_mix",
+      "slug": "color-mix",
+      "title": "ترکیب دو رنگ",
+      "description": "ترکیب دو رنگ در فضای sRGB با سهم دلخواه رنگ دوم",
+      "category": "design/css",
+      "categoryTitle": "رنگ و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/design.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.css.color_shades",
+      "slug": "color-shades",
+      "title": "طیف روشن و تیرهٔ رنگ",
+      "description": "ساخت طیف رنگ از سیاه تا سفید با رنگ اصلی در مرکز",
+      "category": "design/css",
+      "categoryTitle": "رنگ و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/design.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.css.css_gradient",
+      "slug": "css-gradient",
+      "title": "ساخت گرادیان CSS",
+      "description": "تولید پس‌زمینهٔ خطی با دو رنگ و زاویهٔ دلخواه",
+      "category": "design/css",
+      "categoryTitle": "رنگ و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/design.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.css.css_shadow",
+      "slug": "css-shadow",
+      "title": "ساخت سایهٔ CSS",
+      "description": "تولید box-shadow با جابه‌جایی، محوشدگی، گستردگی و شفافیت",
+      "category": "design/css",
+      "categoryTitle": "رنگ و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/design.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.css.px_rem",
+      "slug": "px-rem",
+      "title": "تبدیل px و rem",
+      "description": "تبدیل دوطرفه با اندازهٔ فونت ریشه",
+      "category": "design/css",
+      "categoryTitle": "رنگ و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/design.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.css.px_viewport",
+      "slug": "px-viewport",
+      "title": "تبدیل پیکسل به vw و vh",
+      "description": "محاسبهٔ اندازهٔ نسبی بر اساس عرض و ارتفاع پنجره",
+      "category": "design/css",
+      "categoryTitle": "رنگ و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/design.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.css.aspect_ratio",
+      "slug": "aspect-ratio",
+      "title": "نسبت تصویر",
+      "description": "ساده‌سازی نسبت عرض به ارتفاع و محاسبهٔ نسبت اعشاری",
+      "category": "design/css",
+      "categoryTitle": "رنگ و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/design.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.css.scaled_dimensions",
+      "slug": "scaled-dimensions",
+      "title": "تغییر ابعاد با حفظ نسبت",
+      "description": "محاسبهٔ ضلع دیگر از ابعاد اولیه و اندازهٔ جدید یک ضلع",
+      "category": "design/css",
+      "categoryTitle": "رنگ و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/design.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.css.print_dimensions",
+      "slug": "print-dimensions",
+      "title": "ابعاد چاپ تصویر",
+      "description": "محاسبهٔ اندازهٔ چاپ به سانتی‌متر و اینچ با تراکم پیکسلی دلخواه",
+      "category": "design/css",
+      "categoryTitle": "رنگ و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/design.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
     }
   ]
 }

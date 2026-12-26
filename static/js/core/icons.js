@@ -27,6 +27,7 @@ const P = {
   star: '<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9Z"/>',
   trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  transfer: '<path d="M20 5v5a4 4 0 0 1-4 4H4m5-5-5 5 5 5"/><path d="M15 5h5"/>',
   arrow: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
   zoomIn: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6M11 8v6"/>',
   zoomOut: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6"/>',

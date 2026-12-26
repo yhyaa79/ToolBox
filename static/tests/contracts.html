@@ -1,9 +1,10 @@
 <!doctype html><meta charset="utf-8"><title>Tool contract checks</title><h1>Tool contract checks</h1><pre id="status">Running…</pre><script type="module">
-const manifest=(await (await fetch('/static/js/tools/manifest.json',{cache:'no-cache'})).json()).tools;
+import {importTool, loadManifest} from "../js/core/registry.js";
+const manifest=await loadManifest();
 const failures=[];let passed=0;
 for(const meta of manifest) {
  try {
-  const tool=(await import('/static/'+meta.module)).default;
+  const tool=await importTool(meta);
   if(typeof tool.compute!=='function') throw Error('missing compute');
   if(tool.slug!==meta.slug) throw Error(`route mismatch: ${tool.slug}`);
   passed++;
