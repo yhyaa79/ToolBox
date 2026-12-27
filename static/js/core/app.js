@@ -11,6 +11,7 @@ import * as auth from "./auth.js";
 import { icon, kindOf, toolKind, catName } from "./icons.js";
 import { search, normalize } from "./search.js";
 import { filePreview } from "./preview.js";
+import { revealResult } from "./result-scroll.js";
 
 const data = {
   manifest: [],
@@ -267,12 +268,13 @@ async function initHome() {
 // Tool page
 // ============================================================
 async function initTool() {
-  data.manifest = await registry.loadManifest();
+  const webApp = inExtension && location.pathname === "/extension/quick/";
+  data.manifest = await registry.loadManifest(webApp ? "/extension/catalog.json" : undefined);
   let slug = document.body.dataset.toolSlug;
   let popup;
   if (inExtension) {
     popup = await import("../../extension/popup.js");
-    slug = popup.setupPopup(data.manifest, categoryOf);
+    slug = popup.setupPopup(data.manifest, categoryOf, webApp);
   }
   data.toolMeta = registry.findToolBySlug(data.manifest, slug);
 
@@ -331,13 +333,16 @@ function renderToolForm(tool) {
   const form = document.getElementById("tool-form");
   if (!form) return;
   form.innerHTML = "";
+  const inputs = tool.inputs || [];
+  const compact = inputs.length <= 3 && inputs.every(spec => ["number", "select", "text", "date"].includes(spec.type));
+  form.closest(".tool-page")?.classList.toggle("compact-tool", compact);
 
   const advanced = document.createElement("details");
   advanced.className = "advanced-settings";
   advanced.innerHTML = '<summary>تنظیمات بیشتر <small>اختیاری</small></summary>';
   const extraFields = document.createElement("div");
   extraFields.className = "advanced-fields";
-  for (const spec of tool.inputs || []) {
+  for (const spec of inputs) {
     (spec.advanced ? extraFields : form).appendChild(buildInputRow(spec));
   }
   if (extraFields.children.length) {
@@ -358,13 +363,18 @@ function renderToolForm(tool) {
   actions.className = "form-actions";
   actions.innerHTML = `
     <button type="submit" class="btn btn-primary btn-run">${icon("arrow")} دریافت نتیجه</button>
-    ${example ? `<button type="button" class="btn" id="btn-example">${icon("play")} امتحان با نمونه</button>` : ""}
+    ${example ? `<button type="button" class="btn btn-ghost" id="btn-example">${icon("play")} ${inExtension ? "نمونه" : "امتحان با نمونه"}</button>` : ""}
     <button type="button" class="icon-btn" id="btn-reset" data-tip="پاک کردن" aria-label="پاک کردن">${icon("eraser")}</button>
   `;
   form.appendChild(actions);
   const syncFields = () => {
-    for (const spec of tool.inputs || []) {
+    for (const spec of inputs) {
       const el = document.getElementById(`input-${spec.name}`);
+      if (spec.color) el.dispatchEvent(new Event("input"));
+      if (spec.labelsByMode) {
+        const label = el.closest(".form-row").querySelector("label");
+        label.firstChild.textContent = spec.labelsByMode[form.elements.mode.value];
+      }
       if (spec.dependsOn) {
         const source = document.getElementById(`input-${spec.dependsOn}`);
         const group = source.value.split(":")[0];
@@ -383,13 +393,22 @@ function renderToolForm(tool) {
   form.addEventListener("change", syncFields);
   form.addEventListener("reset", () => queueMicrotask(syncFields));
   syncFields();
+  const pair = inputs.find(spec => spec.swapWith);
+  if (pair) addSwapButton(form, pair.name, pair.swapWith);
   tool.enhanceForm?.(form);
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     await runCompute();
   });
-  form.addEventListener("input", clearResult);
+  form.addEventListener("input", event => {
+    const field = event.target;
+    if (field.name && field.hasAttribute("aria-invalid")) {
+      field.removeAttribute("aria-invalid");
+      document.getElementById(`error-${field.name}`).textContent = "";
+    }
+    clearResult();
+  });
   form.addEventListener("change", clearResult);
 
   form.querySelector("#btn-example")?.addEventListener("click", () => {
@@ -462,6 +481,7 @@ function buildInputRow(spec) {
   row.className = "form-row";
   row.dataset.inputName = spec.name;
   row.dataset.fieldType = spec.type;
+  if (spec.fullRow) row.classList.add("full-row");
   if (spec.type === "number" && spec.min >= 0 && spec.max <= 9999) {
     row.classList.add("short-number");
   }
@@ -470,22 +490,23 @@ function buildInputRow(spec) {
   label.className = "form-label";
   label.htmlFor = `input-${spec.name}`;
   label.textContent = spec.label;
-  if (spec.required && spec.type !== "checkbox") {
-    label.insertAdjacentHTML("beforeend", ' <span class="req" aria-hidden="true">*</span>');
-  }
   if (spec.unit) {
     const u = document.createElement("span");
     u.className = "unit-hint";
     u.textContent = ` (${unitNames[spec.unit] || spec.unit})`;
     label.appendChild(u);
   }
+  if (spec.required && spec.type !== "checkbox") {
+    label.insertAdjacentHTML("beforeend", ' <span class="req" aria-hidden="true">*</span>');
+  }
   row.appendChild(label);
 
   if (spec.type === "file") {
     const dz = document.createElement("div");
     dz.className = "dropzone";
-    dz.innerHTML = `${icon("upload")}<div class="dropzone-text"></div><small>از گوشی یا رایانهٔ خود انتخاب کنید</small><small class="file-formats"></small>`;
-    dz.querySelector(".file-formats").textContent = spec.accept ? `نوع فایل: ${spec.accept}` : "";
+    dz.innerHTML = `${icon("upload")}<div class="dropzone-text"></div><small class="file-formats"></small>`;
+    const formats = { "image/*": "تصویر", "audio/*": "صوت", "video/*": "ویدیو", "application/pdf": "پی‌دی‌اف" };
+    dz.querySelector(".file-formats").textContent = formats[spec.accept] || spec.accept || "";
     const input = document.createElement("input");
     input.type = "file";
     input.id = `input-${spec.name}`;
@@ -563,6 +584,7 @@ function buildInputRow(spec) {
       row.appendChild(wrap);
     } else {
       row.appendChild(el);
+      if (spec.color) attachColorPicker(row, el, spec.label);
     }
 
     if (spec.type === "textarea" && navigator.clipboard?.readText && window.isSecureContext) {
@@ -598,6 +620,52 @@ function buildInputRow(spec) {
   row.appendChild(err);
 
   return row;
+}
+
+function attachColorPicker(row, field, label) {
+  const swatch = document.createElement("input");
+  swatch.type = "color";
+  swatch.className = "color-picker";
+  swatch.setAttribute("aria-label", `انتخاب ${label}`);
+  field.dir = "ltr";
+  field.placeholder = "#2146a0";
+  const wrap = document.createElement("div");
+  wrap.className = "color-field";
+  field.before(wrap);
+  wrap.append(field, swatch);
+  const sync = () => {
+    let hex = field.value.trim().replace(/^#/, "");
+    if (/^[\da-f]{3}$/i.test(hex)) hex = [...hex].map(c => c + c).join("");
+    swatch.value = /^[\da-f]{6}$/i.test(hex) ? `#${hex}` : "#2146a0";
+  };
+  field.addEventListener("input", sync);
+  swatch.addEventListener("input", () => {
+    field.value = swatch.value;
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  sync();
+}
+
+function addSwapButton(form, fromName, toName) {
+  const from = form.elements[fromName];
+  const to = form.elements[toName];
+  const first = from.closest(".form-row");
+  const group = document.createElement("div");
+  group.className = "field-pair";
+  const swap = document.createElement("button");
+  swap.type = "button";
+  swap.className = "icon-btn";
+  swap.dataset.tip = fromName === "width" ? "جابه‌جایی عرض و ارتفاع" : "جابه‌جایی مبدأ و مقصد";
+  swap.setAttribute("aria-label", swap.dataset.tip);
+  swap.innerHTML = icon("exchange");
+  first.before(group);
+  group.append(first, swap, to.closest(".form-row"));
+  swap.addEventListener("click", () => {
+    const previous = from.value;
+    from.value = to.value;
+    to.value = previous;
+    to.dispatchEvent(new Event("change", { bubbles: true }));
+  });
 }
 
 function attachDropzone(dz, input, previews) {
@@ -721,10 +789,10 @@ async function runCompute() {
       const empty =
         value === null || value === undefined || value === "" ||
         (spec.type === "file" && (!value || (Array.isArray(value) && !value.length)));
-      if (empty) errors.push({ name: spec.name, message: `${spec.label} الزامی است` });
+      if (empty) errors.push({ name: spec.name, message: "این قسمت را پر کنید" });
     }
     if (spec.type === "number" && value !== null && value !== undefined && !Number.isFinite(value)) {
-      errors.push({ name: spec.name, message: `${spec.label} باید عدد باشد` });
+      errors.push({ name: spec.name, message: "یک عدد وارد کنید" });
     }
     if (spec.type === "number" && Number.isFinite(value)) {
       if (spec.min !== undefined && value < spec.min) errors.push({name:spec.name, message:`حداقل مقدار ${spec.min} است`});
@@ -771,7 +839,7 @@ async function runCompute() {
   }
   feedback.textContent = "";
   renderResult(outputs, tool);
-  document.getElementById("output-panel")?.scrollIntoView({ block: inExtension ? "nearest" : "start" });
+  void revealResult(document.getElementById("output-panel"));
   if (!inExtension) await recordHistory(inputs, outputs);
 }
 
@@ -883,6 +951,9 @@ function renderResult(outputs, tool) {
     (fileResult && !(val instanceof Blob) && !(Array.isArray(val) && val.some(x => x instanceof Blob)) ? details : container).appendChild(card);
   }
   if (details.children.length > 1) container.appendChild(details);
+  if (inExtension) {
+    for (const action of document.querySelectorAll("#output-panel [data-tip]")) action.title = action.dataset.tip;
+  }
   document.getElementById("output-panel").hidden = false;
 }
 

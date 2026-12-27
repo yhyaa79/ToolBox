@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "جعبه‌ابزار",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "ماشین‌حساب، تبدیل واحد، و ابزارهای متن و تصویر در نوار مرورگر",
   "icons": {
     "16": "static/extension/icon16.png",

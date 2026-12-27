@@ -29,6 +29,7 @@ ASSETS = (
     "js/tools/image/_crop_ui.js", "js/tools/text/_helpers.js",
     "js/tools/unit/_base.js", "js/tools/unit/_factors.js",
     "js/tools/workbench/shared.js",
+    "js/tools/workbench/pro-shared.js",
 )
 
 
@@ -40,9 +41,13 @@ def supports_extension(tool):
     )
 
 
+def ordered_tools(tools, default_slug):
+    return sorted(tools, key=lambda tool: tool["slug"] != default_slug)
+
+
 def build_extension(tools, default_slug):
     """Keep the selected tool first, without changing the site's catalog."""
-    catalog = sorted(tools, key=lambda tool: tool["slug"] != default_slug)
+    catalog = ordered_tools(tools, default_slug)
     paths = set(ASSETS) | {tool["module"] for tool in catalog}
     archive = BytesIO()
     with ZipFile(archive, "w", ZIP_DEFLATED) as package:

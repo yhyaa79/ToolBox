@@ -1,14 +1,16 @@
 # path: core/views.py
 """HTML view layer. Server never touches user file bytes."""
 import json
+import os
+import re
 
 from django.contrib.staticfiles import finders
-from django.http import Http404, HttpResponse
+from django.http import FileResponse, Http404, HttpResponse, JsonResponse
 from django.shortcuts import render
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_safe
 
-from .extension import DEFAULT_TOOL, build_extension, supports_extension
+from .extension import DEFAULT_TOOL, build_extension, ordered_tools, supports_extension
 
 
 def _read_manifest():
@@ -68,11 +70,26 @@ def _extension_tools(slug):
 
 def extension_page(request, slug=DEFAULT_TOOL):
     tools, selected = _extension_tools(slug)
+    chrome_id = os.getenv("CHROME_EXTENSION_ID", "")
+    edge_id = os.getenv("EDGE_EXTENSION_ID", "")
     return render(request, "core/extension.html", {
         "tools": tools,
         "selected": selected,
+        "chrome_id": chrome_id if re.fullmatch("[a-p]{32}", chrome_id) else "",
+        "edge_id": edge_id if re.fullmatch("[a-p]{32}", edge_id) else "",
         "page": "extension",
     })
+
+
+@require_safe
+def quick_tool(request):
+    return FileResponse(open(finders.find("extension/popup.html"), "rb"), content_type="text/html")
+
+
+@require_safe
+def quick_catalog(request):
+    tools, _ = _extension_tools(DEFAULT_TOOL)
+    return JsonResponse({"tools": ordered_tools(tools, DEFAULT_TOOL)})
 
 
 @require_safe

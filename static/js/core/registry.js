@@ -3,10 +3,10 @@
 
 let _manifestPromise = null;
 
-export async function loadManifest() {
+export async function loadManifest(url = "/static/js/tools/manifest.json") {
   if (_manifestPromise) return _manifestPromise;
   _manifestPromise = (async () => {
-    const res = await fetch("/static/js/tools/manifest.json", { credentials: "same-origin", cache: "no-cache" });
+    const res = await fetch(url, { credentials: "same-origin", cache: "no-cache" });
     if (!res.ok) throw new Error("بارگذاری manifest با خطا مواجه شد");
     const data = await res.json();
     if (Array.isArray(data)) return data;

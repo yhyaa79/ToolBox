@@ -47,4 +47,4 @@ class ToolDirectoryTests(SimpleTestCase):
     def test_extension_rejects_unavailable_tools(self):
         for slug in ('video-compress', 'unknown-tool'):
             self.assertEqual(self.client.get(f'/extension/{slug}/download.zip').status_code, 404)
-            self.assertNotContains(self.client.get(f'/tool/{slug}/'), 'class="btn tool-extension"')
+            self.assertNotContains(self.client.get(f'/tool/{slug}/'), 'class="icon-btn tool-extension"')

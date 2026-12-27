@@ -1,14 +1,14 @@
 import { CATEGORIES } from '../unit/_factors.js';
 import { convert, formatNumber } from '../unit/_base.js';
-const units = Object.entries(CATEGORIES).flatMap(([category, cat]) => Object.entries(cat.units).map(([key, unit]) => ({value:`${category}:${key}`,label:`${cat.label} · ${unit.label}`})));
+const units = Object.entries(CATEGORIES).flatMap(([category, cat]) => Object.entries(cat.units).map(([key, unit]) => ({value:`${category}:${key}`,label:unit.label})));
 export default {
   id:'everyday.units', slug:'unit-converter', title:'تبدیل وزن، طول و دما',
   description:'عدد را وارد کنید و واحد مبدأ و مقصد را انتخاب کنید.', category:'unit_converter',
   tags:['تبدیل','وزن','کیلو','گرم','پوند','طول','متر','سانتی متر','دما','سلسیوس','فارنهایت'],
   inputs:[
-    {name:'value',type:'number',label:'چه مقداری؟',required:true,placeholder:'مثلاً ۲٫۵'},
-    {name:'from',type:'select',label:'از واحد',required:true,options:units,default:'weight:kg'},
-    {name:'to',type:'select',label:'به واحد',required:true,dependsOn:'from',options:units,default:'weight:g'},
+    {name:'value',type:'number',fullRow:true,label:'مقدار',required:true,placeholder:'مثلاً ۲٫۵'},
+    {name:'from',type:'select',label:'از',required:true,options:units,default:'weight:kg',swapWith:'to'},
+    {name:'to',type:'select',label:'به',required:true,dependsOn:'from',options:units,default:'weight:g'},
   ],
   outputs:[{name:'result',type:'text',label:'نتیجهٔ تبدیل'}],
   compute({value,from,to}) {

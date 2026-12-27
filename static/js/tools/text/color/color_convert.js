@@ -46,7 +46,7 @@ export default {
   description: "تبدیل بین HEX، RGB و HSL",
   category: "text_tools/color",
   tags: ["رنگ", "hex", "rgb", "hsl"],
-  inputs: [{ name: "hex", type: "text", label: "کد HEX", required: true }],
+  inputs: [{ name: "hex", type: "text", label: "کد رنگ", color: true, required: true }],
   outputs: [
     { name: "hex", type: "text", label: "کد شانزده‌شانزدهی" },
     { name: "rgb", type: "text", label: "قرمز، سبز و آبی" },

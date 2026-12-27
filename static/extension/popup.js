@@ -4,9 +4,9 @@ import * as storage from "../js/core/storage.js";
 
 const TOOL_KEY = "quick-tool";
 
-export function setupPopup(tools, categoryOf) {
+export function setupPopup(tools, categoryOf, webApp) {
   const params = new URLSearchParams(location.search);
-  const requested = params.get("tab") || storage.get(TOOL_KEY);
+  const requested = params.get(webApp ? "tool" : "tab") || storage.get(TOOL_KEY);
   const selected = tools.find(tool => tool.slug === requested) || tools[0];
   const picker = document.getElementById("tool-picker");
   const query = document.getElementById("tool-search");
@@ -14,7 +14,7 @@ export function setupPopup(tools, categoryOf) {
   const toggle = document.getElementById("change-tool");
   const tab = document.getElementById("open-tab");
   const container = document.getElementById("tool-container");
-  const isTab = params.has("tab");
+  const isTab = webApp || params.has("tab");
 
   document.body.classList.toggle("standalone", isTab);
   tab.hidden = isTab;
@@ -23,7 +23,7 @@ export function setupPopup(tools, categoryOf) {
 
   function choose(slug) {
     storage.set(TOOL_KEY, slug);
-    location.replace(isTab ? `?tab=${encodeURIComponent(slug)}` : location.pathname);
+    location.replace(isTab && !webApp ? `?tab=${encodeURIComponent(slug)}` : location.pathname);
   }
 
   function renderOptions() {
@@ -48,6 +48,8 @@ export function setupPopup(tools, categoryOf) {
     container.hidden = open;
     toggle.setAttribute("aria-expanded", String(open));
     toggle.innerHTML = icon(open ? "close" : "search");
+    toggle.title = open ? "بازگشت" : "تغییر ابزار";
+    toggle.setAttribute("aria-label", toggle.title);
     if (open) {
       query.value = "";
       renderOptions();
@@ -77,6 +79,7 @@ export function setupPopup(tools, categoryOf) {
 }
 
 export function prepareForm(tool, form) {
+  for (const action of form.querySelectorAll("button[data-tip]")) action.title = action.dataset.tip;
   const calculator = tool.slug === "scientific-calculator";
   if (calculator) addKeypad(form);
   form.querySelector("input:not([type=file]):not(:disabled), textarea, select")?.focus();
@@ -94,7 +97,7 @@ function addKeypad(form) {
   field.dir = "ltr";
   field.setAttribute("aria-label", "عبارت ریاضی");
   field.rows = 1;
-  field.placeholder = "۲ + ۳ × ۴";
+  field.placeholder = "۰";
   field.spellcheck = false;
   const keys = form.querySelector(".form-actions");
   keys.classList.add("keypad");

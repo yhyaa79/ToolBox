@@ -1,13 +1,13 @@
 import { check, choice, field, format, group, integer, num } from "./shared.js";
 
 const tool = group("design/css", "رنگ و طراحی");
-const color = (name, label) => field(name, label + " (HEX)");
+const color = (name, label) => ({ ...field(name, label), color: true });
 const first = color("first", "رنگ اول");
 const second = color("second", "رنگ دوم");
 const pair = { first: "#2146a0", second: "#ffffff" };
 const size = (name, label) => num(name, label, 1, 100000);
-const width = size("width", "عرض (پیکسل)");
-const height = size("height", "ارتفاع (پیکسل)");
+const width = { ...size("width", "عرض"), unit: "px", placeholder: "۱۹۲۰" };
+const height = { ...size("height", "ارتفاع"), unit: "px", placeholder: "۱۰۸۰" };
 const px = num("px", "اندازه (px)", 0, 100000);
 const base = num("base", "اندازهٔ پایه (px)", 0.01, 1000);
 const amount = num("amount", "درصد", 0, 100);
@@ -83,7 +83,7 @@ export default [
     [px, width, height], { px: 120, width: 1200, height: 800 }, ({ px, width, height }) =>
       Number((100 * px / width).toPrecision(10)) + " درصد از عرض پنجره\n" + Number((100 * px / height).toPrecision(10)) + " درصد از ارتفاع پنجره"),
   tool("aspect-ratio", "نسبت تصویر", "ساده‌سازی نسبت عرض به ارتفاع و محاسبهٔ نسبت اعشاری",
-    [width, height], { width: 1920, height: 1080 }, ({ width, height }) => {
+    [{ ...width, swapWith: "height" }, height], { width: 1920, height: 1080 }, ({ width, height }) => {
       const divisor = gcd(integer(width), integer(height));
       return width / divisor + ":" + height / divisor + "\nنسبت اعشاری — " + format(width / height);
     }),

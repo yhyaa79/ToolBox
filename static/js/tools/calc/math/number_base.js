@@ -25,9 +25,9 @@ export default {
   category: "calculator/math",
   tags: ["مبنا", "باینری", "هگز", "اکتال"],
   inputs: [
-    { name: "value", type: "text", label: "مقدار", required: true },
+    { name: "value", type: "text", fullRow: true, label: "مقدار", required: true },
     {
-      name: "from_base", type: "select", label: "از مبنا", required: true,
+      name: "from_base", type: "select", label: "از مبنا", required: true, swapWith: "to_base",
       options: [
         { value: "2", label: "۲ (باینری)" },
         { value: "8", label: "۸ (اکتال)" },

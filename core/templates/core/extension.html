@@ -1,39 +1,60 @@
 {% extends "core/base.html" %}
-{% load static fa %}
+{% load static %}
+{% block extra_head %}
+<link rel="manifest" href="{% static 'extension/toolbox.webmanifest' %}">
+<script type="module" src="{% static 'js/core/extension-download.js' %}"></script>
+{% endblock %}
 {% block title %}افزونهٔ مرورگر | جعبه‌ابزار{% endblock %}
 {% block content %}
 <section class="extension-page">
   <div class="extension-intro">
     <img width="48" height="48" src="{% static 'extension/icon48.png' %}" alt="">
     <div>
-      <h1>جعبه‌ابزار در مرورگر</h1>
-      <p>با یک کلیک از نوار کروم یا اج، ابزار دلخواهتان را باز کنید. محاسبه و تبدیل در خود افزونه انجام می‌شود.</p>
+      <h1>افزودن جعبه‌ابزار</h1>
+      <p>یک ابزار برای شروع انتخاب کنید. بعداً می‌توانید آن را عوض کنید.</p>
     </div>
   </div>
-  <div class="panel extension-download">
+  <div class="extension-download">
     <label for="extension-tool">ابزار شروع</label>
     <select id="extension-tool">
       {% for tool in tools %}
         <option value="{{ tool.slug }}" data-download="{% url 'extension_download' tool.slug %}"{% if tool.slug == selected.slug %} selected{% endif %}>{{ tool.title }}</option>
       {% endfor %}
     </select>
-    <a class="btn btn-primary" id="extension-download" href="{% url 'extension_download' selected.slug %}" download>
+    <a class="btn btn-primary" id="open-quick" href="{% url 'quick_tool' %}">باز کردن ابزار</a>
+    <button class="btn btn-primary" type="button" id="install-app" hidden>نصب برنامه</button>
+    <p id="install-note" role="status">برای نصب برنامه، گزینهٔ نصب را در منوی مرورگر انتخاب کنید.</p>
+  </div>
+  <section class="extension-manual">
+    <h2>افزونهٔ نوار مرورگر</h2>
+    {% if chrome_id or edge_id %}
+      {% if chrome_id %}<a class="btn" href="https://chromewebstore.google.com/detail/{{ chrome_id }}">افزودن به کروم</a>{% endif %}
+      {% if edge_id %}<a class="btn" href="https://microsoftedge.microsoft.com/addons/detail/{{ edge_id }}">افزودن به اج</a>{% endif %}
+      <details>
+        <summary>نصب دستی</summary>
+    {% endif %}
+    <a class="btn" id="extension-download" href="{% url 'extension_download' selected.slug %}" download>
       <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg>
       دانلود افزونه
     </a>
-    <p>این بسته شامل {{ tools|length|fa_num }} ابزار است. افزونه آخرین ابزار انتخابی را به خاطر می‌سپارد.</p>
-  </div>
-  <h2>نصب دستی روی رایانه</h2>
-  <ol>
-    <li>فایل دانلودشده را از حالت فشرده خارج کنید.</li>
-    <li>در نوار نشانی مرورگر، <code dir="ltr">chrome://extensions</code> یا <code dir="ltr">edge://extensions</code> را وارد کنید.</li>
-    <li>حالت توسعه‌دهنده (Developer mode) را روشن کنید. روی <bdi dir="ltr">Load unpacked</bdi> بزنید و پوشه‌ای را انتخاب کنید که فایل <code>manifest.json</code> در آن است.</li>
-    <li>از منوی افزونه‌ها، جعبه‌ابزار را به نوار مرورگر سنجاق کنید.</li>
-  </ol>
-  <p>میان‌بر باز کردن افزونه در ویندوز و لینوکس <kbd dir="ltr">Ctrl + Shift + Y</kbd> و در مک <kbd dir="ltr">⌘ + Shift + Y</kbd> است.</p>
+    <ol>
+      <li>فایل دانلودشده را از حالت فشرده خارج کنید.</li>
+      <li>
+        این نشانی را در یک برگهٔ جدید باز کنید.
+        <div class="extension-address">
+          <code dir="ltr" id="browser-address">chrome://extensions</code>
+          <button type="button" class="icon-btn" id="copy-address" aria-label="کپی نشانی" data-tip="کپی نشانی">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+          </button>
+          <button type="button" class="btn btn-ghost" id="switch-browser">برای اج</button>
+        </div>
+      </li>
+      <li>حالت توسعه‌دهنده را روشن کنید. با <bdi dir="ltr">Load unpacked</bdi> پوشهٔ استخراج‌شده را انتخاب کنید.</li>
+    </ol>
+    {% if chrome_id or edge_id %}</details>{% endif %}
+  </section>
 </section>
 {% endblock %}
 {% block scripts %}
 <script type="module" src="{% static 'js/core/app.js' %}"></script>
-<script type="module" src="{% static 'js/core/extension-download.js' %}"></script>
 {% endblock %}

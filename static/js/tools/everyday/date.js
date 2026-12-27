@@ -23,7 +23,7 @@ export function convertDate({calendar,year,month,day}) {
 }
 export default {
  id:'everyday.date',slug:'date-converter',title:'تبدیل تاریخ شمسی و میلادی',description:'تاریخ را وارد کنید؛ معادل شمسی و میلادی را بگیرید.',category:'calculator/date',tags:['تاریخ','تقویم','شمسی','میلادی','تبدیل'],
- inputs:[{name:'calendar',type:'select',label:'تاریخ شما به کدام تقویم است؟',required:true,options:[{value:'persian',label:'شمسی'},{value:'gregory',label:'میلادی'}]}, {name:'year',type:'number',label:'سال',required:true,placeholder:'مثلاً ۱۴۰۳',min:1,max:3000},{name:'month',type:'number',label:'ماه',required:true,placeholder:'از ۱ تا ۱۲',min:1,max:12},{name:'day',type:'number',label:'روز',required:true,placeholder:'از ۱ تا ۳۱',min:1,max:31}],
+ inputs:[{name:'calendar',type:'select',label:'تقویم ورودی',fullRow:true,required:true,options:[{value:'persian',label:'شمسی'},{value:'gregory',label:'میلادی'}]}, {name:'year',type:'number',label:'سال',required:true,placeholder:'۱۴۰۳',min:1,max:3000},{name:'month',type:'number',label:'ماه',required:true,placeholder:'۱ تا ۱۲',min:1,max:12},{name:'day',type:'number',label:'روز',required:true,placeholder:'۱ تا ۳۱',min:1,max:31}],
  outputs:[{name:'persian',type:'text',label:'تاریخ شمسی'},{name:'gregorian',type:'text',label:'تاریخ میلادی'},{name:'numeric',type:'text',label:'تاریخ میلادی عددی'}],compute:convertDate,
  examples:[{inputs:{calendar:'persian',year:1403,month:1,day:1}}],
 };

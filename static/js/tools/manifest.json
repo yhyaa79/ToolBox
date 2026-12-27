@@ -3397,6 +3397,5286 @@
       "producesChain": [
         "text"
       ]
+    },
+    {
+      "id": "writing.cleanup.trim_lines",
+      "slug": "trim-lines",
+      "title": "حذف فاصلهٔ ابتدا و انتهای خط",
+      "description": "تمیزکردن هر خط بدون تغییر فاصله‌های میانی",
+      "category": "writing/cleanup",
+      "categoryTitle": "نگارش و متن پیشرفته",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.cleanup.remove_empty_lines",
+      "slug": "remove-empty-lines",
+      "title": "حذف خط‌های خالی",
+      "description": "حذف خط‌های خالی و خط‌های فقط شامل فاصله",
+      "category": "writing/cleanup",
+      "categoryTitle": "نگارش و متن پیشرفته",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.cleanup.collapse_spaces",
+      "slug": "collapse-spaces",
+      "title": "یکدست‌کردن فاصله‌ها",
+      "description": "تبدیل فاصله و تب پیاپی به یک فاصله با حفظ خط‌ها",
+      "category": "writing/cleanup",
+      "categoryTitle": "نگارش و متن پیشرفته",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.cleanup.tabs_to_spaces",
+      "slug": "tabs-to-spaces",
+      "title": "تبدیل تب به فاصله",
+      "description": "جایگزینی هر تب با تعداد دلخواه فاصله",
+      "category": "writing/cleanup",
+      "categoryTitle": "نگارش و متن پیشرفته",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.cleanup.spaces_to_tabs",
+      "slug": "spaces-to-tabs",
+      "title": "تبدیل تورفتگی به تب",
+      "description": "تبدیل گروه‌های فاصله در ابتدای خطوط به تب",
+      "category": "writing/cleanup",
+      "categoryTitle": "نگارش و متن پیشرفته",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.cleanup.join_lines",
+      "slug": "join-lines",
+      "title": "پیوستن خط‌ها",
+      "description": "اتصال خط‌ها با جداکنندهٔ دلخواه",
+      "category": "writing/cleanup",
+      "categoryTitle": "نگارش و متن پیشرفته",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.cleanup.split_delimited_text",
+      "slug": "split-delimited-text",
+      "title": "جداکردن متن به خط",
+      "description": "تبدیل جداکنندهٔ مشخص به خط جدید",
+      "category": "writing/cleanup",
+      "categoryTitle": "نگارش و متن پیشرفته",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.cleanup.prefix_suffix_lines",
+      "slug": "prefix-suffix-lines",
+      "title": "افزودن پیشوند و پسوند خط",
+      "description": "قرار دادن متن دلخواه قبل و بعد هر خط",
+      "category": "writing/cleanup",
+      "categoryTitle": "نگارش و متن پیشرفته",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.cleanup.reverse_line_order",
+      "slug": "reverse-line-order",
+      "title": "معکوس‌کردن ترتیب خط‌ها",
+      "description": "جابه‌جایی ترتیب خط‌ها بدون تغییر متن هر خط",
+      "category": "writing/cleanup",
+      "categoryTitle": "نگارش و متن پیشرفته",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.cleanup.reverse_word_order",
+      "slug": "reverse-word-order",
+      "title": "معکوس‌کردن ترتیب واژه‌ها",
+      "description": "چیدن واژه‌ها از آخر به اول در هر خط",
+      "category": "writing/cleanup",
+      "categoryTitle": "نگارش و متن پیشرفته",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.cleanup.extract_emails",
+      "slug": "extract-emails",
+      "title": "استخراج ایمیل‌ها",
+      "description": "یافتن نشانی‌های ایمیل با الگوی رایج و حذف تکراری‌ها",
+      "category": "writing/cleanup",
+      "categoryTitle": "نگارش و متن پیشرفته",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.cleanup.extract_web_links",
+      "slug": "extract-web-links",
+      "title": "استخراج پیوندهای وب",
+      "description": "استخراج پیوندهای HTTP و HTTPS از متن",
+      "category": "writing/cleanup",
+      "categoryTitle": "نگارش و متن پیشرفته",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.cleanup.extract_numbers",
+      "slug": "extract-numbers",
+      "title": "استخراج عددها از متن",
+      "description": "استخراج اعداد لاتین، فارسی و عربی و اعشار",
+      "category": "writing/cleanup",
+      "categoryTitle": "نگارش و متن پیشرفته",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.cleanup.text_reading_time",
+      "slug": "text-reading-time",
+      "title": "زمان مطالعهٔ متن",
+      "description": "برآورد زمان مطالعه بر اساس سرعت واژه در دقیقه",
+      "category": "writing/cleanup",
+      "categoryTitle": "نگارش و متن پیشرفته",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.cleanup.text_speaking_time",
+      "slug": "text-speaking-time",
+      "title": "زمان ارائهٔ متن",
+      "description": "برآورد طول سخنرانی بر اساس سرعت گفتار انتخابی",
+      "category": "writing/cleanup",
+      "categoryTitle": "نگارش و متن پیشرفته",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.cleanup.character_frequency",
+      "slug": "character-frequency",
+      "title": "فراوانی نویسه‌ها",
+      "description": "شمارش نویسه‌های یونیکد همراه با نمایش فاصله و خط جدید",
+      "category": "writing/cleanup",
+      "categoryTitle": "نگارش و متن پیشرفته",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.cleanup.longest_words",
+      "slug": "longest-words",
+      "title": "بلندترین واژه‌ها",
+      "description": "نمایش ۲۰ واژهٔ متمایز با بیشترین تعداد نویسه",
+      "category": "writing/cleanup",
+      "categoryTitle": "نگارش و متن پیشرفته",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.cleanup.duplicate_line_report",
+      "slug": "duplicate-line-report",
+      "title": "گزارش خط‌های تکراری",
+      "description": "نمایش خط‌های تکراری با تعداد وقوع دقیق",
+      "category": "writing/cleanup",
+      "categoryTitle": "نگارش و متن پیشرفته",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.cleanup.compare_line_sets",
+      "slug": "compare-line-sets",
+      "title": "مقایسهٔ دو فهرست",
+      "description": "اشتراک و اختلاف دو مجموعهٔ خط بدون حساسیت به ترتیب",
+      "category": "writing/cleanup",
+      "categoryTitle": "نگارش و متن پیشرفته",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.cleanup.wrap_text_lines",
+      "slug": "wrap-text-lines",
+      "title": "شکستن خط‌های بلند",
+      "description": "شکستن متن در مرز واژه‌ها با عرض انتخابی",
+      "category": "writing/cleanup",
+      "categoryTitle": "نگارش و متن پیشرفته",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.cleanup.truncate_text",
+      "slug": "truncate-text",
+      "title": "کوتاه‌کردن متن",
+      "description": "محدودکردن تعداد نویسه‌های یونیکد با علامت ادامه",
+      "category": "writing/cleanup",
+      "categoryTitle": "نگارش و متن پیشرفته",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.cleanup.remove_invisible_characters",
+      "slug": "remove-invisible-characters",
+      "title": "حذف نویسه‌های نامرئی",
+      "description": "حذف BOM و کنترل جهت و فاصلهٔ صفرعرض؛ حفظ نیم‌فاصله",
+      "category": "writing/cleanup",
+      "categoryTitle": "نگارش و متن پیشرفته",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.cleanup.unicode_normalize",
+      "slug": "unicode-normalize",
+      "title": "نرمال‌سازی یونیکد",
+      "description": "تبدیل متن به فرم استاندارد NFC یا NFD یا NFKC یا NFKD",
+      "category": "writing/cleanup",
+      "categoryTitle": "نگارش و متن پیشرفته",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.cleanup.markdown_quote",
+      "slug": "markdown-quote",
+      "title": "ساخت نقل‌قول Markdown",
+      "description": "افزودن نشانهٔ نقل‌قول به هر خط",
+      "category": "writing/cleanup",
+      "categoryTitle": "نگارش و متن پیشرفته",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.cleanup.markdown_task_list",
+      "slug": "markdown-task-list",
+      "title": "ساخت چک‌لیست Markdown",
+      "description": "تبدیل خط‌های غیرخالی به فهرست کارهای انجام‌نشده",
+      "category": "writing/cleanup",
+      "categoryTitle": "نگارش و متن پیشرفته",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.cleanup.markdown_numbered_list",
+      "slug": "markdown-numbered-list",
+      "title": "ساخت فهرست شماره‌دار Markdown",
+      "description": "شماره‌گذاری خط‌های غیرخالی برای مستندات",
+      "category": "writing/cleanup",
+      "categoryTitle": "نگارش و متن پیشرفته",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.transform.json_minify",
+      "slug": "json-minify",
+      "title": "فشرده‌کردن JSON",
+      "description": "حذف تورفتگی و فاصله‌های غیرضروری از JSON معتبر",
+      "category": "data/transform",
+      "categoryTitle": "داده و JSON",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.transform.json_validate",
+      "slug": "json-validate",
+      "title": "اعتبارسنجی JSON",
+      "description": "بررسی ساختار و گزارش نوع داده و اندازهٔ متن",
+      "category": "data/transform",
+      "categoryTitle": "داده و JSON",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.transform.json_sort_keys",
+      "slug": "json-sort-keys",
+      "title": "مرتب‌سازی کلیدهای JSON",
+      "description": "مرتب‌کردن بازگشتی کلیدها با حفظ ترتیب آرایه‌ها",
+      "category": "data/transform",
+      "categoryTitle": "داده و JSON",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.transform.json_flatten",
+      "slug": "json-flatten",
+      "title": "تخت‌کردن JSON با مسیر",
+      "description": "ساخت نگاشت مسیرهای JSON Pointer به مقدار برگ‌ها",
+      "category": "data/transform",
+      "categoryTitle": "داده و JSON",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.transform.json_array_length",
+      "slug": "json-array-length",
+      "title": "خلاصهٔ آرایهٔ JSON",
+      "description": "تعداد اعضا و فراوانی نوع داده‌های یک آرایه",
+      "category": "data/transform",
+      "categoryTitle": "داده و JSON",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.transform.json_array_reverse",
+      "slug": "json-array-reverse",
+      "title": "معکوس‌کردن آرایهٔ JSON",
+      "description": "برگرداندن ترتیب اعضای آرایه",
+      "category": "data/transform",
+      "categoryTitle": "داده و JSON",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.transform.json_array_unique",
+      "slug": "json-array-unique",
+      "title": "حذف اعضای تکراری JSON",
+      "description": "حذف تکراری‌ها با مقایسهٔ نمایش JSON هر عضو",
+      "category": "data/transform",
+      "categoryTitle": "داده و JSON",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.transform.json_array_chunk",
+      "slug": "json-array-chunk",
+      "title": "بخش‌بندی آرایهٔ JSON",
+      "description": "تقسیم آرایه به بسته‌های هم‌اندازه",
+      "category": "data/transform",
+      "categoryTitle": "داده و JSON",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.transform.json_array_sort",
+      "slug": "json-array-sort",
+      "title": "مرتب‌سازی آرایهٔ ساده",
+      "description": "مرتب‌سازی آرایهٔ همگن اعداد یا رشته‌ها",
+      "category": "data/transform",
+      "categoryTitle": "داده و JSON",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.transform.json_pluck",
+      "slug": "json-pluck",
+      "title": "استخراج ستون از JSON",
+      "description": "خواندن یک کلید از همهٔ اشیای آرایه",
+      "category": "data/transform",
+      "categoryTitle": "داده و JSON",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.transform.json_group_by",
+      "slug": "json-group-by",
+      "title": "گروه‌بندی آرایهٔ اشیا",
+      "description": "گروه‌بندی اعضا بر اساس مقدار یک کلید ساده",
+      "category": "data/transform",
+      "categoryTitle": "داده و JSON",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.transform.json_object_entries",
+      "slug": "json-object-entries",
+      "title": "تبدیل شیء به جفت‌های کلید و مقدار",
+      "description": "ساخت آرایهٔ دوتایی از اعضای شیء JSON",
+      "category": "data/transform",
+      "categoryTitle": "داده و JSON",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.transform.json_entries_object",
+      "slug": "json-entries-object",
+      "title": "تبدیل جفت‌ها به شیء JSON",
+      "description": "ساخت شیء از آرایهٔ جفت‌های دارای کلید رشته‌ای یکتا",
+      "category": "data/transform",
+      "categoryTitle": "داده و JSON",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.transform.json_pick_keys",
+      "slug": "json-pick-keys",
+      "title": "انتخاب کلیدهای JSON",
+      "description": "نگه‌داشتن کلیدهای انتخابی در سطح اول شیء",
+      "category": "data/transform",
+      "categoryTitle": "داده و JSON",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.transform.json_omit_keys",
+      "slug": "json-omit-keys",
+      "title": "حذف کلیدهای JSON",
+      "description": "حذف کلیدهای انتخابی از سطح اول شیء",
+      "category": "data/transform",
+      "categoryTitle": "داده و JSON",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.transform.json_merge_objects",
+      "slug": "json-merge-objects",
+      "title": "ادغام دو شیء JSON",
+      "description": "ادغام سطح اول؛ در کلید مشترک مقدار شیء دوم جایگزین می‌شود",
+      "category": "data/transform",
+      "categoryTitle": "داده و JSON",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.transform.json_values",
+      "slug": "json-values",
+      "title": "استخراج مقدارهای JSON",
+      "description": "تبدیل مقدارهای سطح اول شیء به آرایه",
+      "category": "data/transform",
+      "categoryTitle": "داده و JSON",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.transform.lines_to_json_array",
+      "slug": "lines-to-json-array",
+      "title": "تبدیل خط‌ها به آرایهٔ JSON",
+      "description": "هر خط یک رشته با فراردهی استاندارد JSON",
+      "category": "data/transform",
+      "categoryTitle": "داده و JSON",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.transform.json_array_to_lines",
+      "slug": "json-array-to-lines",
+      "title": "تبدیل آرایهٔ JSON به خط‌ها",
+      "description": "هر عضو آرایه در یک خط؛ رشته‌ها بدون نقل‌قول",
+      "category": "data/transform",
+      "categoryTitle": "داده و JSON",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.transform.key_value_to_json",
+      "slug": "key-value-to-json",
+      "title": "تبدیل کلید=مقدار به JSON",
+      "description": "خواندن هر خط با اولین علامت مساوی و رد کلید تکراری",
+      "category": "data/transform",
+      "categoryTitle": "داده و JSON",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.transform.json_to_key_value",
+      "slug": "json-to-key-value",
+      "title": "تبدیل JSON به کلید=مقدار",
+      "description": "نمایش هر عضو سطح اول در یک خط با مقدار JSON",
+      "category": "data/transform",
+      "categoryTitle": "داده و JSON",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.transform.transpose_json_matrix",
+      "slug": "transpose-json-matrix",
+      "title": "ترانهادهٔ ماتریس JSON",
+      "description": "جابه‌جایی سطر و ستون ماتریس مستطیلی",
+      "category": "data/transform",
+      "categoryTitle": "داده و JSON",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.transform.json_table_markdown",
+      "slug": "json-table-markdown",
+      "title": "ساخت جدول Markdown از JSON",
+      "description": "تبدیل آرایهٔ اشیا به جدول با فراردهی جداکننده‌ها",
+      "category": "data/transform",
+      "categoryTitle": "داده و JSON",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.transform.json_type_map",
+      "slug": "json-type-map",
+      "title": "نقشهٔ نوع کلیدهای JSON",
+      "description": "نمایش نوع مقدار هر کلید در سطح اول",
+      "category": "data/transform",
+      "categoryTitle": "داده و JSON",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.transform.json_count_nodes",
+      "slug": "json-count-nodes",
+      "title": "شمارش گره‌های JSON",
+      "description": "شمارش اشیا، آرایه‌ها و مقادیر با بیشینهٔ عمق",
+      "category": "data/transform",
+      "categoryTitle": "داده و JSON",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.transform.json_array_slice",
+      "slug": "json-array-slice",
+      "title": "برش آرایهٔ JSON",
+      "description": "انتخاب بازه با شمارهٔ شروع صفر و پایان غیرشامل",
+      "category": "data/transform",
+      "categoryTitle": "داده و JSON",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "numbers.applied.median_absolute_deviation",
+      "slug": "median-absolute-deviation",
+      "title": "انحراف مطلق میانه",
+      "description": "محاسبهٔ میانه و میانهٔ فاصله‌های مطلق از آن",
+      "category": "numbers/applied",
+      "categoryTitle": "ریاضی و تحلیل داده",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "numbers.applied.root_mean_square",
+      "slug": "root-mean-square",
+      "title": "میانگین مربعی RMS",
+      "description": "ریشهٔ میانگین مربع داده‌های عددی",
+      "category": "numbers/applied",
+      "categoryTitle": "ریاضی و تحلیل داده",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "numbers.applied.geometric_mean",
+      "slug": "geometric-mean",
+      "title": "میانگین هندسی",
+      "description": "محاسبهٔ میانگین هندسی اعداد مثبت با لگاریتم",
+      "category": "numbers/applied",
+      "categoryTitle": "ریاضی و تحلیل داده",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "numbers.applied.harmonic_mean",
+      "slug": "harmonic-mean",
+      "title": "میانگین هارمونیک",
+      "description": "محاسبهٔ میانگین همساز اعداد مثبت",
+      "category": "numbers/applied",
+      "categoryTitle": "ریاضی و تحلیل داده",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "numbers.applied.number_mode",
+      "slug": "number-mode",
+      "title": "نمای داده‌ها",
+      "description": "یافتن پرتکرارترین اعداد و تعداد تکرار آن‌ها",
+      "category": "numbers/applied",
+      "categoryTitle": "ریاضی و تحلیل داده",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "numbers.applied.percentile_value",
+      "slug": "percentile-value",
+      "title": "صدک داده‌ها",
+      "description": "صدک با درون‌یابی خطی بین رتبه‌های مرتب‌شده",
+      "category": "numbers/applied",
+      "categoryTitle": "ریاضی و تحلیل داده",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "numbers.applied.cumulative_sum",
+      "slug": "cumulative-sum",
+      "title": "مجموع تجمعی",
+      "description": "نمایش مجموع اعداد تا هر نقطه",
+      "category": "numbers/applied",
+      "categoryTitle": "ریاضی و تحلیل داده",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "numbers.applied.successive_differences",
+      "slug": "successive-differences",
+      "title": "اختلاف داده‌های متوالی",
+      "description": "محاسبهٔ اختلاف هر مقدار با مقدار قبلی",
+      "category": "numbers/applied",
+      "categoryTitle": "ریاضی و تحلیل داده",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "numbers.applied.moving_average",
+      "slug": "moving-average",
+      "title": "میانگین متحرک ساده",
+      "description": "محاسبهٔ میانگین پنجره‌های متوالی با اندازهٔ انتخابی",
+      "category": "numbers/applied",
+      "categoryTitle": "ریاضی و تحلیل داده",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "numbers.applied.min_max_normalize",
+      "slug": "min-max-normalize",
+      "title": "نرمال‌سازی صفر تا یک",
+      "description": "مقیاس‌کردن داده‌ها بر اساس کمینه و بیشینه",
+      "category": "numbers/applied",
+      "categoryTitle": "ریاضی و تحلیل داده",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "numbers.applied.z_score_values",
+      "slug": "z-score-values",
+      "title": "استانداردسازی Z",
+      "description": "فاصله از میانگین بر حسب انحراف معیار جامعه",
+      "category": "numbers/applied",
+      "categoryTitle": "ریاضی و تحلیل داده",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "numbers.applied.pearson_correlation",
+      "slug": "pearson-correlation",
+      "title": "همبستگی پیرسون",
+      "description": "محاسبهٔ ضریب همبستگی دو مجموعهٔ هم‌اندازه",
+      "category": "numbers/applied",
+      "categoryTitle": "ریاضی و تحلیل داده",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "numbers.applied.linear_regression",
+      "slug": "linear-regression",
+      "title": "برازش خط مستقیم",
+      "description": "محاسبهٔ شیب و عرض از مبدأ خط کمترین مربعات",
+      "category": "numbers/applied",
+      "categoryTitle": "ریاضی و تحلیل داده",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "numbers.applied.arithmetic_sequence",
+      "slug": "arithmetic-sequence",
+      "title": "دنبالهٔ حسابی",
+      "description": "جملهٔ nام و مجموع n جمله با اختلاف ثابت",
+      "category": "numbers/applied",
+      "categoryTitle": "ریاضی و تحلیل داده",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "numbers.applied.geometric_sequence",
+      "slug": "geometric-sequence",
+      "title": "دنبالهٔ هندسی",
+      "description": "جملهٔ nام و مجموع دنباله با نسبت ثابت",
+      "category": "numbers/applied",
+      "categoryTitle": "ریاضی و تحلیل داده",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "numbers.applied.factorial_number",
+      "slug": "factorial-number",
+      "title": "فاکتوریل دقیق",
+      "description": "محاسبهٔ حاصل‌ضرب اعداد ۱ تا n با عدد صحیح بزرگ",
+      "category": "numbers/applied",
+      "categoryTitle": "ریاضی و تحلیل داده",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "numbers.applied.fibonacci_sequence",
+      "slug": "fibonacci-sequence",
+      "title": "دنبالهٔ فیبوناچی",
+      "description": "تولید حداکثر ۱۰۰۰ جمله از صفر و یک",
+      "category": "numbers/applied",
+      "categoryTitle": "ریاضی و تحلیل داده",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "numbers.applied.fraction_simplify",
+      "slug": "fraction-simplify",
+      "title": "ساده‌کردن کسر",
+      "description": "کاهش کسر صحیح با حفظ علامت استاندارد",
+      "category": "numbers/applied",
+      "categoryTitle": "ریاضی و تحلیل داده",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "numbers.applied.fraction_add",
+      "slug": "fraction-add",
+      "title": "جمع دو کسر",
+      "description": "جمع دقیق دو کسر صحیح و ساده‌کردن نتیجه",
+      "category": "numbers/applied",
+      "categoryTitle": "ریاضی و تحلیل داده",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "numbers.applied.distance_two_points",
+      "slug": "distance-two-points",
+      "title": "فاصلهٔ دو نقطه",
+      "description": "فاصلهٔ اقلیدسی و نقطهٔ وسط در صفحه",
+      "category": "numbers/applied",
+      "categoryTitle": "ریاضی و تحلیل داده",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "numbers.applied.pythagorean_hypotenuse",
+      "slug": "pythagorean-hypotenuse",
+      "title": "وتر مثلث قائم",
+      "description": "محاسبهٔ وتر از دو ضلع قائم مثبت",
+      "category": "numbers/applied",
+      "categoryTitle": "ریاضی و تحلیل داده",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "numbers.applied.sphere_metrics",
+      "slug": "sphere-metrics",
+      "title": "حجم و سطح کره",
+      "description": "محاسبهٔ حجم و سطح کره از شعاع",
+      "category": "numbers/applied",
+      "categoryTitle": "ریاضی و تحلیل داده",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "numbers.applied.cone_metrics",
+      "slug": "cone-metrics",
+      "title": "حجم و سطح مخروط",
+      "description": "حجم، طول مولد و مساحت کل مخروط قائم",
+      "category": "numbers/applied",
+      "categoryTitle": "ریاضی و تحلیل داده",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "numbers.applied.trapezoid_area",
+      "slug": "trapezoid-area",
+      "title": "مساحت ذوزنقه",
+      "description": "مساحت از دو قاعده و ارتفاع عمود",
+      "category": "numbers/applied",
+      "categoryTitle": "ریاضی و تحلیل داده",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "numbers.applied.regular_polygon",
+      "slug": "regular-polygon",
+      "title": "چندضلعی منتظم",
+      "description": "محیط و مساحت از تعداد ضلع و طول هر ضلع",
+      "category": "numbers/applied",
+      "categoryTitle": "ریاضی و تحلیل داده",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "numbers.applied.linear_interpolation",
+      "slug": "linear-interpolation",
+      "title": "درون‌یابی خطی",
+      "description": "محاسبهٔ Y در X دلخواه از دو نقطهٔ معلوم",
+      "category": "numbers/applied",
+      "categoryTitle": "ریاضی و تحلیل داده",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "daily.planning.travel_time",
+      "slug": "travel-time",
+      "title": "زمان سفر",
+      "description": "زمان حرکت بر اساس مسافت کیلومتری و سرعت متوسط",
+      "category": "daily/planning",
+      "categoryTitle": "زندگی و برنامه‌ریزی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "daily.planning.fuel_trip_cost",
+      "slug": "fuel-trip-cost",
+      "title": "هزینهٔ سوخت سفر",
+      "description": "برآورد لیتر مصرفی و هزینه با مصرف در صد کیلومتر",
+      "category": "daily/planning",
+      "categoryTitle": "زندگی و برنامه‌ریزی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "daily.planning.fuel_economy",
+      "slug": "fuel-economy",
+      "title": "مصرف سوخت خودرو",
+      "description": "محاسبهٔ لیتر در صد کیلومتر و کیلومتر با هر لیتر",
+      "category": "daily/planning",
+      "categoryTitle": "زندگی و برنامه‌ریزی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "daily.planning.electricity_cost",
+      "slug": "electricity-cost",
+      "title": "هزینهٔ برق وسیله",
+      "description": "برآورد انرژی و هزینه با تعرفهٔ ثابت واردشده",
+      "category": "daily/planning",
+      "categoryTitle": "زندگی و برنامه‌ریزی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "daily.planning.download_duration",
+      "slug": "download-duration",
+      "title": "زمان دانلود",
+      "description": "زمان نظری دانلود؛ مگابایت ده‌دهی و مگابیت بر ثانیه",
+      "category": "daily/planning",
+      "categoryTitle": "زندگی و برنامه‌ریزی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "daily.planning.transfer_size",
+      "slug": "transfer-size",
+      "title": "حجم قابل انتقال",
+      "description": "حجم نظری دانلود از سرعت و مدت زمان",
+      "category": "daily/planning",
+      "categoryTitle": "زندگی و برنامه‌ریزی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "daily.planning.recipe_scale",
+      "slug": "recipe-scale",
+      "title": "تغییر مقدار مواد غذا",
+      "description": "مقیاس‌کردن فهرست مقدارهای عددی با تعداد وعده",
+      "category": "daily/planning",
+      "categoryTitle": "زندگی و برنامه‌ریزی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "daily.planning.paint_estimate",
+      "slug": "paint-estimate",
+      "title": "برآورد رنگ دیوار",
+      "description": "محاسبهٔ لیتر رنگ از مساحت خالص و تعداد لایه‌ها",
+      "category": "daily/planning",
+      "categoryTitle": "زندگی و برنامه‌ریزی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "daily.planning.tile_estimate",
+      "slug": "tile-estimate",
+      "title": "تعداد کاشی موردنیاز",
+      "description": "محاسبهٔ تعداد کاشی با پرت و ابعاد کاشی به سانتی‌متر",
+      "category": "daily/planning",
+      "categoryTitle": "زندگی و برنامه‌ریزی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "daily.planning.wallpaper_rolls",
+      "slug": "wallpaper-rolls",
+      "title": "تعداد رول کاغذدیواری",
+      "description": "برآورد سطحی با درصد پرت؛ بدون محاسبهٔ تطبیق طرح",
+      "category": "daily/planning",
+      "categoryTitle": "زندگی و برنامه‌ریزی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "daily.planning.room_floor_area",
+      "slug": "room-floor-area",
+      "title": "مساحت کف اتاق‌ها",
+      "description": "محاسبهٔ مساحت کل اتاق‌های هم‌اندازه",
+      "category": "daily/planning",
+      "categoryTitle": "زندگی و برنامه‌ریزی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "daily.planning.box_packing_count",
+      "slug": "box-packing-count",
+      "title": "تعداد جعبه در کارتن",
+      "description": "چیدمان هم‌جهت بدون چرخاندن جعبه‌ها",
+      "category": "daily/planning",
+      "categoryTitle": "زندگی و برنامه‌ریزی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "daily.planning.shipping_volumetric_weight",
+      "slug": "shipping-volumetric-weight",
+      "title": "وزن حجمی مرسوله",
+      "description": "محاسبه با ابعاد سانتی‌متری و ضریب شرکت حمل",
+      "category": "daily/planning",
+      "categoryTitle": "زندگی و برنامه‌ریزی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "daily.planning.pace_calculator",
+      "slug": "pace-calculator",
+      "title": "ریتم حرکت",
+      "description": "دقیقه به ازای هر کیلومتر و سرعت متوسط",
+      "category": "daily/planning",
+      "categoryTitle": "زندگی و برنامه‌ریزی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "daily.planning.study_plan",
+      "slug": "study-plan",
+      "title": "برنامهٔ مطالعهٔ صفحه‌ها",
+      "description": "هدف روزانه با تعداد صفحه و روز باقیمانده",
+      "category": "daily/planning",
+      "categoryTitle": "زندگی و برنامه‌ریزی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "daily.planning.work_session_plan",
+      "slug": "work-session-plan",
+      "title": "مدت جلسه‌های تمرکز",
+      "description": "زمان کل کار و استراحت؛ بدون استراحت پس از جلسهٔ آخر",
+      "category": "daily/planning",
+      "categoryTitle": "زندگی و برنامه‌ریزی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "daily.planning.task_capacity",
+      "slug": "task-capacity",
+      "title": "ظرفیت انجام کار",
+      "description": "تعداد کار کامل در زمان موجود و زمان باقیمانده",
+      "category": "daily/planning",
+      "categoryTitle": "زندگی و برنامه‌ریزی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "daily.planning.goal_progress",
+      "slug": "goal-progress",
+      "title": "پیشرفت هدف",
+      "description": "درصد تکمیل و مقدار باقیمانده تا هدف",
+      "category": "daily/planning",
+      "categoryTitle": "زندگی و برنامه‌ریزی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "daily.planning.duration_sum",
+      "slug": "duration-sum",
+      "title": "جمع مدت‌زمان‌ها",
+      "description": "جمع خط‌های HH:MM:SS؛ ساعت می‌تواند بیش از ۲۳ باشد",
+      "category": "daily/planning",
+      "categoryTitle": "زندگی و برنامه‌ریزی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "daily.planning.seconds_to_clock",
+      "slug": "seconds-to-clock",
+      "title": "تبدیل ثانیه به ساعت",
+      "description": "نمایش مدت به ساعت، دقیقه و ثانیه بدون محدودیت ۲۴ ساعت",
+      "category": "daily/planning",
+      "categoryTitle": "زندگی و برنامه‌ریزی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "daily.planning.clock_to_seconds",
+      "slug": "clock-to-seconds",
+      "title": "تبدیل مدت به ثانیه",
+      "description": "تبدیل ساعت و دقیقه و ثانیه به مجموع ثانیه",
+      "category": "daily/planning",
+      "categoryTitle": "زندگی و برنامه‌ریزی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "daily.planning.weighted_task_progress",
+      "slug": "weighted-task-progress",
+      "title": "پیشرفت وزنی پروژه",
+      "description": "ترکیب درصد پیشرفت وظیفه‌ها با وزن اهمیت آن‌ها",
+      "category": "daily/planning",
+      "categoryTitle": "زندگی و برنامه‌ریزی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "daily.planning.meeting_person_hours",
+      "slug": "meeting-person-hours",
+      "title": "نفرساعت جلسه",
+      "description": "محاسبهٔ مجموع وقت مصرفی شرکت‌کنندگان",
+      "category": "daily/planning",
+      "categoryTitle": "زندگی و برنامه‌ریزی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "daily.planning.hourly_project_cost",
+      "slug": "hourly-project-cost",
+      "title": "هزینهٔ زمان پروژه",
+      "description": "برآورد هزینه از ساعات، نرخ ساعت و سربار انتخابی",
+      "category": "daily/planning",
+      "categoryTitle": "زندگی و برنامه‌ریزی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "daily.planning.inventory_days",
+      "slug": "inventory-days",
+      "title": "روزهای پوشش موجودی",
+      "description": "محاسبهٔ روزهای کافی‌بودن موجودی با مصرف ثابت",
+      "category": "daily/planning",
+      "categoryTitle": "زندگی و برنامه‌ریزی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "daily.planning.reorder_point",
+      "slug": "reorder-point",
+      "title": "نقطهٔ سفارش موجودی",
+      "description": "مصرف طی زمان تأمین به‌اضافهٔ ذخیرهٔ اطمینان",
+      "category": "daily/planning",
+      "categoryTitle": "زندگی و برنامه‌ریزی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "builder.web.css_border_radius",
+      "slug": "css-border-radius",
+      "title": "ساخت گوشه‌های گرد CSS",
+      "description": "تنظیم مستقل چهار گوشه با واحد پیکسل",
+      "category": "builder/web",
+      "categoryTitle": "سازنده‌های وب و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "builder.web.css_border",
+      "slug": "css-border",
+      "title": "ساخت حاشیهٔ CSS",
+      "description": "ساخت border با ضخامت و رنگ و سبک",
+      "category": "builder/web",
+      "categoryTitle": "سازنده‌های وب و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "builder.web.css_text_shadow",
+      "slug": "css-text-shadow",
+      "title": "ساخت سایهٔ متن CSS",
+      "description": "تولید text-shadow با رنگ و محوشدگی",
+      "category": "builder/web",
+      "categoryTitle": "سازنده‌های وب و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "builder.web.css_flex_layout",
+      "slug": "css-flex-layout",
+      "title": "ساخت چیدمان Flexbox",
+      "description": "تولید تنظیم جهت و فاصله و تراز آیتم‌ها",
+      "category": "builder/web",
+      "categoryTitle": "سازنده‌های وب و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "builder.web.css_grid_layout",
+      "slug": "css-grid-layout",
+      "title": "ساخت شبکهٔ CSS",
+      "description": "ساخت شبکه با ستون‌های هم‌اندازه و فاصله",
+      "category": "builder/web",
+      "categoryTitle": "سازنده‌های وب و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "builder.web.css_fluid_type",
+      "slug": "css-fluid-type",
+      "title": "ساخت فونت سیال CSS",
+      "description": "تولید clamp خطی بین دو عرض صفحه؛ اندازه‌ها بر حسب پیکسل",
+      "category": "builder/web",
+      "categoryTitle": "سازنده‌های وب و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "builder.web.css_transition",
+      "slug": "css-transition",
+      "title": "ساخت transition در CSS",
+      "description": "تولید گذار رنگ، شفافیت یا تبدیل",
+      "category": "builder/web",
+      "categoryTitle": "سازنده‌های وب و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "builder.web.css_transform",
+      "slug": "css-transform",
+      "title": "ساخت transform در CSS",
+      "description": "ترکیب جابه‌جایی، چرخش و مقیاس",
+      "category": "builder/web",
+      "categoryTitle": "سازنده‌های وب و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "builder.web.css_columns",
+      "slug": "css-columns",
+      "title": "ساخت متن چندستونی",
+      "description": "تولید ستون‌بندی متن با فاصلهٔ مشخص",
+      "category": "builder/web",
+      "categoryTitle": "سازنده‌های وب و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "builder.web.css_spacing_scale",
+      "slug": "css-spacing-scale",
+      "title": "ساخت مقیاس فاصله‌های CSS",
+      "description": "تولید متغیرهای فاصله بر اساس واحد پایه",
+      "category": "builder/web",
+      "categoryTitle": "سازنده‌های وب و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "builder.web.css_type_scale",
+      "slug": "css-type-scale",
+      "title": "ساخت مقیاس تایپوگرافی",
+      "description": "تولید اندازه‌های فونت با نسبت هندسی",
+      "category": "builder/web",
+      "categoryTitle": "سازنده‌های وب و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "builder.web.css_checkerboard",
+      "slug": "css-checkerboard",
+      "title": "ساخت زمینهٔ شطرنجی CSS",
+      "description": "ساخت الگوی شطرنجی با دو رنگ",
+      "category": "builder/web",
+      "categoryTitle": "سازنده‌های وب و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "builder.web.css_striped_background",
+      "slug": "css-striped-background",
+      "title": "ساخت زمینهٔ راه‌راه",
+      "description": "تولید repeating-linear-gradient با عرض نوار دلخواه",
+      "category": "builder/web",
+      "categoryTitle": "سازنده‌های وب و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "builder.web.svg_solid_placeholder",
+      "slug": "svg-solid-placeholder",
+      "title": "ساخت تصویر جایگزین SVG",
+      "description": "تولید کد SVG با اندازه و رنگ ثابت؛ خروجی متن است",
+      "category": "builder/web",
+      "categoryTitle": "سازنده‌های وب و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "builder.web.svg_text_badge",
+      "slug": "svg-text-badge",
+      "title": "ساخت نشان متنی SVG",
+      "description": "تولید نشان ساده با متن فراردهی‌شده",
+      "category": "builder/web",
+      "categoryTitle": "سازنده‌های وب و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "builder.web.html_link_builder",
+      "slug": "html-link-builder",
+      "title": "ساخت پیوند HTML",
+      "description": "تولید تگ لینک با عنوان و نشانی امن وب",
+      "category": "builder/web",
+      "categoryTitle": "سازنده‌های وب و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "builder.web.html_details_builder",
+      "slug": "html-details-builder",
+      "title": "ساخت بخش بازشوندهٔ HTML",
+      "description": "تولید details و summary از متن ساده",
+      "category": "builder/web",
+      "categoryTitle": "سازنده‌های وب و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "builder.web.html_list_builder",
+      "slug": "html-list-builder",
+      "title": "ساخت فهرست HTML",
+      "description": "تبدیل هر خط به یک آیتم فهرست با فراردهی محتوا",
+      "category": "builder/web",
+      "categoryTitle": "سازنده‌های وب و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "builder.web.meta_tags_builder",
+      "slug": "meta-tags-builder",
+      "title": "ساخت متاتگ صفحه",
+      "description": "تولید عنوان و توضیح و viewport با فراردهی ورودی",
+      "category": "builder/web",
+      "categoryTitle": "سازنده‌های وب و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "builder.web.open_graph_builder",
+      "slug": "open-graph-builder",
+      "title": "ساخت متاتگ Open Graph",
+      "description": "تولید مشخصات پیش‌نمایش لینک شبکه‌های اجتماعی",
+      "category": "builder/web",
+      "categoryTitle": "سازنده‌های وب و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "builder.web.mailto_builder",
+      "slug": "mailto-builder",
+      "title": "ساخت لینک ایمیل",
+      "description": "ساخت mailto با موضوع و متن کدگذاری‌شده",
+      "category": "builder/web",
+      "categoryTitle": "سازنده‌های وب و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "builder.web.url_query_builder",
+      "slug": "url-query-builder",
+      "title": "ساخت پارامترهای URL",
+      "description": "اضافه‌کردن کلیدهای شیء JSON به نشانی وب",
+      "category": "builder/web",
+      "categoryTitle": "سازنده‌های وب و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "builder.web.url_query_sort",
+      "slug": "url-query-sort",
+      "title": "مرتب‌سازی پارامترهای URL",
+      "description": "مرتب‌سازی پایدار کلیدهای query بدون حذف تکراری‌ها",
+      "category": "builder/web",
+      "categoryTitle": "سازنده‌های وب و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "builder.web.url_resolve_relative",
+      "slug": "url-resolve-relative",
+      "title": "حل نشانی نسبی",
+      "description": "تبدیل مسیر نسبی به نشانی کامل با نشانی پایه",
+      "category": "builder/web",
+      "categoryTitle": "سازنده‌های وب و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "builder.web.text_to_js_string",
+      "slug": "text-to-js-string",
+      "title": "تبدیل متن به رشتهٔ JavaScript",
+      "description": "تولید رشتهٔ JSON سازگار با JavaScript و فراردهی پایان script",
+      "category": "builder/web",
+      "categoryTitle": "سازنده‌های وب و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "builder.web.utf8_byte_inspector",
+      "slug": "utf8-byte-inspector",
+      "title": "نمایش بایت‌های UTF-8",
+      "description": "نمایش هگزادسیمال بایت‌های متن و تعداد آن‌ها",
+      "category": "builder/web",
+      "categoryTitle": "سازنده‌های وب و طراحی",
+      "tags": [],
+      "module": "js/tools/workbench/additions.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.tables.csv_profile",
+      "slug": "csv-profile",
+      "title": "پروفایل کیفیت CSV",
+      "description": "گزارش تعداد ردیف، ستون، خانهٔ خالی و نام ستون‌ها",
+      "category": "data/tables",
+      "categoryTitle": "جدول و پاک‌سازی داده",
+      "tags": [],
+      "module": "js/tools/workbench/pro-tables.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.tables.csv_select_columns",
+      "slug": "csv-select-columns",
+      "title": "انتخاب ستون‌های CSV",
+      "description": "نگه‌داشتن و چیدن ستون‌ها به ترتیب فهرست ورودی",
+      "category": "data/tables",
+      "categoryTitle": "جدول و پاک‌سازی داده",
+      "tags": [],
+      "module": "js/tools/workbench/pro-tables.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.tables.csv_drop_columns",
+      "slug": "csv-drop-columns",
+      "title": "حذف ستون‌های CSV",
+      "description": "حذف ستون‌های مشخص‌شده از جدول با حفظ بقیه",
+      "category": "data/tables",
+      "categoryTitle": "جدول و پاک‌سازی داده",
+      "tags": [],
+      "module": "js/tools/workbench/pro-tables.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.tables.csv_rename_column",
+      "slug": "csv-rename-column",
+      "title": "تغییر نام ستون CSV",
+      "description": "تغییر سرستون با جلوگیری از نام تکراری",
+      "category": "data/tables",
+      "categoryTitle": "جدول و پاک‌سازی داده",
+      "tags": [],
+      "module": "js/tools/workbench/pro-tables.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.tables.csv_sort_numeric",
+      "slug": "csv-sort-numeric",
+      "title": "مرتب‌سازی عددی CSV",
+      "description": "چیدن صعودی ردیف‌ها با ستون عددی معتبر",
+      "category": "data/tables",
+      "categoryTitle": "جدول و پاک‌سازی داده",
+      "tags": [],
+      "module": "js/tools/workbench/pro-tables.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.tables.csv_sort_text",
+      "slug": "csv-sort-text",
+      "title": "مرتب‌سازی متنی CSV",
+      "description": "مرتب‌سازی ردیف‌ها بر اساس ترتیب فارسی یک ستون",
+      "category": "data/tables",
+      "categoryTitle": "جدول و پاک‌سازی داده",
+      "tags": [],
+      "module": "js/tools/workbench/pro-tables.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.tables.csv_filter_equals",
+      "slug": "csv-filter-equals",
+      "title": "فیلتر برابر در CSV",
+      "description": "نگه‌داشتن ردیف‌های دارای مقدار دقیق یک ستون",
+      "category": "data/tables",
+      "categoryTitle": "جدول و پاک‌سازی داده",
+      "tags": [],
+      "module": "js/tools/workbench/pro-tables.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.tables.csv_filter_range",
+      "slug": "csv-filter-range",
+      "title": "فیلتر بازهٔ عددی CSV",
+      "description": "انتخاب ردیف‌های داخل بازهٔ بستهٔ عددی",
+      "category": "data/tables",
+      "categoryTitle": "جدول و پاک‌سازی داده",
+      "tags": [],
+      "module": "js/tools/workbench/pro-tables.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.tables.csv_dedupe_rows",
+      "slug": "csv-dedupe-rows",
+      "title": "حذف ردیف‌های تکراری CSV",
+      "description": "حفظ اولین وقوع هر ردیف با مقایسهٔ تمام خانه‌ها",
+      "category": "data/tables",
+      "categoryTitle": "جدول و پاک‌سازی داده",
+      "tags": [],
+      "module": "js/tools/workbench/pro-tables.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.tables.csv_dedupe_key",
+      "slug": "csv-dedupe-key",
+      "title": "حذف تکراری بر اساس ستون",
+      "description": "نگه‌داشتن اولین ردیف برای هر مقدار ستون",
+      "category": "data/tables",
+      "categoryTitle": "جدول و پاک‌سازی داده",
+      "tags": [],
+      "module": "js/tools/workbench/pro-tables.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.tables.csv_column_frequency",
+      "slug": "csv-column-frequency",
+      "title": "فراوانی مقدارهای ستون CSV",
+      "description": "شمارش مقدارها بدون حذف خانه‌های خالی",
+      "category": "data/tables",
+      "categoryTitle": "جدول و پاک‌سازی داده",
+      "tags": [],
+      "module": "js/tools/workbench/pro-tables.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.tables.csv_column_summary",
+      "slug": "csv-column-summary",
+      "title": "آمار ستون عددی CSV",
+      "description": "تعداد، مجموع، میانگین، کمینه و بیشینه با رد خانهٔ غیرعددی",
+      "category": "data/tables",
+      "categoryTitle": "جدول و پاک‌سازی داده",
+      "tags": [],
+      "module": "js/tools/workbench/pro-tables.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.tables.csv_group_sum",
+      "slug": "csv-group-sum",
+      "title": "جمع گروهی CSV",
+      "description": "گروه‌بندی با یک ستون و جمع ستون عددی دیگر",
+      "category": "data/tables",
+      "categoryTitle": "جدول و پاک‌سازی داده",
+      "tags": [],
+      "module": "js/tools/workbench/pro-tables.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.tables.csv_transpose",
+      "slug": "csv-transpose",
+      "title": "جابه‌جایی سطر و ستون CSV",
+      "description": "ترانهادهٔ جدول مستطیلی همراه با سرستون",
+      "category": "data/tables",
+      "categoryTitle": "جدول و پاک‌سازی داده",
+      "tags": [],
+      "module": "js/tools/workbench/pro-tables.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.tables.csv_trim_cells",
+      "slug": "csv-trim-cells",
+      "title": "پاک‌سازی فاصلهٔ خانه‌های CSV",
+      "description": "حذف فاصلهٔ ابتدا و انتهای همهٔ خانه‌ها",
+      "category": "data/tables",
+      "categoryTitle": "جدول و پاک‌سازی داده",
+      "tags": [],
+      "module": "js/tools/workbench/pro-tables.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.tables.csv_fill_empty",
+      "slug": "csv-fill-empty",
+      "title": "پرکردن خانه‌های خالی CSV",
+      "description": "جایگزینی خانه‌های خالی یا فقط شامل فاصله در داده‌ها",
+      "category": "data/tables",
+      "categoryTitle": "جدول و پاک‌سازی داده",
+      "tags": [],
+      "module": "js/tools/workbench/pro-tables.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.tables.csv_add_row_number",
+      "slug": "csv-add-row-number",
+      "title": "افزودن شمارهٔ ردیف CSV",
+      "description": "اضافه‌کردن ستون row_number از یک",
+      "category": "data/tables",
+      "categoryTitle": "جدول و پاک‌سازی داده",
+      "tags": [],
+      "module": "js/tools/workbench/pro-tables.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.tables.csv_head",
+      "slug": "csv-head",
+      "title": "اولین ردیف‌های CSV",
+      "description": "انتخاب تعداد مشخصی از ابتدای داده با حفظ سرستون",
+      "category": "data/tables",
+      "categoryTitle": "جدول و پاک‌سازی داده",
+      "tags": [],
+      "module": "js/tools/workbench/pro-tables.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.tables.csv_tail",
+      "slug": "csv-tail",
+      "title": "آخرین ردیف‌های CSV",
+      "description": "انتخاب تعداد مشخصی از انتهای داده با حفظ سرستون",
+      "category": "data/tables",
+      "categoryTitle": "جدول و پاک‌سازی داده",
+      "tags": [],
+      "module": "js/tools/workbench/pro-tables.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.tables.csv_append",
+      "slug": "csv-append",
+      "title": "اتصال عمودی دو CSV",
+      "description": "افزودن ردیف‌ها در صورت یکسان‌بودن سرستون‌ها و ترتیب آن‌ها",
+      "category": "data/tables",
+      "categoryTitle": "جدول و پاک‌سازی داده",
+      "tags": [],
+      "module": "js/tools/workbench/pro-tables.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.tables.csv_inner_join",
+      "slug": "csv-inner-join",
+      "title": "پیوند داخلی دو CSV",
+      "description": "پیوند بر اساس کلید یکتای جدول دوم؛ ستون‌های دوم با پیشوند right",
+      "category": "data/tables",
+      "categoryTitle": "جدول و پاک‌سازی داده",
+      "tags": [],
+      "module": "js/tools/workbench/pro-tables.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.tables.csv_unpivot",
+      "slug": "csv-unpivot",
+      "title": "تبدیل ستون‌ها به ردیف CSV",
+      "description": "حفظ یک ستون شناسه و تبدیل باقی ستون‌ها به variable و value",
+      "category": "data/tables",
+      "categoryTitle": "جدول و پاک‌سازی داده",
+      "tags": [],
+      "module": "js/tools/workbench/pro-tables.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.tables.csv_safe_spreadsheet",
+      "slug": "csv-safe-spreadsheet",
+      "title": "ایمن‌سازی CSV برای صفحه‌گسترده",
+      "description": "افزودن آپاستروف به خانه‌های آغازشونده با علائم فرمول یا کنترل",
+      "category": "data/tables",
+      "categoryTitle": "جدول و پاک‌سازی داده",
+      "tags": [],
+      "module": "js/tools/workbench/pro-tables.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.tables.csv_to_html_table",
+      "slug": "csv-to-html-table",
+      "title": "ساخت جدول HTML از CSV",
+      "description": "تولید جدول با سرستون و فراردهی همهٔ مقدارها",
+      "category": "data/tables",
+      "categoryTitle": "جدول و پاک‌سازی داده",
+      "tags": [],
+      "module": "js/tools/workbench/pro-tables.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "data.tables.csv_duplicate_key_report",
+      "slug": "csv-duplicate-key-report",
+      "title": "گزارش کلیدهای تکراری CSV",
+      "description": "نمایش مقدارهای تکراری ستون با تعداد و شمارهٔ ردیف داده",
+      "category": "data/tables",
+      "categoryTitle": "جدول و پاک‌سازی داده",
+      "tags": [],
+      "module": "js/tools/workbench/pro-tables.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "developer.inspect.ipv4_subnet_inspector",
+      "slug": "ipv4-subnet-inspector",
+      "title": "محاسبهٔ زیرشبکه IPv4",
+      "description": "شبکه، ماسک، broadcast و بازهٔ میزبان؛ پشتیبانی /31 و /32",
+      "category": "developer/inspect",
+      "categoryTitle": "توسعه‌دهنده و شبکه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-developer.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "developer.inspect.ipv4_integer",
+      "slug": "ipv4-integer",
+      "title": "تبدیل IPv4 به عدد صحیح",
+      "description": "تبدیل نشانی نقطه‌ای به عدد بدون علامت ۳۲ بیتی",
+      "category": "developer/inspect",
+      "categoryTitle": "توسعه‌دهنده و شبکه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-developer.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "developer.inspect.integer_ipv4",
+      "slug": "integer-ipv4",
+      "title": "تبدیل عدد صحیح به IPv4",
+      "description": "تبدیل عدد بدون علامت ۳۲ بیتی به نشانی نقطه‌ای",
+      "category": "developer/inspect",
+      "categoryTitle": "توسعه‌دهنده و شبکه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-developer.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "developer.inspect.ipv4_binary",
+      "slug": "ipv4-binary",
+      "title": "نمایش باینری IPv4",
+      "description": "نمایش چهار گروه هشت‌بیتی نشانی",
+      "category": "developer/inspect",
+      "categoryTitle": "توسعه‌دهنده و شبکه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-developer.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "developer.inspect.ipv4_same_subnet",
+      "slug": "ipv4-same-subnet",
+      "title": "بررسی هم‌شبکه بودن IPv4",
+      "description": "مقایسهٔ دو نشانی با پیشوند یکسان",
+      "category": "developer/inspect",
+      "categoryTitle": "توسعه‌دهنده و شبکه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-developer.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "developer.inspect.ipv4_mask_to_prefix",
+      "slug": "ipv4-mask-to-prefix",
+      "title": "تبدیل ماسک به CIDR",
+      "description": "اعتبارسنجی پیوستگی بیت‌های ماسک و استخراج پیشوند",
+      "category": "developer/inspect",
+      "categoryTitle": "توسعه‌دهنده و شبکه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-developer.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "developer.inspect.ipv4_range_count",
+      "slug": "ipv4-range-count",
+      "title": "شمارش نشانی‌های بازهٔ IPv4",
+      "description": "محاسبهٔ تعداد نشانی‌ها در بازهٔ بسته بدون تولید فهرست بزرگ",
+      "category": "developer/inspect",
+      "categoryTitle": "توسعه‌دهنده و شبکه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-developer.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "developer.inspect.subnet_host_capacity",
+      "slug": "subnet-host-capacity",
+      "title": "انتخاب زیرشبکه برای میزبان‌ها",
+      "description": "کوچک‌ترین زیرشبکهٔ معمول با دو نشانی رزروشده",
+      "category": "developer/inspect",
+      "categoryTitle": "توسعه‌دهنده و شبکه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-developer.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "developer.inspect.ipv6_expand",
+      "slug": "ipv6-expand",
+      "title": "بازکردن IPv6 فشرده",
+      "description": "نمایش هشت گروه چهارنویسه‌ای؛ بدون zone و IPv4 توکار",
+      "category": "developer/inspect",
+      "categoryTitle": "توسعه‌دهنده و شبکه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-developer.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "developer.inspect.ipv6_compress",
+      "slug": "ipv6-compress",
+      "title": "فشرده‌کردن IPv6",
+      "description": "حذف صفرهای ابتدایی و بلندترین رشتهٔ صفر؛ تساوی به نفع اولین بازه",
+      "category": "developer/inspect",
+      "categoryTitle": "توسعه‌دهنده و شبکه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-developer.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "developer.inspect.semver_compare",
+      "slug": "semver-compare",
+      "title": "مقایسهٔ نسخهٔ SemVer",
+      "description": "مقایسهٔ تقدم نسخه با پیش‌انتشار و نادیده‌گرفتن build metadata",
+      "category": "developer/inspect",
+      "categoryTitle": "توسعه‌دهنده و شبکه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-developer.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "developer.inspect.semver_sort",
+      "slug": "semver-sort",
+      "title": "مرتب‌سازی نسخه‌ها",
+      "description": "چیدن نسخه‌های معتبر SemVer از قدیم به جدید",
+      "category": "developer/inspect",
+      "categoryTitle": "توسعه‌دهنده و شبکه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-developer.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "developer.inspect.semver_bump",
+      "slug": "semver-bump",
+      "title": "افزایش شمارهٔ نسخه",
+      "description": "افزایش major یا minor یا patch و حذف پسوندها",
+      "category": "developer/inspect",
+      "categoryTitle": "توسعه‌دهنده و شبکه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-developer.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "developer.inspect.hex_utf8_decode",
+      "slug": "hex-utf8-decode",
+      "title": "رمزگشایی بایت‌های هگز UTF-8",
+      "description": "تبدیل هگز به متن با رد توالی‌های نامعتبر UTF-8",
+      "category": "developer/inspect",
+      "categoryTitle": "توسعه‌دهنده و شبکه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-developer.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "developer.inspect.hex_byte_decimals",
+      "slug": "hex-byte-decimals",
+      "title": "تبدیل هگز به بایت‌های ده‌دهی",
+      "description": "نمایش آرایهٔ عددی بایت‌های هگز",
+      "category": "developer/inspect",
+      "categoryTitle": "توسعه‌دهنده و شبکه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-developer.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "developer.inspect.decimal_bytes_hex",
+      "slug": "decimal-bytes-hex",
+      "title": "تبدیل بایت‌های ده‌دهی به هگز",
+      "description": "تبدیل آرایهٔ JSON اعداد ۰ تا ۲۵۵ به هگز",
+      "category": "developer/inspect",
+      "categoryTitle": "توسعه‌دهنده و شبکه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-developer.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "developer.inspect.uint32_endian",
+      "slug": "uint32-endian",
+      "title": "نمایش ترتیب بایت عدد ۳۲بیتی",
+      "description": "نمایش little-endian و big-endian به هگز",
+      "category": "developer/inspect",
+      "categoryTitle": "توسعه‌دهنده و شبکه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-developer.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "developer.inspect.base64url_encode",
+      "slug": "base64url-encode",
+      "title": "ساخت Base64URL",
+      "description": "کدگذاری متن UTF-8 برای پارامترهای URL بدون padding",
+      "category": "developer/inspect",
+      "categoryTitle": "توسعه‌دهنده و شبکه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-developer.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "developer.inspect.base64url_decode",
+      "slug": "base64url-decode",
+      "title": "خواندن Base64URL",
+      "description": "بازکردن Base64URL استاندارد و اعتبارسنجی UTF-8",
+      "category": "developer/inspect",
+      "categoryTitle": "توسعه‌دهنده و شبکه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-developer.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "developer.inspect.posix_path_normalize",
+      "slug": "posix-path-normalize",
+      "title": "یکدست‌کردن مسیر POSIX",
+      "description": "حذف نقطه‌ها و اسلش‌های اضافی بدون دسترسی به فایل‌ها",
+      "category": "developer/inspect",
+      "categoryTitle": "توسعه‌دهنده و شبکه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-developer.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "developer.inspect.portable_filename",
+      "slug": "portable-filename",
+      "title": "پاک‌سازی نام فایل",
+      "description": "حذف نویسه‌های ناسازگار ویندوز و کنترل‌ها و اصلاح نام‌های رزروشده",
+      "category": "developer/inspect",
+      "categoryTitle": "توسعه‌دهنده و شبکه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-developer.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "developer.inspect.json_log_levels",
+      "slug": "json-log-levels",
+      "title": "تحلیل سطح لاگ JSONL",
+      "description": "شمارش level در خط‌های JSON؛ خط ناسالم رد می‌شود",
+      "category": "developer/inspect",
+      "categoryTitle": "توسعه‌دهنده و شبکه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-developer.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "developer.inspect.har_request_summary",
+      "slug": "har-request-summary",
+      "title": "خلاصهٔ فایل HAR",
+      "description": "تعداد درخواست، زمان کل و حجم پاسخ‌های ثبت‌شده؛ بدون ارسال شبکه",
+      "category": "developer/inspect",
+      "categoryTitle": "توسعه‌دهنده و شبکه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-developer.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "developer.inspect.http_header_parser",
+      "slug": "http-header-parser",
+      "title": "تبدیل هدرهای HTTP به JSON",
+      "description": "خواندن هدرها و حفظ چند مقدار برای کلیدهای تکراری",
+      "category": "developer/inspect",
+      "categoryTitle": "توسعه‌دهنده و شبکه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-developer.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "developer.inspect.url_batch_hosts",
+      "slug": "url-batch-hosts",
+      "title": "گزارش میزبان‌های فهرست لینک",
+      "description": "گروه‌بندی نشانی‌های وب بر اساس hostname بدون اتصال شبکه",
+      "category": "developer/inspect",
+      "categoryTitle": "توسعه‌دهنده و شبکه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-developer.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.studio.rgb_to_cmyk",
+      "slug": "rgb-to-cmyk",
+      "title": "تبدیل رنگ به CMYK تقریبی",
+      "description": "تبدیل ریاضی بدون پروفایل چاپ؛ درصدهای C، M، Y و K",
+      "category": "design/studio",
+      "categoryTitle": "استودیوی رنگ و رابط",
+      "tags": [],
+      "module": "js/tools/workbench/pro-design.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.studio.cmyk_to_rgb",
+      "slug": "cmyk-to-rgb",
+      "title": "تبدیل CMYK به رنگ وب",
+      "description": "تبدیل درصدهای جوهر به sRGB تقریبی بدون پروفایل چاپ",
+      "category": "design/studio",
+      "categoryTitle": "استودیوی رنگ و رابط",
+      "tags": [],
+      "module": "js/tools/workbench/pro-design.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.studio.rgb_to_hsl",
+      "slug": "rgb-to-hsl",
+      "title": "استخراج HSL رنگ",
+      "description": "نمایش فام درجه‌ای و درصد اشباع و روشنایی",
+      "category": "design/studio",
+      "categoryTitle": "استودیوی رنگ و رابط",
+      "tags": [],
+      "module": "js/tools/workbench/pro-design.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.studio.hsl_to_hex",
+      "slug": "hsl-to-hex",
+      "title": "تبدیل HSL به HEX",
+      "description": "ساخت رنگ وب از فام و اشباع و روشنایی",
+      "category": "design/studio",
+      "categoryTitle": "استودیوی رنگ و رابط",
+      "tags": [],
+      "module": "js/tools/workbench/pro-design.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.studio.color_harmony_wheel",
+      "slug": "color-harmony-wheel",
+      "title": "پالت هارمونی رنگ",
+      "description": "تولید رنگ‌های مکمل، سه‌گانه، مشابه یا مکمل شکسته در HSL",
+      "category": "design/studio",
+      "categoryTitle": "استودیوی رنگ و رابط",
+      "tags": [],
+      "module": "js/tools/workbench/pro-design.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.studio.color_hue_rotate",
+      "slug": "color-hue-rotate",
+      "title": "چرخاندن فام رنگ",
+      "description": "تغییر فام با حفظ اشباع و روشنایی HSL",
+      "category": "design/studio",
+      "categoryTitle": "استودیوی رنگ و رابط",
+      "tags": [],
+      "module": "js/tools/workbench/pro-design.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.studio.color_saturation",
+      "slug": "color-saturation",
+      "title": "تنظیم اشباع رنگ",
+      "description": "جایگزینی اشباع HSL با حفظ فام و روشنایی",
+      "category": "design/studio",
+      "categoryTitle": "استودیوی رنگ و رابط",
+      "tags": [],
+      "module": "js/tools/workbench/pro-design.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.studio.palette_luminance_sort",
+      "slug": "palette-luminance-sort",
+      "title": "چیدن پالت بر اساس روشنایی",
+      "description": "مرتب‌سازی رنگ‌های HEX از تاریک به روشن با روشنایی نسبی",
+      "category": "design/studio",
+      "categoryTitle": "استودیوی رنگ و رابط",
+      "tags": [],
+      "module": "js/tools/workbench/pro-design.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.studio.palette_css_variables",
+      "slug": "palette-css-variables",
+      "title": "ساخت متغیرهای CSS از پالت",
+      "description": "تبدیل رنگ‌های هر خط به متغیرهای شماره‌دار",
+      "category": "design/studio",
+      "categoryTitle": "استودیوی رنگ و رابط",
+      "tags": [],
+      "module": "js/tools/workbench/pro-design.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.studio.alpha_composite_color",
+      "slug": "alpha-composite-color",
+      "title": "رنگ نهایی لایهٔ شفاف",
+      "description": "محاسبهٔ ترکیب یک رنگ با زمینهٔ مات در sRGB",
+      "category": "design/studio",
+      "categoryTitle": "استودیوی رنگ و رابط",
+      "tags": [],
+      "module": "js/tools/workbench/pro-design.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.studio.color_rgb_distance",
+      "slug": "color-rgb-distance",
+      "title": "فاصلهٔ عددی دو رنگ",
+      "description": "فاصلهٔ اقلیدسی در RGB؛ معیار ادراکی رنگ نیست",
+      "category": "design/studio",
+      "categoryTitle": "استودیوی رنگ و رابط",
+      "tags": [],
+      "module": "js/tools/workbench/pro-design.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.studio.css_clip_polygon",
+      "slug": "css-clip-polygon",
+      "title": "ساخت برش چندضلعی CSS",
+      "description": "تولید clip-path چندضلعی منتظم در کادر درصدی",
+      "category": "design/studio",
+      "categoryTitle": "استودیوی رنگ و رابط",
+      "tags": [],
+      "module": "js/tools/workbench/pro-design.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.studio.css_triangle_shape",
+      "slug": "css-triangle-shape",
+      "title": "ساخت مثلث CSS",
+      "description": "تولید مثلث رو به بالا با حاشیه و اندازهٔ دلخواه",
+      "category": "design/studio",
+      "categoryTitle": "استودیوی رنگ و رابط",
+      "tags": [],
+      "module": "js/tools/workbench/pro-design.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.studio.css_focus_ring",
+      "slug": "css-focus-ring",
+      "title": "ساخت حلقهٔ فوکوس CSS",
+      "description": "تولید نشانگر فوکوس برای ناوبری کیبورد",
+      "category": "design/studio",
+      "categoryTitle": "استودیوی رنگ و رابط",
+      "tags": [],
+      "module": "js/tools/workbench/pro-design.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.studio.css_fade_animation",
+      "slug": "css-fade-animation",
+      "title": "ساخت انیمیشن ورود CSS",
+      "description": "تولید ورود آرام با رعایت prefers-reduced-motion",
+      "category": "design/studio",
+      "categoryTitle": "استودیوی رنگ و رابط",
+      "tags": [],
+      "module": "js/tools/workbench/pro-design.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.studio.css_responsive_grid",
+      "slug": "css-responsive-grid",
+      "title": "شبکهٔ خودکار واکنش‌گرا",
+      "description": "ساخت ستون‌های auto-fit با حداقل عرض و جلوگیری از سرریز",
+      "category": "design/studio",
+      "categoryTitle": "استودیوی رنگ و رابط",
+      "tags": [],
+      "module": "js/tools/workbench/pro-design.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.studio.css_line_clamp",
+      "slug": "css-line-clamp",
+      "title": "کوتاه‌سازی چندخطی CSS",
+      "description": "ساخت قواعد محدودکردن متن به تعداد خط مشخص",
+      "category": "design/studio",
+      "categoryTitle": "استودیوی رنگ و رابط",
+      "tags": [],
+      "module": "js/tools/workbench/pro-design.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.studio.css_scroll_snap",
+      "slug": "css-scroll-snap",
+      "title": "ساخت اسکرول مرحله‌ای CSS",
+      "description": "تولید قواعد پیمایش و توقف برای فهرست افقی یا عمودی",
+      "category": "design/studio",
+      "categoryTitle": "استودیوی رنگ و رابط",
+      "tags": [],
+      "module": "js/tools/workbench/pro-design.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.studio.svg_dot_pattern",
+      "slug": "svg-dot-pattern",
+      "title": "ساخت الگوی نقطه‌ای SVG",
+      "description": "تولید کد SVG تکرارشونده با فاصله و شعاع نقطه",
+      "category": "design/studio",
+      "categoryTitle": "استودیوی رنگ و رابط",
+      "tags": [],
+      "module": "js/tools/workbench/pro-design.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.studio.svg_grid_pattern",
+      "slug": "svg-grid-pattern",
+      "title": "ساخت کاغذ شطرنجی SVG",
+      "description": "تولید شبکهٔ خطوط برای پس‌زمینه یا نمودار",
+      "category": "design/studio",
+      "categoryTitle": "استودیوی رنگ و رابط",
+      "tags": [],
+      "module": "js/tools/workbench/pro-design.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.studio.image_fit_geometry",
+      "slug": "image-fit-geometry",
+      "title": "محاسبهٔ جاگیری تصویر",
+      "description": "ابعاد نهایی و حاشیه یا برش با contain و cover و مرکزچین",
+      "category": "design/studio",
+      "categoryTitle": "استودیوی رنگ و رابط",
+      "tags": [],
+      "module": "js/tools/workbench/pro-design.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.studio.grid_column_width",
+      "slug": "grid-column-width",
+      "title": "عرض ستون شبکهٔ طراحی",
+      "description": "محاسبهٔ عرض هر ستون با حاشیه و gutter",
+      "category": "design/studio",
+      "categoryTitle": "استودیوی رنگ و رابط",
+      "tags": [],
+      "module": "js/tools/workbench/pro-design.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.studio.line_height_ratio",
+      "slug": "line-height-ratio",
+      "title": "نسبت ارتفاع خط",
+      "description": "تبدیل ارتفاع خط پیکسلی به نسبت بدون واحد",
+      "category": "design/studio",
+      "categoryTitle": "استودیوی رنگ و رابط",
+      "tags": [],
+      "module": "js/tools/workbench/pro-design.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.studio.golden_ratio_split",
+      "slug": "golden-ratio-split",
+      "title": "تقسیم طلایی کادر",
+      "description": "محاسبهٔ دو بخش با نسبت طلایی برای ترکیب‌بندی",
+      "category": "design/studio",
+      "categoryTitle": "استودیوی رنگ و رابط",
+      "tags": [],
+      "module": "js/tools/workbench/pro-design.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "design.studio.bezier_point",
+      "slug": "bezier-point",
+      "title": "نقطه روی منحنی بزیه",
+      "description": "محاسبهٔ مختصات منحنی مکعبی در پارامتر t",
+      "category": "design/studio",
+      "categoryTitle": "استودیوی رنگ و رابط",
+      "tags": [],
+      "module": "js/tools/workbench/pro-design.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "engineering.lab.ohm_law_solver",
+      "slug": "ohm-law-solver",
+      "title": "حل قانون اهم",
+      "description": "محاسبهٔ کمیت سوم از دو مقدار در مدار مقاومتی ایده‌آل",
+      "category": "engineering/lab",
+      "categoryTitle": "آزمایشگاه محاسبات مهندسی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-engineering.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "engineering.lab.resistors_series",
+      "slug": "resistors-series",
+      "title": "مقاومت‌های سری",
+      "description": "جمع مقاومت‌های مثبت بر حسب اهم",
+      "category": "engineering/lab",
+      "categoryTitle": "آزمایشگاه محاسبات مهندسی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-engineering.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "engineering.lab.resistors_parallel",
+      "slug": "resistors-parallel",
+      "title": "مقاومت‌های موازی",
+      "description": "محاسبهٔ معکوس مجموع معکوس مقاومت‌های مثبت",
+      "category": "engineering/lab",
+      "categoryTitle": "آزمایشگاه محاسبات مهندسی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-engineering.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "engineering.lab.voltage_divider",
+      "slug": "voltage-divider",
+      "title": "تقسیم‌کنندهٔ ولتاژ",
+      "description": "خروجی ایده‌آل بی‌بار در اتصال دو مقاومت سری",
+      "category": "engineering/lab",
+      "categoryTitle": "آزمایشگاه محاسبات مهندسی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-engineering.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "engineering.lab.electric_power",
+      "slug": "electric-power",
+      "title": "توان مدار DC",
+      "description": "محاسبهٔ توان از ولتاژ و جریان مستقیم",
+      "category": "engineering/lab",
+      "categoryTitle": "آزمایشگاه محاسبات مهندسی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-engineering.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "engineering.lab.battery_energy",
+      "slug": "battery-energy",
+      "title": "انرژی اسمی باتری",
+      "description": "تبدیل ظرفیت mAh و ولتاژ اسمی به Wh؛ مدل ایده‌آل",
+      "category": "engineering/lab",
+      "categoryTitle": "آزمایشگاه محاسبات مهندسی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-engineering.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "engineering.lab.battery_runtime",
+      "slug": "battery-runtime",
+      "title": "زمان کار نظری باتری",
+      "description": "برآورد زمان از انرژی Wh، توان مصرف و بازده ثابت؛ بدون افت ولتاژ",
+      "category": "engineering/lab",
+      "categoryTitle": "آزمایشگاه محاسبات مهندسی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-engineering.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "engineering.lab.rc_time_constant",
+      "slug": "rc-time-constant",
+      "title": "ثابت زمانی RC",
+      "description": "محاسبهٔ tau و زمان رسیدن تقریبی به ۹۹٫۳ درصد",
+      "category": "engineering/lab",
+      "categoryTitle": "آزمایشگاه محاسبات مهندسی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-engineering.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "engineering.lab.capacitor_energy",
+      "slug": "capacitor-energy",
+      "title": "انرژی خازن",
+      "description": "محاسبهٔ انرژی و بار از ظرفیت و ولتاژ",
+      "category": "engineering/lab",
+      "categoryTitle": "آزمایشگاه محاسبات مهندسی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-engineering.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "engineering.lab.led_series_resistor",
+      "slug": "led-series-resistor",
+      "title": "مقاومت نظری LED",
+      "description": "مقاومت و توان مقاومتی برای مدل ولتاژ افت ثابت",
+      "category": "engineering/lab",
+      "categoryTitle": "آزمایشگاه محاسبات مهندسی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-engineering.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "engineering.lab.frequency_period",
+      "slug": "frequency-period",
+      "title": "فرکانس و دوره",
+      "description": "محاسبهٔ دوره بر حسب ثانیه و میلی‌ثانیه از هرتز",
+      "category": "engineering/lab",
+      "categoryTitle": "آزمایشگاه محاسبات مهندسی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-engineering.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "engineering.lab.rpm_angular_speed",
+      "slug": "rpm-angular-speed",
+      "title": "سرعت زاویه‌ای از RPM",
+      "description": "تبدیل دور در دقیقه به رادیان بر ثانیه و هرتز",
+      "category": "engineering/lab",
+      "categoryTitle": "آزمایشگاه محاسبات مهندسی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-engineering.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "engineering.lab.torque_mechanical_power",
+      "slug": "torque-mechanical-power",
+      "title": "توان مکانیکی دورانی",
+      "description": "محاسبهٔ توان از گشتاور نیوتن‌متر و دور در دقیقه",
+      "category": "engineering/lab",
+      "categoryTitle": "آزمایشگاه محاسبات مهندسی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-engineering.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "engineering.lab.wheel_linear_speed",
+      "slug": "wheel-linear-speed",
+      "title": "سرعت خطی چرخ",
+      "description": "محاسبهٔ سرعت بدون لغزش از قطر متر و RPM",
+      "category": "engineering/lab",
+      "categoryTitle": "آزمایشگاه محاسبات مهندسی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-engineering.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "engineering.lab.gear_ratio_speed",
+      "slug": "gear-ratio-speed",
+      "title": "نسبت و سرعت چرخ‌دنده",
+      "description": "سرعت خروجی و ضریب گشتاور ایده‌آل از تعداد دندانه",
+      "category": "engineering/lab",
+      "categoryTitle": "آزمایشگاه محاسبات مهندسی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-engineering.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "engineering.lab.mass_from_density",
+      "slug": "mass-from-density",
+      "title": "جرم از چگالی و حجم",
+      "description": "محاسبهٔ جرم با چگالی kg/m³ و حجم مترمکعب",
+      "category": "engineering/lab",
+      "categoryTitle": "آزمایشگاه محاسبات مهندسی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-engineering.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "engineering.lab.pressure_from_force",
+      "slug": "pressure-from-force",
+      "title": "فشار از نیرو و مساحت",
+      "description": "محاسبهٔ فشار یکنواخت بر حسب پاسکال",
+      "category": "engineering/lab",
+      "categoryTitle": "آزمایشگاه محاسبات مهندسی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-engineering.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "engineering.lab.flow_fill_time",
+      "slug": "flow-fill-time",
+      "title": "زمان پرشدن مخزن",
+      "description": "محاسبهٔ زمان نظری با دبی ثابت لیتر در دقیقه",
+      "category": "engineering/lab",
+      "categoryTitle": "آزمایشگاه محاسبات مهندسی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-engineering.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "engineering.lab.heat_energy",
+      "slug": "heat-energy",
+      "title": "انرژی گرمایش ایده‌آل",
+      "description": "محاسبهٔ Q=m×c×ΔT بدون تغییر فاز یا اتلاف",
+      "category": "engineering/lab",
+      "categoryTitle": "آزمایشگاه محاسبات مهندسی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-engineering.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "engineering.lab.thermal_expansion",
+      "slug": "thermal-expansion",
+      "title": "انبساط طولی",
+      "description": "تغییر طول ایده‌آل با ضریب ثابت و تغییر دما",
+      "category": "engineering/lab",
+      "categoryTitle": "آزمایشگاه محاسبات مهندسی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-engineering.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "engineering.lab.ideal_gas_volume",
+      "slug": "ideal-gas-volume",
+      "title": "حجم گاز ایده‌آل",
+      "description": "حل V=nRT/P با دمای کلوین و فشار پاسکال",
+      "category": "engineering/lab",
+      "categoryTitle": "آزمایشگاه محاسبات مهندسی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-engineering.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "engineering.lab.solution_dilution",
+      "slug": "solution-dilution",
+      "title": "محاسبهٔ رقیق‌سازی",
+      "description": "حل C1V1=C2V2؛ واحد غلظت‌ها و حجم‌ها یکسان باشد",
+      "category": "engineering/lab",
+      "categoryTitle": "آزمایشگاه محاسبات مهندسی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-engineering.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "engineering.lab.mass_percent_solution",
+      "slug": "mass-percent-solution",
+      "title": "درصد جرمی محلول",
+      "description": "محاسبهٔ درصد جرم حل‌شونده نسبت به کل محلول",
+      "category": "engineering/lab",
+      "categoryTitle": "آزمایشگاه محاسبات مهندسی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-engineering.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "engineering.lab.vector_dot_angle",
+      "slug": "vector-dot-angle",
+      "title": "ضرب داخلی و زاویهٔ بردارها",
+      "description": "محاسبه برای دو بردار سه‌بعدی غیرصفر",
+      "category": "engineering/lab",
+      "categoryTitle": "آزمایشگاه محاسبات مهندسی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-engineering.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "engineering.lab.vector_cross_product",
+      "slug": "vector-cross-product",
+      "title": "ضرب خارجی بردارها",
+      "description": "بردار عمود و مساحت متوازی‌الاضلاع در سه بعد",
+      "category": "engineering/lab",
+      "categoryTitle": "آزمایشگاه محاسبات مهندسی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-engineering.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "business.operations.invoice_line_total",
+      "slug": "invoice-line-total",
+      "title": "محاسبهٔ فاکتور چندردیفی",
+      "description": "آرایهٔ name، quantity و price؛ تخفیف پیش از مالیات اعمال می‌شود",
+      "category": "business/operations",
+      "categoryTitle": "کسب‌وکار و عملیات",
+      "tags": [],
+      "module": "js/tools/workbench/pro-business.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "business.operations.cash_runway",
+      "slug": "cash-runway",
+      "title": "دوام نقدینگی کسب‌وکار",
+      "description": "ماه‌های باقی‌مانده با درآمد و هزینهٔ ماهانهٔ ثابت",
+      "category": "business/operations",
+      "categoryTitle": "کسب‌وکار و عملیات",
+      "tags": [],
+      "module": "js/tools/workbench/pro-business.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "business.operations.sales_funnel_report",
+      "slug": "sales-funnel-report",
+      "title": "گزارش قیف فروش",
+      "description": "تعداد هر مرحله به ترتیب؛ نرخ تبدیل هر مرحله و کل",
+      "category": "business/operations",
+      "categoryTitle": "کسب‌وکار و عملیات",
+      "tags": [],
+      "module": "js/tools/workbench/pro-business.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "business.operations.customer_retention",
+      "slug": "customer-retention",
+      "title": "نرخ حفظ مشتری",
+      "description": "حفظ مشتریان آغاز دوره با تفکیک مشتریان جدید پایان دوره",
+      "category": "business/operations",
+      "categoryTitle": "کسب‌وکار و عملیات",
+      "tags": [],
+      "module": "js/tools/workbench/pro-business.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "business.operations.subscription_mrr",
+      "slug": "subscription-mrr",
+      "title": "درآمد تکرارشوندهٔ ماهانه",
+      "description": "جمع plans با customers و monthlyPrice؛ قیمت سالانه را ماهانه وارد کنید",
+      "category": "business/operations",
+      "categoryTitle": "کسب‌وکار و عملیات",
+      "tags": [],
+      "module": "js/tools/workbench/pro-business.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "business.operations.customer_lifetime_value",
+      "slug": "customer-lifetime-value",
+      "title": "ارزش طول عمر سادهٔ مشتری",
+      "description": "مدل ARPU ماهانه × حاشیهٔ ناخالص ÷ ریزش ماهانه؛ فرض نرخ ثابت",
+      "category": "business/operations",
+      "categoryTitle": "کسب‌وکار و عملیات",
+      "tags": [],
+      "module": "js/tools/workbench/pro-business.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "business.operations.customer_acquisition_cost",
+      "slug": "customer-acquisition-cost",
+      "title": "هزینهٔ جذب مشتری",
+      "description": "هزینهٔ بازاریابی و فروش تقسیم بر مشتریان جدید",
+      "category": "business/operations",
+      "categoryTitle": "کسب‌وکار و عملیات",
+      "tags": [],
+      "module": "js/tools/workbench/pro-business.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "business.operations.ad_campaign_metrics",
+      "slug": "ad-campaign-metrics",
+      "title": "شاخص‌های کمپین تبلیغاتی",
+      "description": "محاسبهٔ CTR و CPC و CPM و CPA از داده‌های کمپین",
+      "category": "business/operations",
+      "categoryTitle": "کسب‌وکار و عملیات",
+      "tags": [],
+      "module": "js/tools/workbench/pro-business.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "business.operations.roas_contribution",
+      "slug": "roas-contribution",
+      "title": "بازده تبلیغات با حاشیهٔ سود",
+      "description": "نسبت درآمد به هزینه و سهم سود پس از تبلیغات",
+      "category": "business/operations",
+      "categoryTitle": "کسب‌وکار و عملیات",
+      "tags": [],
+      "module": "js/tools/workbench/pro-business.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "business.operations.economic_order_quantity",
+      "slug": "economic-order-quantity",
+      "title": "مقدار اقتصادی سفارش EOQ",
+      "description": "مدل کلاسیک با تقاضای ثابت؛ D سالانه، S هر سفارش، H نگهداری سالانهٔ واحد",
+      "category": "business/operations",
+      "categoryTitle": "کسب‌وکار و عملیات",
+      "tags": [],
+      "module": "js/tools/workbench/pro-business.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "business.operations.inventory_turnover",
+      "slug": "inventory-turnover",
+      "title": "گردش موجودی کالا",
+      "description": "بهای تمام‌شدهٔ سالانه تقسیم بر میانگین موجودی",
+      "category": "business/operations",
+      "categoryTitle": "کسب‌وکار و عملیات",
+      "tags": [],
+      "module": "js/tools/workbench/pro-business.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "business.operations.operating_profit",
+      "slug": "operating-profit",
+      "title": "گزارش سود عملیاتی",
+      "description": "درآمد منهای هزینهٔ مستقیم و هزینهٔ عملیاتی؛ بدون مالیات و تأمین مالی",
+      "category": "business/operations",
+      "categoryTitle": "کسب‌وکار و عملیات",
+      "tags": [],
+      "module": "js/tools/workbench/pro-business.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "business.operations.unit_contribution",
+      "slug": "unit-contribution",
+      "title": "حاشیهٔ مشارکت هر واحد",
+      "description": "سهم هر فروش برای پوشش هزینه‌های ثابت",
+      "category": "business/operations",
+      "categoryTitle": "کسب‌وکار و عملیات",
+      "tags": [],
+      "module": "js/tools/workbench/pro-business.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "business.operations.salary_proration",
+      "slug": "salary-proration",
+      "title": "حقوق نسبتی دوره",
+      "description": "محاسبهٔ سهم حقوق بر اساس روز کارکرد و روز مبنای انتخابی",
+      "category": "business/operations",
+      "categoryTitle": "کسب‌وکار و عملیات",
+      "tags": [],
+      "module": "js/tools/workbench/pro-business.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "business.operations.production_unit_cost",
+      "slug": "production-unit-cost",
+      "title": "بهای تمام‌شدهٔ تولید دسته‌ای",
+      "description": "جمع مواد، دستمزد و سربار تقسیم بر تعداد محصول سالم",
+      "category": "business/operations",
+      "categoryTitle": "کسب‌وکار و عملیات",
+      "tags": [],
+      "module": "js/tools/workbench/pro-business.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "business.operations.marketplace_net_proceeds",
+      "slug": "marketplace-net-proceeds",
+      "title": "خالص دریافتی فروش آنلاین",
+      "description": "قیمت منهای کارمزد درصدی، هزینهٔ ثابت و ارسالِ پرداختی فروشنده",
+      "category": "business/operations",
+      "categoryTitle": "کسب‌وکار و عملیات",
+      "tags": [],
+      "module": "js/tools/workbench/pro-business.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "business.operations.target_sales_units",
+      "slug": "target-sales-units",
+      "title": "تعداد فروش برای سود هدف",
+      "description": "تعداد واحد لازم برای پوشش هزینهٔ ثابت و سود انتخابی",
+      "category": "business/operations",
+      "categoryTitle": "کسب‌وکار و عملیات",
+      "tags": [],
+      "module": "js/tools/workbench/pro-business.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "business.operations.weighted_sales_pipeline",
+      "slug": "weighted-sales-pipeline",
+      "title": "ارزش وزنی فرصت‌های فروش",
+      "description": "آرایهٔ amount و probability درصدی؛ مجموع ارزش تعدیل‌شده",
+      "category": "business/operations",
+      "categoryTitle": "کسب‌وکار و عملیات",
+      "tags": [],
+      "module": "js/tools/workbench/pro-business.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "business.operations.inventory_abc",
+      "slug": "inventory-abc",
+      "title": "دسته‌بندی ABC موجودی",
+      "description": "مرتب‌سازی مصرف سالانه × قیمت؛ A تا عبور از ۸۰٪ و B تا عبور از ۹۵٪",
+      "category": "business/operations",
+      "categoryTitle": "کسب‌وکار و عملیات",
+      "tags": [],
+      "module": "js/tools/workbench/pro-business.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "business.operations.days_sales_outstanding",
+      "slug": "days-sales-outstanding",
+      "title": "میانگین روز وصول مطالبات",
+      "description": "مطالبات میانگین ÷ فروش اعتباری دوره × تعداد روز دوره",
+      "category": "business/operations",
+      "categoryTitle": "کسب‌وکار و عملیات",
+      "tags": [],
+      "module": "js/tools/workbench/pro-business.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "business.operations.capacity_utilization",
+      "slug": "capacity-utilization",
+      "title": "درصد استفاده از ظرفیت",
+      "description": "تولید واقعی نسبت به ظرفیت اسمی دوره",
+      "category": "business/operations",
+      "categoryTitle": "کسب‌وکار و عملیات",
+      "tags": [],
+      "module": "js/tools/workbench/pro-business.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "business.operations.production_yield",
+      "slug": "production-yield",
+      "title": "بازده محصول سالم",
+      "description": "درصد محصول سالم و معیوب از کل تولید",
+      "category": "business/operations",
+      "categoryTitle": "کسب‌وکار و عملیات",
+      "tags": [],
+      "module": "js/tools/workbench/pro-business.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "business.operations.oee_calculator",
+      "slug": "oee-calculator",
+      "title": "اثربخشی کلی تجهیزات OEE",
+      "description": "حاصل‌ضرب درصد دسترس‌پذیری، عملکرد و کیفیت",
+      "category": "business/operations",
+      "categoryTitle": "کسب‌وکار و عملیات",
+      "tags": [],
+      "module": "js/tools/workbench/pro-business.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "business.operations.takt_time",
+      "slug": "takt-time",
+      "title": "زمان تکت تولید",
+      "description": "زمان خالص در دسترس تقسیم بر تقاضای دوره",
+      "category": "business/operations",
+      "categoryTitle": "کسب‌وکار و عملیات",
+      "tags": [],
+      "module": "js/tools/workbench/pro-business.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "business.operations.safety_stock_demand",
+      "slug": "safety-stock-demand",
+      "title": "ذخیرهٔ اطمینان تقاضا",
+      "description": "مدل Z×σروزانه×√زمان تأمین ثابت؛ فرض تقاضای مستقل",
+      "category": "business/operations",
+      "categoryTitle": "کسب‌وکار و عملیات",
+      "tags": [],
+      "module": "js/tools/workbench/pro-business.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "planning.calendar.date_add_days",
+      "slug": "date-add-days",
+      "title": "افزودن روز به تاریخ",
+      "description": "جابه‌جایی تاریخ میلادی با روز مثبت یا منفی بر اساس UTC",
+      "category": "planning/calendar",
+      "categoryTitle": "تقویم و مدیریت پروژه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-planning.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "planning.calendar.date_add_months",
+      "slug": "date-add-months",
+      "title": "افزودن ماه با حفظ انتهای ماه",
+      "description": "افزودن ماه؛ روز ناموجود به آخرین روز ماه مقصد محدود می‌شود",
+      "category": "planning/calendar",
+      "categoryTitle": "تقویم و مدیریت پروژه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-planning.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "planning.calendar.business_days_between",
+      "slug": "business-days-between",
+      "title": "تعداد روز کاری بازه",
+      "description": "شروع شامل و پایان غیرشامل؛ فقط تعطیلی هفتگی انتخابی محاسبه می‌شود",
+      "category": "planning/calendar",
+      "categoryTitle": "تقویم و مدیریت پروژه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-planning.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "planning.calendar.date_add_business_days",
+      "slug": "date-add-business-days",
+      "title": "افزودن روز کاری",
+      "description": "شروع شمرده نمی‌شود؛ تعطیلی هفتگی انتخابی و بدون تعطیلات رسمی",
+      "category": "planning/calendar",
+      "categoryTitle": "تقویم و مدیریت پروژه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-planning.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "planning.calendar.iso_week_number",
+      "slug": "iso-week-number",
+      "title": "شمارهٔ هفتهٔ ISO",
+      "description": "شمارهٔ هفته و سال هفته‌ای با شروع دوشنبه",
+      "category": "planning/calendar",
+      "categoryTitle": "تقویم و مدیریت پروژه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-planning.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "planning.calendar.day_of_year",
+      "slug": "day-of-year",
+      "title": "شمارهٔ روز در سال",
+      "description": "شمارهٔ یک‌مبنای روز و تعداد روزهای باقیماندهٔ سال میلادی",
+      "category": "planning/calendar",
+      "categoryTitle": "تقویم و مدیریت پروژه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-planning.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "planning.calendar.calendar_quarter",
+      "slug": "calendar-quarter",
+      "title": "فصل مالی تقویمی تاریخ",
+      "description": "شمارهٔ سه‌ماهه و نخستین و آخرین روز آن در تقویم میلادی",
+      "category": "planning/calendar",
+      "categoryTitle": "تقویم و مدیریت پروژه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-planning.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "planning.calendar.month_calendar_grid",
+      "slug": "month-calendar-grid",
+      "title": "ساخت شبکهٔ تقویم ماه",
+      "description": "آرایهٔ هفته‌ها از دوشنبه؛ صفر نشان‌دهندهٔ خانهٔ خارج از ماه است",
+      "category": "planning/calendar",
+      "categoryTitle": "تقویم و مدیریت پروژه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-planning.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "planning.calendar.gregorian_leap_year",
+      "slug": "gregorian-leap-year",
+      "title": "بررسی سال کبیسهٔ میلادی",
+      "description": "تشخیص کبیسه با قاعدهٔ بخش‌پذیری ۴ و استثنای سده‌ها",
+      "category": "planning/calendar",
+      "categoryTitle": "تقویم و مدیریت پروژه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-planning.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "planning.calendar.date_weekday_name",
+      "slug": "date-weekday-name",
+      "title": "روز هفتهٔ تاریخ",
+      "description": "نمایش نام فارسی و شمارهٔ ISO روز هفتهٔ تاریخ میلادی",
+      "category": "planning/calendar",
+      "categoryTitle": "تقویم و مدیریت پروژه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-planning.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "planning.calendar.recurring_day_schedule",
+      "slug": "recurring-day-schedule",
+      "title": "ساخت برنامهٔ تکرار روزانه",
+      "description": "فهرست تاریخ‌ها با فاصلهٔ ثابت روز و تعداد مشخص",
+      "category": "planning/calendar",
+      "categoryTitle": "تقویم و مدیریت پروژه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-planning.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "planning.calendar.sort_date_list",
+      "slug": "sort-date-list",
+      "title": "مرتب‌سازی و یکتاسازی تاریخ‌ها",
+      "description": "اعتبارسنجی تاریخ‌های هر خط و مرتب‌سازی از قدیم به جدید",
+      "category": "planning/calendar",
+      "categoryTitle": "تقویم و مدیریت پروژه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-planning.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "planning.calendar.date_gap_report",
+      "slug": "date-gap-report",
+      "title": "فاصلهٔ تاریخ‌های متوالی",
+      "description": "مرتب‌سازی تاریخ‌های یکتا و گزارش فاصلهٔ هر جفت به روز",
+      "category": "planning/calendar",
+      "categoryTitle": "تقویم و مدیریت پروژه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-planning.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "planning.calendar.date_interval_overlap",
+      "slug": "date-interval-overlap",
+      "title": "اشتراک دو بازهٔ تاریخ",
+      "description": "بازه‌ها شروع شامل و پایان غیرشامل؛ تماس مرز هم‌پوشانی نیست",
+      "category": "planning/calendar",
+      "categoryTitle": "تقویم و مدیریت پروژه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-planning.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "planning.calendar.merge_date_intervals",
+      "slug": "merge-date-intervals",
+      "title": "ادغام بازه‌های تاریخ",
+      "description": "آرایهٔ start و end؛ ادغام بازه‌های هم‌پوشان یا متصل با پایان غیرشامل",
+      "category": "planning/calendar",
+      "categoryTitle": "تقویم و مدیریت پروژه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-planning.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "planning.calendar.shift_net_hours",
+      "slug": "shift-net-hours",
+      "title": "کارکرد شیفت با استراحت",
+      "description": "ساعت شروع و پایان؛ پایان کوچک‌تر یعنی روز بعد؛ استراحت کسر می‌شود",
+      "category": "planning/calendar",
+      "categoryTitle": "تقویم و مدیریت پروژه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-planning.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "planning.calendar.timezone_instant_display",
+      "slug": "timezone-instant-display",
+      "title": "نمایش لحظه در منطقهٔ زمانی",
+      "description": "ورودی ISO با Z یا اختلاف ساعت؛ خروجی محلی در منطقهٔ IANA",
+      "category": "planning/calendar",
+      "categoryTitle": "تقویم و مدیریت پروژه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-planning.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "planning.calendar.unix_timestamp_inspector",
+      "slug": "unix-timestamp-inspector",
+      "title": "خواندن زمان Unix",
+      "description": "تبدیل زمان Unix ثانیه یا میلی‌ثانیه به ISO در UTC",
+      "category": "planning/calendar",
+      "categoryTitle": "تقویم و مدیریت پروژه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-planning.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "planning.calendar.iso_time_to_unix",
+      "slug": "iso-time-to-unix",
+      "title": "تبدیل زمان ISO به Unix",
+      "description": "زمان دارای Z یا اختلاف ساعت به ثانیه و میلی‌ثانیه",
+      "category": "planning/calendar",
+      "categoryTitle": "تقویم و مدیریت پروژه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-planning.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "planning.calendar.pert_estimate",
+      "slug": "pert-estimate",
+      "title": "برآورد زمان PERT",
+      "description": "میانگین وزنی خوش‌بینانه، محتمل و بدبینانه با پراکندگی",
+      "category": "planning/calendar",
+      "categoryTitle": "تقویم و مدیریت پروژه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-planning.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "planning.calendar.critical_path_schedule",
+      "slug": "critical-path-schedule",
+      "title": "زمان‌بندی مسیر بحرانی پروژه",
+      "description": "آرایهٔ id و duration و deps؛ محاسبهٔ شروع زودترین، شناوری و کارهای بحرانی",
+      "category": "planning/calendar",
+      "categoryTitle": "تقویم و مدیریت پروژه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-planning.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "planning.calendar.eisenhower_sort",
+      "slug": "eisenhower-sort",
+      "title": "دسته‌بندی کارها با ماتریس آیزنهاور",
+      "description": "آرایهٔ title و urgent و important بولی برای چهار گروه اقدام",
+      "category": "planning/calendar",
+      "categoryTitle": "تقویم و مدیریت پروژه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-planning.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "planning.calendar.weighted_option_score",
+      "slug": "weighted-option-score",
+      "title": "رتبه‌بندی گزینه‌های چندمعیاره",
+      "description": "آرایهٔ name و scores؛ امتیازها در همهٔ معیارها بیشتر بهتر است",
+      "category": "planning/calendar",
+      "categoryTitle": "تقویم و مدیریت پروژه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-planning.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "planning.calendar.weekly_time_budget",
+      "slug": "weekly-time-budget",
+      "title": "بودجهٔ زمانی هفته",
+      "description": "جمع ساعت‌های فعالیت و زمان باقیمانده از ظرفیت انتخابی",
+      "category": "planning/calendar",
+      "categoryTitle": "تقویم و مدیریت پروژه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-planning.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "planning.calendar.project_milestone_dates",
+      "slug": "project-milestone-dates",
+      "title": "تاریخ نقاط عطف پروژه",
+      "description": "توزیع نقاط عطف بر اساس درصد زمان بین شروع و پایان با گردکردن به روز",
+      "category": "planning/calendar",
+      "categoryTitle": "تقویم و مدیریت پروژه",
+      "tags": [],
+      "module": "js/tools/workbench/pro-planning.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "analysis.advanced.data_quartiles",
+      "slug": "data-quartiles",
+      "title": "چارک‌های داده",
+      "description": "چارک اول، میانه، چارک سوم و IQR با درون‌یابی خطی",
+      "category": "analysis/advanced",
+      "categoryTitle": "تحلیل آماری و جبر خطی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-analysis.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "analysis.advanced.tukey_outliers",
+      "slug": "tukey-outliers",
+      "title": "شناسایی دادهٔ پرت با IQR",
+      "description": "پرچم‌گذاری مقادیر بیرون حصار چارک‌ها با ضریب انتخابی",
+      "category": "analysis/advanced",
+      "categoryTitle": "تحلیل آماری و جبر خطی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-analysis.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "analysis.advanced.numeric_histogram",
+      "slug": "numeric-histogram",
+      "title": "ساخت هیستوگرام عددی",
+      "description": "بازه‌های هم‌عرض؛ مرز چپ شامل و مرز راست فقط در آخرین بازه شامل",
+      "category": "analysis/advanced",
+      "categoryTitle": "تحلیل آماری و جبر خطی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-analysis.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "analysis.advanced.sample_covariance",
+      "slug": "sample-covariance",
+      "title": "کوواریانس نمونه و جامعه",
+      "description": "محاسبهٔ تغییر مشترک دو مجموعهٔ هم‌اندازه",
+      "category": "analysis/advanced",
+      "categoryTitle": "تحلیل آماری و جبر خطی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-analysis.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "analysis.advanced.regression_diagnostics",
+      "slug": "regression-diagnostics",
+      "title": "باقیمانده‌ها و کیفیت برازش خط",
+      "description": "گزارش خط کمترین مربعات، R² و باقیمانده‌های هر نقطه",
+      "category": "analysis/advanced",
+      "categoryTitle": "تحلیل آماری و جبر خطی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-analysis.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "analysis.advanced.weighted_median",
+      "slug": "weighted-median",
+      "title": "میانهٔ وزنی",
+      "description": "اولین مقدار مرتب‌شده با وزن تجمعی حداقل نصف مجموع وزن‌ها",
+      "category": "analysis/advanced",
+      "categoryTitle": "تحلیل آماری و جبر خطی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-analysis.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "analysis.advanced.weighted_population_variance",
+      "slug": "weighted-population-variance",
+      "title": "پراکندگی وزنی جامعه",
+      "description": "میانگین، واریانس و انحراف معیار با وزن‌های نامنفی",
+      "category": "analysis/advanced",
+      "categoryTitle": "تحلیل آماری و جبر خطی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-analysis.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "analysis.advanced.winsorize_data",
+      "slug": "winsorize-data",
+      "title": "وینزورایزکردن داده‌ها",
+      "description": "محدودکردن داده‌های دو انتهای توزیع به صدک‌های انتخابی",
+      "category": "analysis/advanced",
+      "categoryTitle": "تحلیل آماری و جبر خطی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-analysis.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "analysis.advanced.average_rank_values",
+      "slug": "average-rank-values",
+      "title": "رتبه‌بندی با میانگین رتبهٔ تساوی",
+      "description": "رتبهٔ صعودی هر مقدار در ترتیب اولیه؛ شروع از یک",
+      "category": "analysis/advanced",
+      "categoryTitle": "تحلیل آماری و جبر خطی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-analysis.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "analysis.advanced.spearman_correlation",
+      "slug": "spearman-correlation",
+      "title": "همبستگی رتبه‌ای اسپیرمن",
+      "description": "همبستگی پیرسون رتبه‌ها با میانگین‌گیری تساوی‌ها",
+      "category": "analysis/advanced",
+      "categoryTitle": "تحلیل آماری و جبر خطی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-analysis.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "analysis.advanced.gini_coefficient",
+      "slug": "gini-coefficient",
+      "title": "ضریب جینی داده‌ها",
+      "description": "محاسبهٔ نابرابری مقادیر نامنفی؛ مجموع باید مثبت باشد",
+      "category": "analysis/advanced",
+      "categoryTitle": "تحلیل آماری و جبر خطی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-analysis.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "analysis.advanced.lorenz_curve_points",
+      "slug": "lorenz-curve-points",
+      "title": "نقاط منحنی لورنز",
+      "description": "سهم تجمعی تعداد و مقدار پس از مرتب‌سازی صعودی",
+      "category": "analysis/advanced",
+      "categoryTitle": "تحلیل آماری و جبر خطی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-analysis.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "analysis.advanced.cumulative_share",
+      "slug": "cumulative-share",
+      "title": "سهم تجمعی در ترتیب داده",
+      "description": "درصد سهم هر مقدار و سهم تجمعی در ترتیب ورودی",
+      "category": "analysis/advanced",
+      "categoryTitle": "تحلیل آماری و جبر خطی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-analysis.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "analysis.advanced.series_percent_change",
+      "slug": "series-percent-change",
+      "title": "تغییر درصدی سری داده",
+      "description": "درصد تغییر نسبت به مقدار قبلی؛ مقدار قبلی صفر با null نمایش می‌یابد",
+      "category": "analysis/advanced",
+      "categoryTitle": "تحلیل آماری و جبر خطی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-analysis.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "analysis.advanced.rebase_index_series",
+      "slug": "rebase-index-series",
+      "title": "شاخص‌سازی با پایهٔ ۱۰۰",
+      "description": "تبدیل همهٔ مقادیر به نسبت اولین مقدار غیرصفر",
+      "category": "analysis/advanced",
+      "categoryTitle": "تحلیل آماری و جبر خطی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-analysis.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "analysis.advanced.matrix_addition",
+      "slug": "matrix-addition",
+      "title": "جمع دو ماتریس",
+      "description": "جمع درایه‌به‌درایهٔ دو ماتریس عددی هم‌اندازه",
+      "category": "analysis/advanced",
+      "categoryTitle": "تحلیل آماری و جبر خطی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-analysis.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "analysis.advanced.matrix_multiplication",
+      "slug": "matrix-multiplication",
+      "title": "ضرب ماتریس‌ها",
+      "description": "ضرب دو ماتریس با کنترل سازگاری ابعاد",
+      "category": "analysis/advanced",
+      "categoryTitle": "تحلیل آماری و جبر خطی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-analysis.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "analysis.advanced.matrix_determinant",
+      "slug": "matrix-determinant",
+      "title": "دترمینان ماتریس",
+      "description": "حذف گاوسی با انتخاب محور جزئی برای ماتریس مربعی حداکثر ۲۰×۲۰",
+      "category": "analysis/advanced",
+      "categoryTitle": "تحلیل آماری و جبر خطی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-analysis.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "analysis.advanced.matrix_inverse",
+      "slug": "matrix-inverse",
+      "title": "معکوس ماتریس",
+      "description": "گاوس–جردن با انتخاب محور جزئی و رد ماتریس تکین یا ناپایدار",
+      "category": "analysis/advanced",
+      "categoryTitle": "تحلیل آماری و جبر خطی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-analysis.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "analysis.advanced.linear_system_solve",
+      "slug": "linear-system-solve",
+      "title": "حل دستگاه خطی",
+      "description": "ورودی ماتریس ضرایب مربعی A و بردار ثابت b؛ حداکثر ۲۰ مجهول",
+      "category": "analysis/advanced",
+      "categoryTitle": "تحلیل آماری و جبر خطی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-analysis.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "analysis.advanced.polynomial_evaluation",
+      "slug": "polynomial-evaluation",
+      "title": "ارزیابی چندجمله‌ای",
+      "description": "ضرایب از بالاترین توان تا ثابت؛ محاسبه با روش هورنر",
+      "category": "analysis/advanced",
+      "categoryTitle": "تحلیل آماری و جبر خطی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-analysis.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "analysis.advanced.trapezoid_integration",
+      "slug": "trapezoid-integration",
+      "title": "انتگرال داده‌های نمونه‌برداری",
+      "description": "قاعدهٔ ذوزنقه روی Xهای اکیداً صعودی و Yهای متناظر",
+      "category": "analysis/advanced",
+      "categoryTitle": "تحلیل آماری و جبر خطی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-analysis.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "analysis.advanced.finite_difference_slopes",
+      "slug": "finite-difference-slopes",
+      "title": "شیب بین نمونه‌های متوالی",
+      "description": "محاسبهٔ ΔY/ΔX و مختصات میانی هر بازه",
+      "category": "analysis/advanced",
+      "categoryTitle": "تحلیل آماری و جبر خطی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-analysis.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "analysis.advanced.cosine_similarity",
+      "slug": "cosine-similarity",
+      "title": "شباهت کسینوسی بردارها",
+      "description": "محاسبهٔ شباهت دو بردار عددی غیرصفر و هم‌اندازه",
+      "category": "analysis/advanced",
+      "categoryTitle": "تحلیل آماری و جبر خطی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-analysis.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "analysis.advanced.vector_distance_metrics",
+      "slug": "vector-distance-metrics",
+      "title": "فاصله‌های دو بردار",
+      "description": "فاصلهٔ اقلیدسی، منهتن و چبیشف برای داده‌های هم‌اندازه",
+      "category": "analysis/advanced",
+      "categoryTitle": "تحلیل آماری و جبر خطی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-analysis.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.pro.markdown_heading_outline",
+      "slug": "markdown-heading-outline",
+      "title": "فهرست ساختاری Markdown",
+      "description": "استخراج تیترهای ATX با سطح و شمارهٔ خط؛ نادیده‌گرفتن بلوک کد",
+      "category": "writing/pro",
+      "categoryTitle": "مستندات و بومی‌سازی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-writing.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.pro.markdown_link_inventory",
+      "slug": "markdown-link-inventory",
+      "title": "فهرست لینک‌های Markdown",
+      "description": "استخراج لینک و تصویر inline ساده؛ بدون پردازش لینک‌های مرجعی یا پرانتز تو‌در‌تو",
+      "category": "writing/pro",
+      "categoryTitle": "مستندات و بومی‌سازی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-writing.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.pro.markdown_anchor_audit",
+      "slug": "markdown-anchor-audit",
+      "title": "بررسی لینک داخلی Markdown",
+      "description": "بررسی #anchor با قرارداد تیتر ساده: حروف کوچک، حذف نشانه و فاصله به خط تیره",
+      "category": "writing/pro",
+      "categoryTitle": "مستندات و بومی‌سازی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-writing.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.pro.markdown_escape_text",
+      "slug": "markdown-escape-text",
+      "title": "فراردهی متن برای Markdown",
+      "description": "خنثی‌کردن نشانه‌های Markdown برای درج متن ساده",
+      "category": "writing/pro",
+      "categoryTitle": "مستندات و بومی‌سازی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-writing.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.pro.markdown_table_format",
+      "slug": "markdown-table-format",
+      "title": "ترازکردن جدول Markdown",
+      "description": "تراز فاصله‌های جدول سادهٔ pipe؛ پشتیبانی از جداکنندهٔ فراردهی‌شده",
+      "category": "writing/pro",
+      "categoryTitle": "مستندات و بومی‌سازی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-writing.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.pro.markdown_task_report",
+      "slug": "markdown-task-report",
+      "title": "گزارش تکمیل چک‌لیست Markdown",
+      "description": "شمارش کارهای انجام‌شده و باقی‌مانده خارج از بلوک کد",
+      "category": "writing/pro",
+      "categoryTitle": "مستندات و بومی‌سازی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-writing.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.pro.markdown_footnote_audit",
+      "slug": "markdown-footnote-audit",
+      "title": "بررسی پانویس‌های Markdown",
+      "description": "یافتن تعریف‌های بلااستفاده و ارجاع‌های بی‌تعریف در پانویس‌های ساده",
+      "category": "writing/pro",
+      "categoryTitle": "مستندات و بومی‌سازی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-writing.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.pro.line_diff_report",
+      "slug": "line-diff-report",
+      "title": "مقایسهٔ دقیق خط‌های دو متن",
+      "description": "اختلاف خطی با LCS؛ حداکثر ۵۰۰ خط در هر متن",
+      "category": "writing/pro",
+      "categoryTitle": "مستندات و بومی‌سازی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-writing.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.pro.srt_quality_report",
+      "slug": "srt-quality-report",
+      "title": "گزارش کیفیت زیرنویس SRT",
+      "description": "شمارش cue، هم‌پوشانی مجاور، زمان پایان و بیشترین سرعت نویسه در ثانیه",
+      "category": "writing/pro",
+      "categoryTitle": "مستندات و بومی‌سازی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-writing.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.pro.srt_shift_timing",
+      "slug": "srt-shift-timing",
+      "title": "جابه‌جایی زمان زیرنویس",
+      "description": "افزودن یا کم‌کردن میلی‌ثانیه؛ زمان منفی رد می‌شود",
+      "category": "writing/pro",
+      "categoryTitle": "مستندات و بومی‌سازی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-writing.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.pro.srt_scale_timing",
+      "slug": "srt-scale-timing",
+      "title": "اصلاح مقیاس زمان زیرنویس",
+      "description": "ضرب تمام زمان‌ها در ضریب ثابت نسبت به مبدأ صفر",
+      "category": "writing/pro",
+      "categoryTitle": "مستندات و بومی‌سازی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-writing.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.pro.srt_to_webvtt",
+      "slug": "srt-to-webvtt",
+      "title": "تبدیل SRT به WebVTT",
+      "description": "تبدیل زمان‌ها و افزودن سربرگ؛ متن زیرنویس عیناً حفظ می‌شود",
+      "category": "writing/pro",
+      "categoryTitle": "مستندات و بومی‌سازی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-writing.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.pro.srt_extract_transcript",
+      "slug": "srt-extract-transcript",
+      "title": "استخراج متن از زیرنویس",
+      "description": "حذف شماره و زمان و نگه‌داشتن متن cueها به ترتیب",
+      "category": "writing/pro",
+      "categoryTitle": "مستندات و بومی‌سازی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-writing.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.pro.translation_key_audit",
+      "slug": "translation-key-audit",
+      "title": "مقایسهٔ کلیدهای ترجمه",
+      "description": "مقایسهٔ برگ‌های دو شیء JSON با مسیر JSON Pointer و گزارش کلیدهای گمشده",
+      "category": "writing/pro",
+      "categoryTitle": "مستندات و بومی‌سازی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-writing.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.pro.translation_placeholder_audit",
+      "slug": "translation-placeholder-audit",
+      "title": "بررسی متغیرهای ترجمه",
+      "description": "مقایسهٔ نام و تعداد {name} و {{name}} در دو متن؛ بدون دستور ICU تو‌در‌تو",
+      "category": "writing/pro",
+      "categoryTitle": "مستندات و بومی‌سازی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-writing.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.pro.text_placeholder_inventory",
+      "slug": "text-placeholder-inventory",
+      "title": "فهرست متغیرهای متن",
+      "description": "شمارش placeholderهای ساده با قالب {name} و {{name}}",
+      "category": "writing/pro",
+      "categoryTitle": "مستندات و بومی‌سازی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-writing.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.pro.locale_number_preview",
+      "slug": "locale-number-preview",
+      "title": "پیش‌نمایش عدد در زبان‌ها",
+      "description": "قالب‌بندی عدد با locale انتخابی و تعداد اعشار مشخص",
+      "category": "writing/pro",
+      "categoryTitle": "مستندات و بومی‌سازی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-writing.js",
+      "acceptsChain": [
+        "number"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.pro.keyboard_layout_repair",
+      "slug": "keyboard-layout-repair",
+      "title": "اصلاح اشتباه زبان کیبورد",
+      "description": "تبدیل حروف کلیدهای کیبورد استاندارد فارسی و انگلیسی؛ فقط کلیدهای متناظر",
+      "category": "writing/pro",
+      "categoryTitle": "مستندات و بومی‌سازی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-writing.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.pro.bidi_control_inspector",
+      "slug": "bidi-control-inspector",
+      "title": "بازرسی کنترل‌های جهت متن",
+      "description": "نمایش محل کدپوینت و نام کنترل‌های جهت؛ بدون حذف متن",
+      "category": "writing/pro",
+      "categoryTitle": "مستندات و بومی‌سازی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-writing.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.pro.grapheme_length_inspector",
+      "slug": "grapheme-length-inspector",
+      "title": "شمارش نویسه‌های دیداری",
+      "description": "مقایسهٔ تعداد grapheme، کدپوینت و واحد UTF-16 با Intl.Segmenter",
+      "category": "writing/pro",
+      "categoryTitle": "مستندات و بومی‌سازی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-writing.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.pro.word_ngram_frequency",
+      "slug": "word-ngram-frequency",
+      "title": "فراوانی عبارت‌های چندواژه‌ای",
+      "description": "شمارش n-gram واژه‌های جداشده با فاصله؛ نمایش ۱۰۰ عبارت پرتکرار",
+      "category": "writing/pro",
+      "categoryTitle": "مستندات و بومی‌سازی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-writing.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.pro.acronym_index",
+      "slug": "acronym-index",
+      "title": "فهرست اختصارهای لاتین",
+      "description": "استخراج اختصارهای ۲ تا ۱۰ حرف بزرگ و تعداد وقوع",
+      "category": "writing/pro",
+      "categoryTitle": "مستندات و بومی‌سازی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-writing.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.pro.batch_text_template",
+      "slug": "batch-text-template",
+      "title": "تولید دسته‌ای متن با الگو",
+      "description": "جایگذاری {{key}} از آرایهٔ اشیای JSON؛ بدون اجرای کد یا HTML",
+      "category": "writing/pro",
+      "categoryTitle": "مستندات و بومی‌سازی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-writing.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.pro.glossary_normalize_sort",
+      "slug": "glossary-normalize-sort",
+      "title": "مرتب‌سازی واژه‌نامه",
+      "description": "هر خط term=definition؛ حذف تکراری یکسان و رد تعریف متناقض",
+      "category": "writing/pro",
+      "categoryTitle": "مستندات و بومی‌سازی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-writing.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
+    },
+    {
+      "id": "writing.pro.duplicate_paragraph_report",
+      "slug": "duplicate-paragraph-report",
+      "title": "گزارش پاراگراف‌های تکراری",
+      "description": "مقایسهٔ پاراگراف‌ها پس از یکدست‌کردن فاصله‌ها و نمایش شمارهٔ وقوع",
+      "category": "writing/pro",
+      "categoryTitle": "مستندات و بومی‌سازی",
+      "tags": [],
+      "module": "js/tools/workbench/pro-writing.js",
+      "acceptsChain": [
+        "text"
+      ],
+      "producesChain": [
+        "text"
+      ]
     }
   ]
 }
