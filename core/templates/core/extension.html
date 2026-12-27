@@ -1,0 +1,39 @@
+{% extends "core/base.html" %}
+{% load static fa %}
+{% block title %}افزونهٔ مرورگر | جعبه‌ابزار{% endblock %}
+{% block content %}
+<section class="extension-page">
+  <div class="extension-intro">
+    <img width="48" height="48" src="{% static 'extension/icon48.png' %}" alt="">
+    <div>
+      <h1>جعبه‌ابزار در مرورگر</h1>
+      <p>با یک کلیک از نوار کروم یا اج، ابزار دلخواهتان را باز کنید. محاسبه و تبدیل در خود افزونه انجام می‌شود.</p>
+    </div>
+  </div>
+  <div class="panel extension-download">
+    <label for="extension-tool">ابزار شروع</label>
+    <select id="extension-tool">
+      {% for tool in tools %}
+        <option value="{{ tool.slug }}" data-download="{% url 'extension_download' tool.slug %}"{% if tool.slug == selected.slug %} selected{% endif %}>{{ tool.title }}</option>
+      {% endfor %}
+    </select>
+    <a class="btn btn-primary" id="extension-download" href="{% url 'extension_download' selected.slug %}" download>
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg>
+      دانلود افزونه
+    </a>
+    <p>این بسته شامل {{ tools|length|fa_num }} ابزار است. افزونه آخرین ابزار انتخابی را به خاطر می‌سپارد.</p>
+  </div>
+  <h2>نصب دستی روی رایانه</h2>
+  <ol>
+    <li>فایل دانلودشده را از حالت فشرده خارج کنید.</li>
+    <li>در نوار نشانی مرورگر، <code dir="ltr">chrome://extensions</code> یا <code dir="ltr">edge://extensions</code> را وارد کنید.</li>
+    <li>حالت توسعه‌دهنده (Developer mode) را روشن کنید. روی <bdi dir="ltr">Load unpacked</bdi> بزنید و پوشه‌ای را انتخاب کنید که فایل <code>manifest.json</code> در آن است.</li>
+    <li>از منوی افزونه‌ها، جعبه‌ابزار را به نوار مرورگر سنجاق کنید.</li>
+  </ol>
+  <p>میان‌بر باز کردن افزونه در ویندوز و لینوکس <kbd dir="ltr">Ctrl + Shift + Y</kbd> و در مک <kbd dir="ltr">⌘ + Shift + Y</kbd> است.</p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script type="module" src="{% static 'js/core/app.js' %}"></script>
+<script type="module" src="{% static 'js/core/extension-download.js' %}"></script>
+{% endblock %}

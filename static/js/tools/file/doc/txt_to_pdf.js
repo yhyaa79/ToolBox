@@ -151,7 +151,7 @@ export default {
     { name: "font_size", type: "number", label: "اندازه فونت (پیش‌فرض: ۱۴)", required: false },
   ],
   outputs: [
-    { name: "file", type: "file", label: "PDF" },
+    { name: "file", type: "file", label: "سند پی‌دی‌اف" },
     { name: "page_count", type: "number", label: "تعداد صفحه" },
     { name: "size_kb", type: "number", label: "حجم", unit: "KB" },
     { name: "direction", type: "text", label: "جهت اعمال‌شده" },

@@ -41,8 +41,8 @@ export default {
     },
   ],
   outputs: [
-    { name: "json", type: "text", label: "JSON" },
-    { name: "file", type: "file", label: "فایل JSON" },
+    { name: "json", type: "text", label: "دادهٔ ساختاریافته" },
+    { name: "file", type: "file", label: "فایل جیسون" },
     { name: "row_count", type: "number", label: "تعداد ردیف" },
   ],
   acceptsChain: ["text/csv", "text/plain", "file"],

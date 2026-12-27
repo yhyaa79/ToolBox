@@ -68,7 +68,7 @@ export default {
       accept: "image/heic,image/heif,.heic,.heif", required: true },
   ],
   outputs: [
-    { name: "file", type: "file", label: "تصویر JPG" },
+    { name: "file", type: "file", label: "تصویر جی‌پی‌جی" },
     { name: "width", type: "number", label: "عرض", unit: "px" },
     { name: "height", type: "number", label: "ارتفاع", unit: "px" },
     { name: "size_kb", type: "number", label: "حجم", unit: "KB" },

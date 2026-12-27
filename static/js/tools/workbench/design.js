@@ -46,7 +46,7 @@ export default [
       const a = luminance(first);
       const b = luminance(second);
       const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-      const level = (aa, aaa) => ratio >= aaa ? "AAA" : ratio >= aa ? "AA" : "کمتر از AA";
+      const level = (aa, aaa) => ratio >= aaa ? "سطح سه" : ratio >= aa ? "سطح دو" : "کمتر از سطح دو";
       return "نسبت — " + format(ratio, 4) + " به ۱\nمتن عادی — " + level(4.5, 7) + "\nمتن بزرگ — " + level(3, 4.5);
     }, ["WCAG", "contrast"]),
   tool("color-mix", "ترکیب دو رنگ", "ترکیب دو رنگ در فضای sRGB با سهم دلخواه رنگ دوم",
@@ -78,10 +78,10 @@ export default [
   tool("px-rem", "تبدیل px و rem", "تبدیل دوطرفه با اندازهٔ فونت ریشه",
     [num("value", "اندازه", 0, 100000), base, choice("mode", "جهت تبدیل", { rem: "px به rem", px: "rem به px" })],
     { value: 24, base: 16, mode: "rem" }, ({ value, base, mode }) =>
-      Number((mode === "rem" ? value / base : value * base).toPrecision(12)) + mode),
+      Number((mode === "rem" ? value / base : value * base).toPrecision(12)) + (mode === "rem" ? " برابر اندازهٔ فونت ریشه" : " پیکسل")),
   tool("px-viewport", "تبدیل پیکسل به vw و vh", "محاسبهٔ اندازهٔ نسبی بر اساس عرض و ارتفاع پنجره",
     [px, width, height], { px: 120, width: 1200, height: 800 }, ({ px, width, height }) =>
-      Number((100 * px / width).toPrecision(10)) + "vw\n" + Number((100 * px / height).toPrecision(10)) + "vh"),
+      Number((100 * px / width).toPrecision(10)) + " درصد از عرض پنجره\n" + Number((100 * px / height).toPrecision(10)) + " درصد از ارتفاع پنجره"),
   tool("aspect-ratio", "نسبت تصویر", "ساده‌سازی نسبت عرض به ارتفاع و محاسبهٔ نسبت اعشاری",
     [width, height], { width: 1920, height: 1080 }, ({ width, height }) => {
       const divisor = gcd(integer(width), integer(height));
@@ -94,7 +94,7 @@ export default [
       const w = Math.round(integer(width) * factor);
       const h = Math.round(integer(height) * factor);
       check(w && h, "اندازهٔ ضلع دیگر کمتر از یک پیکسل می‌شود");
-      return w + " × " + h + " px";
+      return w + " × " + h + " پیکسل";
     }),
   tool("print-dimensions", "ابعاد چاپ تصویر", "محاسبهٔ اندازهٔ چاپ به سانتی‌متر و اینچ با تراکم پیکسلی دلخواه",
     [width, height, num("ppi", "پیکسل در اینچ (PPI)", 1, 10000)],

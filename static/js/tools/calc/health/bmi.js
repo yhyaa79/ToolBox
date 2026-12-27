@@ -50,7 +50,7 @@ export default {
     { name: "height", type: "number", label: "قد", required: true },
   ],
   outputs: [
-    { name: "bmi", type: "number", label: "BMI" },
+    { name: "bmi", type: "number", label: "شاخص تودهٔ بدنی" },
     { name: "category", type: "text", label: "دسته" },
     { name: "note", type: "text", label: "یادداشت" },
   ],

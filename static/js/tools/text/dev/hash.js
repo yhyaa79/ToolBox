@@ -39,7 +39,7 @@ export default {
       ],
     },
   ],
-  outputs: [{ name: "hash", type: "text", label: "هش (hex)" }],
+  outputs: [{ name: "hash", type: "text", label: "چکیدهٔ شانزده‌شانزدهی" }],
   acceptsChain: ["text"], producesChain: ["text"],
   compute: calc,
   examples: [

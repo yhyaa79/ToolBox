@@ -32,8 +32,8 @@ export default {
     },
   ],
   outputs: [
-    { name: "tsv", type: "text", label: "TSV" },
-    { name: "file", type: "file", label: "فایل TSV" },
+    { name: "tsv", type: "text", label: "جدول با جداکنندهٔ تب" },
+    { name: "file", type: "file", label: "فایل تی‌اس‌وی" },
     { name: "row_count", type: "number", label: "تعداد ردیف" },
   ],
   acceptsChain: ["text/csv", "text/plain", "file"],

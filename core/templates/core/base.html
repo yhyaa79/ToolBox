@@ -22,6 +22,7 @@
 
       <nav class="main-nav" aria-label="ناوبری اصلی">
         <a href="/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-7 9 7M5 10v10h14V10"/></svg><span>خانه</span></a>
+        <a href="{% url 'extension' %}"{% if page == 'extension' %} aria-current="page"{% endif %}>افزونهٔ مرورگر</a>
         <a href="/help/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span>راهنما</span></a>
         <a href="/about/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span>درباره ما</span></a>
       </nav>
@@ -79,6 +80,7 @@
         </div>
         <nav class="footer-col" aria-label="دسترسی">
           <h2>دسترسی</h2>
+          <a href="{% url 'extension' %}">افزونهٔ مرورگر</a>
           <a href="/"><span class="f-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-7 9 7M5 10v10h14V10"/></svg></span>خانه</a>
           <a href="/help/"><span class="f-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></span>راهنما</a>
         </nav>

@@ -77,8 +77,8 @@ export default [
       check(a !== 0, "ضریب a باید غیرصفر باشد");
       const d = b * b - 4 * a * c;
       const center = -b / (2 * a);
-      if (d < 0) return "x = " + format(center) + " ± " + format(Math.sqrt(-d) / Math.abs(2 * a)) + "i";
-      if (d === 0) return "x = " + format(center);
+      if (d < 0) return "ریشه — " + format(center) + " ± " + format(Math.sqrt(-d) / Math.abs(2 * a)) + " برابر واحد موهومی";
+      if (d === 0) return "ریشه — " + format(center);
       const q = -(b + (b < 0 ? -1 : 1) * Math.sqrt(d)) / 2;
       return report({ "ریشهٔ اول": q / a, "ریشهٔ دوم": c / q });
     }),

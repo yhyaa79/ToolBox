@@ -63,8 +63,8 @@ export default {
     { name: "root", type: "text", label: "نام ریشه (پیش‌فرض: root)", required: false },
   ],
   outputs: [
-    { name: "xml", type: "text", label: "XML" },
-    { name: "file", type: "file", label: "فایل XML" },
+    { name: "xml", type: "text", label: "سند نشانه‌گذاری‌شده" },
+    { name: "file", type: "file", label: "فایل اکس‌ام‌ال" },
   ],
   acceptsChain: ["application/json", "text/plain", "file"],
   producesChain: ["application/xml", "file"],

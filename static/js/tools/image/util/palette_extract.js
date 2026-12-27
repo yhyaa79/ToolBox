@@ -58,7 +58,7 @@ export default {
     { name: "file", type: "file", label: "فایل تصویر", accept: "image/*", required: true },
   ],
   outputs: [
-    { name: "palette", type: "text", label: "پالت رنگ (HEX)" },
+    { name: "palette", type: "text", label: "پالت رنگ" },
     { name: "count", type: "number", label: "تعداد رنگ" },
   ],
   acceptsChain: ["image/*"],

@@ -19,7 +19,7 @@ export default {
   category: "text_tools/format",
   tags: ["sql", "فرمت", "query"],
   inputs: [{ name: "text", type: "textarea", label: "SQL ورودی", required: true }],
-  outputs: [{ name: "result", type: "text", label: "SQL فرمت‌شده" }],
+  outputs: [{ name: "result", type: "text", label: "پرس‌وجوی قالب‌بندی‌شده" }],
   acceptsChain: ["text"], producesChain: ["text"],
   compute: calc,
   examples: [

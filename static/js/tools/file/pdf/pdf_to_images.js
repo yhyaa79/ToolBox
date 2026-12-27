@@ -84,7 +84,7 @@ export default {
     { name: "scale", type: "number", label: "مقیاس (۰٫۵ تا ۴)", required: true },
   ],
   outputs: [
-    { name: "zip", type: "file", label: "بسته ZIP (همه تصاویر)" },
+    { name: "zip", type: "file", label: "بستهٔ فشردهٔ همهٔ تصاویر" },
     { name: "files", type: "file", label: "تصاویر" },
     { name: "page_count", type: "number", label: "تعداد صفحه" },
     { name: "format", type: "text", label: "فرمت" },

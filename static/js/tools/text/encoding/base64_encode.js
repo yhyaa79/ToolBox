@@ -15,7 +15,7 @@ export default {
   category: "text_tools/encoding",
   tags: ["base64", "کدگذاری", "encoding"],
   inputs: [{ name: "text", type: "textarea", label: "متن ورودی", required: true }],
-  outputs: [{ name: "result", type: "text", label: "Base64" }],
+  outputs: [{ name: "result", type: "text", label: "متن کدگذاری‌شده" }],
   acceptsChain: ["text"], producesChain: ["text"],
   compute: calc,
   examples: [

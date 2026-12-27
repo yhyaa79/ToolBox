@@ -82,9 +82,9 @@ export default {
     { name: "file", type: "file", label: "فایل تصویر مربعی", accept: "image/*", required: true },
   ],
   outputs: [
-    { name: "file", type: "file", label: "بسته ZIP" },
+    { name: "file", type: "file", label: "بستهٔ فشرده" },
     { name: "sizes", type: "text", label: "اندازه‌ها" },
-    { name: "size_kb", type: "number", label: "حجم ZIP", unit: "KB" },
+    { name: "size_kb", type: "number", label: "حجم بستهٔ فشرده", unit: "KB" },
     { name: "metadata_note", type: "text", label: "حریم خصوصی" },
   ],
   acceptsChain: ["image/*"],

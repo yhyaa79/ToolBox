@@ -25,8 +25,8 @@ export default {
     { name: "file", type: "file", label: "فایل TSV", accept: ".tsv,text/tab-separated-values,.txt", required: true },
   ],
   outputs: [
-    { name: "csv", type: "text", label: "CSV" },
-    { name: "file", type: "file", label: "فایل CSV" },
+    { name: "csv", type: "text", label: "جدول با جداکنندهٔ ویرگول" },
+    { name: "file", type: "file", label: "فایل سی‌اس‌وی" },
     { name: "row_count", type: "number", label: "تعداد ردیف" },
   ],
   acceptsChain: ["text/tab-separated-values", "text/plain", "file"],

@@ -65,7 +65,7 @@ export default {
     },
   ],
   outputs: [
-    { name: "file", type: "file", label: "PDF ساخته‌شده" },
+    { name: "file", type: "file", label: "سند ساخته‌شده" },
     { name: "page_count", type: "number", label: "تعداد صفحه" },
     { name: "size_kb", type: "number", label: "حجم", unit: "KB" },
   ],

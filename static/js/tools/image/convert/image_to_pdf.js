@@ -74,7 +74,7 @@ export default {
     { name: "file", type: "file", label: "فایل تصویر", accept: "image/*", required: true },
   ],
   outputs: [
-    { name: "file", type: "file", label: "فایل PDF" },
+    { name: "file", type: "file", label: "فایل پی‌دی‌اف" },
     { name: "page_width", type: "number", label: "عرض صفحه", unit: "px" },
     { name: "page_height", type: "number", label: "ارتفاع صفحه", unit: "px" },
     { name: "size_kb", type: "number", label: "حجم", unit: "KB" },

@@ -57,7 +57,7 @@ export default {
     { name: "name", type: "text", label: "نام فایل ZIP (پیش‌فرض: archive.zip)", required: false },
   ],
   outputs: [
-    { name: "file", type: "file", label: "فایل ZIP" },
+    { name: "file", type: "file", label: "فایل زیپ" },
     { name: "file_count", type: "number", label: "تعداد فایل" },
     { name: "size_kb", type: "number", label: "حجم", unit: "KB" },
   ],

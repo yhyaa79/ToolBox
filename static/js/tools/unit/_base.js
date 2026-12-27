@@ -123,7 +123,7 @@ export function makePair({ from, to, category }) {
       {
         name: "result",
         type: "number",
-        label: `نتیجه (${toUnit.symbol})`,
+        label: `نتیجه به ${toUnit.label}`,
       },
     ],
     acceptsChain: ["number"],

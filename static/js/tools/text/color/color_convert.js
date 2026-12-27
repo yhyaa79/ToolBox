@@ -48,9 +48,9 @@ export default {
   tags: ["رنگ", "hex", "rgb", "hsl"],
   inputs: [{ name: "hex", type: "text", label: "کد HEX", required: true }],
   outputs: [
-    { name: "hex", type: "text", label: "HEX" },
-    { name: "rgb", type: "text", label: "RGB" },
-    { name: "hsl", type: "text", label: "HSL" },
+    { name: "hex", type: "text", label: "کد شانزده‌شانزدهی" },
+    { name: "rgb", type: "text", label: "قرمز، سبز و آبی" },
+    { name: "hsl", type: "text", label: "فام، اشباع و روشنایی" },
   ],
   acceptsChain: ["text"], producesChain: ["text", "number"],
   compute: calc,

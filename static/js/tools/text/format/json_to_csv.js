@@ -44,7 +44,7 @@ export default {
       ],
     },
   ],
-  outputs: [{ name: "result", type: "text", label: "CSV" }],
+  outputs: [{ name: "result", type: "text", label: "جدول با جداکنندهٔ ویرگول" }],
   acceptsChain: ["json", "text"], producesChain: ["text"],
   compute: calc,
   examples: [

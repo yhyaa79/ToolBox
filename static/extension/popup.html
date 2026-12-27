@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>جعبه‌ابزار</title>
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="stylesheet" href="./popup.css">
+</head>
+<body data-page="extension-popup">
+  <main>
+    <header class="popup-header">
+      <span class="tile-ic" id="tool-badge" aria-hidden="true"></span>
+      <h1 id="tool-title">جعبه‌ابزار</h1>
+      <button class="icon-btn" type="button" id="change-tool" aria-label="تغییر ابزار" title="تغییر ابزار" aria-expanded="false" aria-controls="tool-picker"></button>
+      <a class="icon-btn" id="open-tab" target="_blank" rel="noopener" aria-label="باز کردن در برگهٔ جداگانه" title="باز کردن در برگهٔ جداگانه"></a>
+    </header>
+    <section id="tool-picker" hidden>
+      <input type="search" id="tool-search" aria-label="جست‌وجوی ابزار" placeholder="نام ابزار را بنویسید…" autocomplete="off">
+      <div id="tool-options"></div>
+    </section>
+    <section id="tool-container">
+      <div class="panel">
+        <form id="tool-form" class="tool-form" novalidate></form>
+      </div>
+      <div class="panel panel-out" id="output-panel" hidden dir="rtl">
+        <h2 class="panel-title">نتیجه</h2>
+        <div id="tool-result" class="tool-result" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <script type="module" src="../js/core/app.js"></script>
+</body>
+</html>

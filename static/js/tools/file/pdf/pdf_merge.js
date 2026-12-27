@@ -53,7 +53,7 @@ export default {
     },
   ],
   outputs: [
-    { name: "file", type: "file", label: "PDF ادغام‌شده" },
+    { name: "file", type: "file", label: "سند ادغام‌شده" },
     { name: "total_pages", type: "number", label: "تعداد صفحه کل" },
     { name: "source_count", type: "number", label: "تعداد فایل منبع" },
     { name: "size_kb", type: "number", label: "حجم", unit: "KB" },

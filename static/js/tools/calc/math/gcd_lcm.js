@@ -33,8 +33,8 @@ export default {
     { name: "b", type: "number", label: "عدد دوم", required: true },
   ],
   outputs: [
-    { name: "gcd", type: "number", label: "GCD" },
-    { name: "lcm", type: "number", label: "LCM" },
+    { name: "gcd", type: "number", label: "بزرگ‌ترین مقسوم‌علیه مشترک" },
+    { name: "lcm", type: "number", label: "کوچک‌ترین مضرب مشترک" },
   ],
   acceptsChain: ["number"],
   producesChain: ["number"],

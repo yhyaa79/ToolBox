@@ -55,7 +55,7 @@ export default {
       ],
     },
   ],
-  outputs: [{ name: "result", type: "text", label: "JSON" }],
+  outputs: [{ name: "result", type: "text", label: "دادهٔ ساختاریافته" }],
   acceptsChain: ["text"], producesChain: ["json", "text"],
   compute: calc,
   examples: [

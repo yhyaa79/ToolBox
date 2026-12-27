@@ -34,7 +34,7 @@ export default {
   tags: ["jwt", "توکن", "decode"],
   inputs: [{ name: "token", type: "textarea", label: "توکن JWT", required: true }],
   outputs: [
-    { name: "result", type: "text", label: "محتوا (JSON)" },
+    { name: "result", type: "text", label: "محتوا" },
     { name: "warning", type: "text", label: "هشدار" },
   ],
   acceptsChain: ["text"], producesChain: ["text", "json"],

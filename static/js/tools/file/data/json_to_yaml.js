@@ -32,8 +32,8 @@ export default {
     { name: "file", type: "file", label: "فایل JSON", accept: "application/json,.json", required: true },
   ],
   outputs: [
-    { name: "yaml", type: "text", label: "YAML" },
-    { name: "file", type: "file", label: "فایل YAML" },
+    { name: "yaml", type: "text", label: "دادهٔ ساختاریافته" },
+    { name: "file", type: "file", label: "فایل یَمِل" },
   ],
   acceptsChain: ["application/json", "text/plain", "file"],
   producesChain: ["text/yaml", "file"],

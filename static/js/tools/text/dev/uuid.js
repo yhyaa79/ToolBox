@@ -28,7 +28,7 @@ export default {
   inputs: [
     { name: "count", type: "number", label: "تعداد (۱ تا ۱۰۰)", required: true },
   ],
-  outputs: [{ name: "result", type: "text", label: "UUIDها" }],
+  outputs: [{ name: "result", type: "text", label: "شناسه‌های یکتا" }],
   acceptsChain: [], producesChain: ["text"],
   compute: calc,
   examples: [

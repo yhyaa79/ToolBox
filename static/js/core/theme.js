@@ -26,9 +26,7 @@
     var next = isDark() ? "light" : "dark";
     root.dataset.theme = next;
     try {
-      // در حالت خصوصی چیزی در localStorage نوشته نمی‌شود
-      var priv = sessionStorage.getItem("tbox:ephemeral") === "1";
-      (priv ? sessionStorage : localStorage).setItem(KEY, next);
+      localStorage.setItem(KEY, next);
     } catch (e) { /* ignore */ }
     labelButton();
   }

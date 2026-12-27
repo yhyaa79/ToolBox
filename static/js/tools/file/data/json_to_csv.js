@@ -39,8 +39,8 @@ export default {
     },
   ],
   outputs: [
-    { name: "csv", type: "text", label: "CSV" },
-    { name: "file", type: "file", label: "فایل CSV" },
+    { name: "csv", type: "text", label: "جدول با جداکنندهٔ ویرگول" },
+    { name: "file", type: "file", label: "فایل سی‌اس‌وی" },
     { name: "row_count", type: "number", label: "تعداد ردیف" },
   ],
   acceptsChain: ["application/json", "text/plain", "file"],

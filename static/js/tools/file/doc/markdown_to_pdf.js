@@ -161,7 +161,7 @@ export default {
     { name: "file", type: "file", label: "فایل Markdown", accept: ".md,.markdown,text/markdown,text/plain", required: true },
   ],
   outputs: [
-    { name: "file", type: "file", label: "PDF" },
+    { name: "file", type: "file", label: "سند پی‌دی‌اف" },
     { name: "page_count", type: "number", label: "تعداد صفحه" },
     { name: "size_kb", type: "number", label: "حجم", unit: "KB" },
     { name: "note", type: "text", label: "توضیح" },

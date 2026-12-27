@@ -20,7 +20,7 @@ export default {
   category: "text_tools/encoding",
   tags: ["html", "escape", "entity"],
   inputs: [{ name: "text", type: "textarea", label: "متن ورودی", required: true }],
-  outputs: [{ name: "result", type: "text", label: "HTML" }],
+  outputs: [{ name: "result", type: "text", label: "کد صفحهٔ وب" }],
   acceptsChain: ["text"], producesChain: ["text"],
   compute: calc,
   examples: [

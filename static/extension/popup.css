@@ -1,0 +1,81 @@
+body {
+  width: 380px;
+  min-height: 0;
+  padding: 14px;
+  background: var(--bg-elev);
+}
+.popup-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.popup-header .tile-ic { width: 36px; height: 36px; }
+.popup-header h1 { flex: 1; margin: 0; font-size: 1.15rem; }
+.popup-header .icon-btn { width: 34px; min-height: 36px; }
+#tool-picker input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+}
+#tool-options {
+  max-height: 360px;
+  padding: 8px 0;
+  overflow: auto;
+}
+#tool-options button {
+  display: block;
+  width: 100%;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  text-align: right;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+#tool-options button:hover, #tool-options button[aria-current] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+body:not(.standalone) .panel { border: 0; border-radius: 0; }
+body:not(.standalone) .panel > .tool-form, body:not(.standalone) .panel > .tool-result { padding: 0; }
+body:not(.standalone) .form-row textarea { min-height: 90px; }
+body:not(.standalone) .form-actions { padding-top: 6px; border: 0; }
+body:not(.standalone) .form-row input:not([type="checkbox"]):not([type="file"]),
+body:not(.standalone) .form-row select { min-height: 42px; padding-block: 6px; }
+body:not(.standalone) .dropzone { min-height: 120px; padding: 12px; }
+body:not(.standalone) #output-panel { margin-top: 12px; }
+body:not(.standalone) .panel-title { padding: 0; min-height: 44px; border: 0; }
+body:not(.standalone) .result-value { min-height: 0; max-height: 200px; padding: 10px 12px; }
+body:not(.standalone) .tool-result { gap: 8px; }
+body:not(.standalone) .result-card { gap: 2px; }
+body:not(.standalone) .result-actions .icon-btn { width: 34px; height: 34px; min-height: 34px; }
+body:not(.standalone) .numeric-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body:not(.standalone) .numeric-results .result-value { font-size: 1.3rem; }
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.keypad .btn, .keypad .icon-btn { font-size: 1.3rem; min-height: 40px; }
+.keypad .btn:not(.btn-run) { background: var(--bg); border-color: transparent; }
+.keypad .btn:not(.btn-run):hover { background: var(--bg-muted); }
+.keypad .btn-run { grid-column: span 2; }
+.keypad #btn-reset { width: 100%; color: var(--accent); }
+.keypad button:nth-child(4n):not(.btn-run) { color: var(--accent); background: var(--accent-soft); }
+.tool-form #input-expression {
+  min-height: 52px;
+  font-size: 1.5rem;
+  text-align: left;
+  resize: none;
+}
+.tool-form:has(.keypad) .field-head { display: none; }
+.standalone {
+  width: min(100%, 820px);
+  margin: 24px auto;
+  background: var(--bg);
+}

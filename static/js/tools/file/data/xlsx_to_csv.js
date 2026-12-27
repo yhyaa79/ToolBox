@@ -48,8 +48,8 @@ export default {
     },
   ],
   outputs: [
-    { name: "csv", type: "text", label: "CSV" },
-    { name: "file", type: "file", label: "فایل CSV" },
+    { name: "csv", type: "text", label: "جدول با جداکنندهٔ ویرگول" },
+    { name: "file", type: "file", label: "فایل سی‌اس‌وی" },
     { name: "sheet_name", type: "text", label: "نام شیت" },
     { name: "row_count", type: "number", label: "تعداد ردیف" },
   ],

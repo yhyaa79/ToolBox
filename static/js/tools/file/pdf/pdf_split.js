@@ -98,8 +98,8 @@ export default {
     { name: "ranges", type: "text", label: "محدوده صفحات (فقط برای حالت ranges)", required: false },
   ],
   outputs: [
-    { name: "zip", type: "file", label: "بسته ZIP" },
-    { name: "files", type: "file", label: "فایل‌های PDF" },
+    { name: "zip", type: "file", label: "بستهٔ فشرده" },
+    { name: "files", type: "file", label: "فایل‌های پی‌دی‌اف" },
     { name: "source_pages", type: "number", label: "تعداد صفحه منبع" },
     { name: "produced_count", type: "number", label: "تعداد فایل تولیدشده" },
   ],

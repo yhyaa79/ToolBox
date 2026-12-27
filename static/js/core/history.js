@@ -40,7 +40,6 @@ function trim(items) {
 }
 
 export function add(item) {
-  if (storage.isEphemeral()) return null;
   const items = getAll();
   const entry = {
     id: "h_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8),

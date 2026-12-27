@@ -16,9 +16,10 @@ export function fileKind(file) {
 }
 
 export function formatSize(n) {
-  if (n < 1024) return `${n} بایت`;
-  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} کیلوبایت`;
-  return `${(n / 1024 / 1024).toFixed(2)} مگابایت`;
+  const format = value => value.toLocaleString("fa-IR", { maximumFractionDigits: 2 });
+  if (n < 1024) return `${format(n)} بایت`;
+  if (n < 1024 * 1024) return `${format(n / 1024)} کیلوبایت`;
+  return `${format(n / 1024 / 1024)} مگابایت`;
 }
 
 function el(tag, className, html) {

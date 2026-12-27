@@ -7,6 +7,9 @@ from . import views, views_api
 urlpatterns = [
     path("", views.home, name="home"),
     path("tool/<slug:slug>/", views.tool_page, name="tool_page"),
+    path("extension/", views.extension_page, name="extension"),
+    path("extension/<slug:slug>/", views.extension_page, name="tool_extension"),
+    path("extension/<slug:slug>/download.zip", views.extension_download, name="extension_download"),
     path("privacy/", views.privacy, name="privacy"),
     path("about/", TemplateView.as_view(template_name="core/about.html"), name="about"),
     path("help/", TemplateView.as_view(template_name="core/help.html"), name="help"),

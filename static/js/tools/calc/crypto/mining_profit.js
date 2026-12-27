@@ -1,7 +1,7 @@
 // path: static/js/tools/calc/crypto/mining_profit.js
 // Mining profit estimate. All math local. No API calls.
 
-const NOTE = "فقط جنبه راهنما دارد. بدون اتصال به API؛ سختی شبکه و قیمت لحظه‌ای را خودتان وارد کنید.";
+const NOTE = "فقط جنبه راهنما دارد. بدون اتصال به سرویس بیرونی؛ سختی شبکه و قیمت لحظه‌ای را خودتان وارد کنید.";
 
 function calc(inputs) {
   const hr = Number(inputs.hash_rate_ths);

@@ -49,7 +49,7 @@ export default {
     },
   ],
   outputs: [
-    { name: "file", type: "file", label: "فایل XLSX" },
+    { name: "file", type: "file", label: "فایل اکسل" },
     { name: "row_count", type: "number", label: "تعداد ردیف" },
     { name: "size_kb", type: "number", label: "حجم", unit: "KB" },
   ],

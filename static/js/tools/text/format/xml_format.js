@@ -28,7 +28,7 @@ export default {
   category: "text_tools/format",
   tags: ["xml", "فرمت", "زیبا"],
   inputs: [{ name: "text", type: "textarea", label: "XML ورودی", required: true }],
-  outputs: [{ name: "result", type: "text", label: "XML فرمت‌شده" }],
+  outputs: [{ name: "result", type: "text", label: "سند نشانه‌گذاری‌شده" }],
   acceptsChain: ["text"], producesChain: ["text"],
   compute: calc,
   examples: [

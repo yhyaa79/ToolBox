@@ -66,7 +66,7 @@ export default {
   outputs: [
     { name: "summary", type: "text", label: "خلاصه" },
     { name: "gps_alert", type: "text", label: "هشدار موقعیت مکانی" },
-    { name: "exif_json", type: "text", label: "داده EXIF (JSON)" },
+    { name: "exif_json", type: "text", label: "فرادادهٔ تصویر" },
   ],
   acceptsChain: ["image/*"],
   producesChain: ["text"],

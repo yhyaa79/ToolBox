@@ -23,8 +23,8 @@ export default {
     { name: "file", type: "file", label: "فایل تصویر", accept: "image/*", required: true },
   ],
   outputs: [
-    { name: "base64", type: "text", label: "Data URL" },
-    { name: "size_chars", type: "number", label: "طول Base64", unit: "کاراکتر" },
+    { name: "base64", type: "text", label: "نشانی داده" },
+    { name: "size_chars", type: "number", label: "طول متن کدگذاری‌شده", unit: "کاراکتر" },
     { name: "note", type: "text", label: "حریم خصوصی" },
   ],
   acceptsChain: ["image/*"],

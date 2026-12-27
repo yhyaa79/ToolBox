@@ -19,7 +19,7 @@ export default {
   category: "text_tools/dev",
   tags: ["css", "minify", "فشرده"],
   inputs: [{ name: "css", type: "textarea", label: "CSS ورودی", required: true }],
-  outputs: [{ name: "result", type: "text", label: "CSS فشرده" }],
+  outputs: [{ name: "result", type: "text", label: "شیوه‌نامهٔ فشرده" }],
   acceptsChain: ["text"], producesChain: ["text"],
   compute: calc,
   examples: [

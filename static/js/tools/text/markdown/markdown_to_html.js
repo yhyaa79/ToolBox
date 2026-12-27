@@ -65,7 +65,7 @@ export default {
   category: "text_tools/markdown",
   tags: ["markdown", "html", "تبدیل"],
   inputs: [{ name: "md", type: "textarea", label: "مارک‌داون", required: true }],
-  outputs: [{ name: "result", type: "text", label: "HTML" }],
+  outputs: [{ name: "result", type: "text", label: "کد صفحهٔ وب" }],
   acceptsChain: ["text"], producesChain: ["text"],
   compute: calc,
   examples: [

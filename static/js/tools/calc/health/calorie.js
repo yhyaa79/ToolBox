@@ -64,8 +64,8 @@ export default {
     },
   ],
   outputs: [
-    { name: "bmr", type: "number", label: "BMR", unit: "kcal/روز" },
-    { name: "tdee", type: "number", label: "TDEE", unit: "kcal/روز" },
+    { name: "bmr", type: "number", label: "سوخت‌وساز پایه", unit: "kcal/روز" },
+    { name: "tdee", type: "number", label: "مصرف انرژی روزانه", unit: "kcal/روز" },
     { name: "note", type: "text", label: "یادداشت" },
   ],
   acceptsChain: ["number"],

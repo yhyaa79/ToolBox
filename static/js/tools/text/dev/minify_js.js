@@ -55,7 +55,7 @@ export default {
   category: "text_tools/dev",
   tags: ["js", "minify", "فشرده"],
   inputs: [{ name: "js", type: "textarea", label: "JS ورودی", required: true }],
-  outputs: [{ name: "result", type: "text", label: "JS فشرده" }],
+  outputs: [{ name: "result", type: "text", label: "جاوااسکریپت فشرده" }],
   acceptsChain: ["text"], producesChain: ["text"],
   compute: calc,
   examples: [

@@ -3,8 +3,12 @@
 import json
 
 from django.contrib.staticfiles import finders
+from django.http import Http404, HttpResponse
 from django.shortcuts import render
 from django.views.decorators.csrf import ensure_csrf_cookie
+from django.views.decorators.http import require_safe
+
+from .extension import DEFAULT_TOOL, build_extension, supports_extension
 
 
 def _read_manifest():
@@ -49,8 +53,34 @@ def tool_page(request, slug):
         tool = {"slug": slug, "title": "ابزار", "description": ""}
     return render(request, "core/tool.html", {
         "tool": tool,
+        "has_extension": supports_extension(tool),
         "page": "tool",
     })
+
+
+def _extension_tools(slug):
+    tools = [tool for tool in _read_manifest() if supports_extension(tool)]
+    selected = next((tool for tool in tools if tool["slug"] == slug), None)
+    if not selected:
+        raise Http404
+    return tools, selected
+
+
+def extension_page(request, slug=DEFAULT_TOOL):
+    tools, selected = _extension_tools(slug)
+    return render(request, "core/extension.html", {
+        "tools": tools,
+        "selected": selected,
+        "page": "extension",
+    })
+
+
+@require_safe
+def extension_download(request, slug):
+    tools, _ = _extension_tools(slug)
+    response = HttpResponse(build_extension(tools, slug), content_type="application/zip")
+    response["Content-Disposition"] = f'attachment; filename="toolbox-{slug}.zip"'
+    return response
 
 
 @ensure_csrf_cookie

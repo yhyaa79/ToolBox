@@ -119,7 +119,10 @@ function parse(tokens) {
 }
 
 function calc(inputs) {
-  const expression = String(inputs.expression || "").trim();
+  const expression = String(inputs.expression || "").trim()
+    .replace(/[۰-۹]/g, digit => String(digit.charCodeAt(0) - 1776))
+    .replace(/[٠-٩]/g, digit => String(digit.charCodeAt(0) - 1632))
+    .replaceAll("٫", ".").replaceAll("×", "*").replaceAll("÷", "/").replaceAll("−", "-");
   if (!expression) throw new Error("عبارت را وارد کنید");
   const result = parse(tokenize(expression));
   if (!Number.isFinite(result)) throw new Error("نتیجه نامعتبر");

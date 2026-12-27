@@ -88,7 +88,7 @@ export default {
     { name: "quality", type: "number", label: "کیفیت JPEG (۰٫۱ تا ۰٫۹۵) — برای حالت شدید", required: false },
   ],
   outputs: [
-    { name: "file", type: "file", label: "PDF فشرده" },
+    { name: "file", type: "file", label: "سند فشرده" },
     { name: "original_size_kb", type: "number", label: "حجم قبل", unit: "KB" },
     { name: "compressed_size_kb", type: "number", label: "حجم بعد", unit: "KB" },
     { name: "savings_percent", type: "number", label: "کاهش", unit: "٪" },

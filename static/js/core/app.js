@@ -10,25 +10,27 @@ import * as netmonitor from "./netmonitor.js";
 import * as auth from "./auth.js";
 import { icon, kindOf, toolKind, catName } from "./icons.js";
 import { search, normalize } from "./search.js";
-import { filePreview, fileKind } from "./preview.js";
+import { filePreview } from "./preview.js";
 
 const data = {
   manifest: [],
   tool: null,
   toolMeta: null,
-  currentInputs: null,
-  currentOutputs: null,
 };
+const inExtension = document.body.dataset.page === "extension-popup";
 
 // ============================================================
 // Boot
 // ============================================================
 async function boot() {
+  if (inExtension) {
+    await initTool();
+    return;
+  }
   netmonitor.install();
   netmonitor.renderIndicator();
 
   // دکمه‌های سربرگ قبل از هر کار دیگری فعال می‌شوند
-  wireEphemeralToggle();
   const histBtn = document.getElementById("header-history-btn");
   if (histBtn) histBtn.addEventListener("click", openHistoryDrawer);
   document.addEventListener("keydown", (e) => {
@@ -99,6 +101,22 @@ function toolCard(t, favs) {
     </div>`;
 }
 
+function toolGrid(tools, favs) {
+  return `<div class="tool-grid">${tools.map(t => toolCard(t, favs)).join("")}</div>`;
+}
+
+function toggleFavorite(button) {
+  const slug = button.dataset.fav;
+  const favs = getFavorites();
+  const next = favs.includes(slug) ? favs.filter(s => s !== slug) : [slug, ...favs];
+  if (!storage.set(FAV_KEY, next)) {
+    ui.toast("نشان ابزار ذخیره نشد");
+    return;
+  }
+  button.classList.toggle("on", next.includes(slug));
+  button.setAttribute("aria-pressed", String(next.includes(slug)));
+}
+
 async function initHome() {
   data.manifest = await registry.loadManifest();
   const searchInput = document.getElementById("home-search");
@@ -150,7 +168,6 @@ async function initHome() {
   };
 
   const main = document.querySelector("main");
-  const grid = (tools, favs) => `<div class="tool-grid">${tools.map((t) => toolCard(t, favs)).join("")}</div>`;
   const fa = (n) => n.toLocaleString("fa-IR");
 
   const render = () => {
@@ -165,7 +182,7 @@ async function initHome() {
       const { found } = search(data.manifest, query, categoryOf);
       count.textContent = `${fa(found.length)} نتیجه`;
       if (found.length) {
-        list.innerHTML = grid(found, favs);
+        list.innerHTML = toolGrid(found, favs);
       } else {
         list.innerHTML = `<div class="empty-state">${icon("search")}<p>ابزاری برای «${ui.escapeHtml(query)}» پیدا نشد. نام کوتاه‌تری بنویسید یا جستجو را پاک کنید.</p><button type="button" class="btn" id="empty-clear">پاک کردن جستجو</button></div>`;
       }
@@ -182,12 +199,19 @@ async function initHome() {
         const tools = shown.filter(t => categoryOf(t) === name);
         return `<section class="tool-group">
           <h3 class="group-title">${ui.escapeHtml(name)} <span class="tool-count">${fa(tools.length)}</span></h3>
-          ${grid(tools, favs)}
+          ${toolGrid(tools, favs)}
         </section>`;
       }).join("");
       return;
     }
-    list.innerHTML = grid(shown, favs) + (shown.length < filtered.length ? '<button type="button" class="btn browse-more" id="show-more">دیدن همهٔ ابزارهای این بخش</button>' : "");
+    list.innerHTML = toolGrid(shown, favs);
+    if (shown.length < filtered.length) {
+      const title = selectedCat ? "دیدن همهٔ ابزارهای این بخش" : "دیدن همهٔ ابزارها";
+      list.insertAdjacentHTML("beforeend", `
+        <button type="button" class="btn browse-more" id="show-more">
+          ${title} <span>${fa(filtered.length)}</span> ${icon("arrow")}
+        </button>`);
+    }
     document.getElementById("show-more")?.addEventListener("click", () => { expanded = true; render(); });
   };
 
@@ -229,10 +253,7 @@ async function initHome() {
   document.querySelector("main").addEventListener("click", (e) => {
     const btn = e.target.closest("[data-fav]");
     if (!btn) return;
-    const slug = btn.dataset.fav;
-    const favs = getFavorites();
-    const next = favs.includes(slug) ? favs.filter((s) => s !== slug) : [slug, ...favs];
-    if (!storage.set(FAV_KEY, next)) ui.toast("در حالت خصوصی ذخیره نمی‌شود");
+    toggleFavorite(btn);
     render();
   });
 
@@ -247,7 +268,12 @@ async function initHome() {
 // ============================================================
 async function initTool() {
   data.manifest = await registry.loadManifest();
-  const slug = document.body.dataset.toolSlug;
+  let slug = document.body.dataset.toolSlug;
+  let popup;
+  if (inExtension) {
+    popup = await import("../../extension/popup.js");
+    slug = popup.setupPopup(data.manifest, categoryOf);
+  }
   data.toolMeta = registry.findToolBySlug(data.manifest, slug);
 
   const container = document.getElementById("tool-container");
@@ -282,7 +308,10 @@ async function initTool() {
   }
 
   renderToolForm(tool);
-  renderEmptyOutput();
+  if (popup) {
+    popup.prepareForm(tool, document.getElementById("tool-form"));
+    return;
+  }
   renderRelated();
 
   // Chain URL params
@@ -306,10 +335,15 @@ function renderToolForm(tool) {
   const advanced = document.createElement("details");
   advanced.className = "advanced-settings";
   advanced.innerHTML = '<summary>تنظیمات بیشتر <small>اختیاری</small></summary>';
+  const extraFields = document.createElement("div");
+  extraFields.className = "advanced-fields";
   for (const spec of tool.inputs || []) {
-    (spec.advanced ? advanced : form).appendChild(buildInputRow(spec));
+    (spec.advanced ? extraFields : form).appendChild(buildInputRow(spec));
   }
-  if (advanced.children.length > 1) form.appendChild(advanced);
+  if (extraFields.children.length) {
+    advanced.appendChild(extraFields);
+    form.appendChild(advanced);
+  }
   const feedback = document.createElement("div");
   feedback.id = "compute-feedback";
   feedback.setAttribute("role", "status");
@@ -324,7 +358,7 @@ function renderToolForm(tool) {
   actions.className = "form-actions";
   actions.innerHTML = `
     <button type="submit" class="btn btn-primary btn-run">${icon("arrow")} دریافت نتیجه</button>
-    ${example ? `<button type="button" class="icon-btn" id="btn-example" data-tip="امتحان با نمونه" aria-label="امتحان با نمونه">${icon("play")}</button>` : ""}
+    ${example ? `<button type="button" class="btn" id="btn-example">${icon("play")} امتحان با نمونه</button>` : ""}
     <button type="button" class="icon-btn" id="btn-reset" data-tip="پاک کردن" aria-label="پاک کردن">${icon("eraser")}</button>
   `;
   form.appendChild(actions);
@@ -355,23 +389,26 @@ function renderToolForm(tool) {
     e.preventDefault();
     await runCompute();
   });
-  form.addEventListener("input", onInputChange);
-  form.addEventListener("change", onInputChange);
+  form.addEventListener("input", clearResult);
+  form.addEventListener("change", clearResult);
 
-  form.querySelector("#btn-example")?.addEventListener("click", async () => {
+  form.querySelector("#btn-example")?.addEventListener("click", () => {
+    form.reset();
+    clearErrors();
+    clearResult();
     fillInputs(example.inputs);
     syncFields();
-    await runCompute();
+    for (const name of Object.keys(example.inputs)) {
+      const details = document.getElementById(`input-${name}`)?.closest("details");
+      if (details) details.open = true;
+    }
   });
 
   form.querySelector("#btn-reset").addEventListener("click", () => {
     form.reset();
     form.querySelectorAll('input[type="file"]').forEach((i) => i.dispatchEvent(new Event("change")));
     clearErrors();
-    document.getElementById("compute-feedback").textContent = "";
-    data.currentInputs = null;
-    data.currentOutputs = null;
-    renderEmptyOutput();
+    clearResult();
   });
 }
 
@@ -385,86 +422,23 @@ function fillInputs(values) {
   }
 }
 
-function onInputChange() {
-  if (!data.currentOutputs) return;
-  document.getElementById("output-panel")?.classList.add("stale");
-  document.getElementById("compute-feedback").textContent = "اطلاعات تغییر کرد؛ برای نتیجهٔ تازه دوباره «دریافت نتیجه» را بزنید.";
-  const note = document.getElementById("stale-note");
-  if (note) note.hidden = false;
-}
-
 let resultUrls = [];
 
-function resetOutput(hasResult) {
-  resultUrls.forEach((u) => URL.revokeObjectURL(u));
-  resultUrls = [];
+function clearResult() {
+  document.getElementById("compute-feedback").textContent = "";
   const panel = document.getElementById("output-panel");
-  panel?.classList.remove("stale");
-  panel?.classList.toggle("has-result", hasResult);
-  const note = document.getElementById("stale-note");
-  if (note) note.hidden = true;
-  panel?.querySelector(".panel-title .result-actions")?.remove();
+  if (panel.hidden && !resultUrls.length) return;
+  panel.hidden = true;
+  panel.querySelector(".panel-title .result-actions")?.remove();
+  document.getElementById("tool-result").replaceChildren();
+  resultUrls.forEach(url => URL.revokeObjectURL(url));
+  resultUrls = [];
 }
 
 function objectUrl(blob) {
   const url = URL.createObjectURL(blob);
   resultUrls.push(url);
   return url;
-}
-
-const KIND_KEY = "outkinds";
-
-// نوع خروجی را حدس می‌زند؛ بعد از اولین اجرا، نوع واقعی به خاطر سپرده می‌شود
-function outputKinds() {
-  const tool = data.tool;
-  const learned = storage.get(KIND_KEY, {})?.[data.toolMeta.slug];
-  if (learned?.length) return learned;
-
-  const guess = (text) => {
-    const s = text.toLowerCase();
-    if (/zip|archive|فشرده‌شده/.test(s)) return "file";
-    if (/image|photo|png|jpe?g|webp|heic|عکس|تصویر/.test(s)) return "image";
-    if (/video|mp4|webm|ویدیو|ویدئو|فیلم/.test(s)) return "video";
-    if (/audio|mp3|wav|صدا|صوت|آهنگ/.test(s)) return "audio";
-    if (/pdf/.test(s)) return "pdf";
-    return null;
-  };
-  const accept = (tool.inputs || []).filter((i) => i.type === "file").map((i) => i.accept || "").join(" ");
-
-  return (tool.outputs || [{}]).map((spec) => {
-    if (["image", "video", "audio", "pdf", "file", "text", "number"].includes(spec.type)) return spec.type;
-    const own = `${spec.name} ${spec.label}`;
-    if (spec.unit || /تعداد|حجم|بایت|count|size/i.test(own)) return "number";
-    if (/متن|text/i.test(own)) return "text";
-    const byChain = guess((tool.producesChain || []).join(" "));
-    if (byChain) return byChain;
-    if ((tool.producesChain || []).some((p) => p.startsWith("text"))) return "text";
-    if (guess(own)) return guess(own);
-    if (accept) return guess(`${data.toolMeta.slug} ${accept}`) || "file";
-    return "text";
-  });
-}
-
-function rememberKinds(outputs) {
-  if (storage.isEphemeral()) return;
-  const kinds = (data.tool.outputs || []).map((spec) => {
-    let v = outputs?.[spec.name];
-    if (Array.isArray(v)) v = v[0];
-    if (v instanceof Blob) return fileKind(v);
-    return typeof v === "number" ? "number" : "text";
-  });
-  storage.set(KIND_KEY, { ...storage.get(KIND_KEY, {}), [data.toolMeta.slug]: kinds });
-}
-
-const EMPTY_ART = { image: "image", video: "video", audio: "audio", pdf: "pdf", file: "file", text: "text", number: "calc" };
-
-// حالت خالی: فقط آیکون کم‌رنگ متناسب با نوع خروجی
-function renderEmptyOutput() {
-  resetOutput(false);
-  document.getElementById("tool-result")?.classList.remove("numeric-results");
-  const kinds = [...new Set(outputKinds())];
-  document.getElementById("tool-result").innerHTML = `
-    <div class="output-empty">${kinds.map((k) => icon(EMPTY_ART[k] || "file")).join("")}<p>اطلاعات را وارد کنید و «دریافت نتیجه» را بزنید.</p></div>`;
 }
 
 function renderRelated() {
@@ -475,15 +449,22 @@ function renderRelated() {
     .slice(0, 3);
   if (!tools.length) return;
   box.hidden = false;
-  box.innerHTML = `<h2>ابزارهای مشابه</h2><div class="related-links">${tools.map(t => `
-    <a href="/tool/${encodeURIComponent(t.slug)}/">${ui.escapeHtml(t.title)}${icon("arrow")}</a>
-  `).join("")}</div>`;
+  box.innerHTML = `<h2>ابزارهای مشابه</h2>${toolGrid(tools, getFavorites())}`;
+  box.addEventListener("click", event => {
+    const button = event.target.closest("[data-fav]");
+    if (button) toggleFavorite(button);
+  });
+
 }
 
 function buildInputRow(spec) {
   const row = document.createElement("div");
   row.className = "form-row";
   row.dataset.inputName = spec.name;
+  row.dataset.fieldType = spec.type;
+  if (spec.type === "number" && spec.min >= 0 && spec.max <= 9999) {
+    row.classList.add("short-number");
+  }
 
   const label = document.createElement("label");
   label.className = "form-label";
@@ -495,7 +476,7 @@ function buildInputRow(spec) {
   if (spec.unit) {
     const u = document.createElement("span");
     u.className = "unit-hint";
-    u.textContent = ` (${spec.unit})`;
+    u.textContent = ` (${unitNames[spec.unit] || spec.unit})`;
     label.appendChild(u);
   }
   row.appendChild(label);
@@ -763,8 +744,7 @@ async function runCompute() {
 
   data.busy = true;
   ui.setBusy(true);
-  data.currentOutputs = null;
-  renderEmptyOutput();
+  clearResult();
   const formControls = [...document.querySelectorAll("#tool-form input, #tool-form select, #tool-form textarea, #tool-form button")].filter(el => !el.disabled);
   formControls.forEach(el => { el.disabled = true; });
   const hideBusy = showBusy();
@@ -786,27 +766,41 @@ async function runCompute() {
 
   if (failure) {
     feedback.textContent = `انجام نشد: ${failure.message || failure}. اطلاعات یا فایل را بررسی کنید و دوباره تلاش کنید.`;
-    renderEmptyOutput();
     ui.toast(`خطا در پردازش: ${failure.message || failure}`, "error", 5000);
     return;
   }
   feedback.textContent = "";
-  data.currentInputs = inputs;
-  data.currentOutputs = outputs;
-  rememberKinds(outputs);
   renderResult(outputs, tool);
-  document.getElementById("output-panel")?.scrollIntoView({ block: "start" });
-  await recordHistory(inputs, outputs);
+  document.getElementById("output-panel")?.scrollIntoView({ block: inExtension ? "nearest" : "start" });
+  if (!inExtension) await recordHistory(inputs, outputs);
 }
 
 function isFileMeta(v) {
   return !!v && typeof v === "object" && (v.type === "file" || v.type === "files");
 }
 
+const unitNames = {
+  px: "پیکسل", pt: "پوینت", KB: "کیلوبایت", kg: "کیلوگرم", cm: "سانتی‌متر",
+  m: "متر", W: "وات", "TH/s": "تراهش بر ثانیه", "kcal/روز": "کیلوکالری در روز",
+};
+
+function displayResult(value, spec, tool) {
+  if (typeof value === "number") {
+    return value.toLocaleString("fa-IR", { maximumFractionDigits: 10 });
+  }
+  if (typeof value !== "string") return JSON.stringify(value, null, 2);
+  if (tool.category?.startsWith("calculator/") || tool.category === "design/css" ||
+      tool.slug === "audio-info" || spec.name === "aspect_ratio" || tool.slug === "utf8-size") {
+    // متن و کدهای قابل استفاده در ابزارهای دیگر باید با همان نویسه‌ها نمایش داده شوند.
+    if (/[a-z#]/i.test(value)) return value;
+    return value.replace(/[0-9]/g, digit => "۰۱۲۳۴۵۶۷۸۹"[digit])
+      .replace(/(?<=\d)\.(?=\d)/g, "٫").replaceAll("%", "٪");
+  }
+  return value;
+}
+
 function renderResult(outputs, tool) {
   const container = document.getElementById("tool-result");
-  resetOutput(true);
-  container.innerHTML = "";
   const fileResult = Object.values(outputs || {}).some(v => v instanceof Blob || (Array.isArray(v) && v.some(x => x instanceof Blob)));
   const details = document.createElement("details");
   details.className = "result-details advanced-settings";
@@ -823,7 +817,7 @@ function renderResult(outputs, tool) {
 
     const label = document.createElement("div");
     label.className = "result-label";
-    label.textContent = spec.label + (spec.unit ? ` (${spec.unit})` : "");
+    label.textContent = spec.label + (spec.unit ? ` (${unitNames[spec.unit] || spec.unit})` : "");
     card.appendChild(label);
 
     if (val instanceof Blob || (Array.isArray(val) && val.some((x) => x instanceof Blob))) {
@@ -841,6 +835,8 @@ function renderResult(outputs, tool) {
         dl.dataset.tip = "دانلود";
         dl.setAttribute("aria-label", "دانلود");
         const preview = filePreview(file, url);
+        const textPreview = preview.querySelector(".result-value");
+        if (textPreview) textPreview.dir = "rtl";
         const actions = preview.querySelector(".preview-actions");
         actions.appendChild(dl);
         addTransferAction(actions, file);
@@ -855,8 +851,8 @@ function renderResult(outputs, tool) {
       const text = typeof val === "object" ? JSON.stringify(val, null, 2) : String(val);
       const pre = document.createElement("pre");
       pre.className = "result-value";
-      pre.textContent = typeof val === "number" ? val.toLocaleString("fa-IR", {maximumFractionDigits:10}) : text;
-      pre.dir = "auto";
+      pre.textContent = displayResult(val, spec, tool);
+      pre.dir = "rtl";
       card.appendChild(pre);
 
       const row = document.createElement("div");
@@ -887,9 +883,11 @@ function renderResult(outputs, tool) {
     (fileResult && !(val instanceof Blob) && !(Array.isArray(val) && val.some(x => x instanceof Blob)) ? details : container).appendChild(card);
   }
   if (details.children.length > 1) container.appendChild(details);
+  document.getElementById("output-panel").hidden = false;
 }
 
 function addTransferAction(actions, value) {
+  if (inExtension) return;
   const type = value instanceof File ? value.type || "file" : typeof value === "number" ? "number" : "text";
   const targets = registry.findCompatibleTools(data.manifest, [type], data.toolMeta.slug);
   if (value instanceof File && data.toolMeta.slug !== "zip-create") {
@@ -1074,7 +1072,6 @@ const OPEN_KEY = "tbox:open-history";
 const MAX_TEXT = 8000;
 
 async function recordHistory(inputs, outputs) {
-  if (storage.isEphemeral()) return;
   if (!data.tool) return;
 
   const fullIn = snapshot(inputs);
@@ -1223,9 +1220,7 @@ async function renderHistoryDrawer() {
   body.innerHTML = "";
 
   const empty = () => {
-    body.innerHTML = `<div class="empty-state">${icon("history")}<p>${
-      storage.isEphemeral() ? "حالت خصوصی روشن است" : "هنوز کاری انجام نداده‌اید"
-    }</p></div>`;
+    body.innerHTML = `<div class="empty-state">${icon("history")}<p>هنوز کاری انجام نداده‌اید</p></div>`;
   };
   if (!items.length) return empty();
 
@@ -1289,10 +1284,7 @@ function restoreFromHistory() {
   if (!it || !data.tool || findToolForHistory(it)?.slug !== data.toolMeta.slug) return;
 
   fillInputs(it.data?.inputs || it.inputSummary);
-  const outputs = it.data?.outputs || it.outputSummary || {};
-  data.currentOutputs = outputs;
-  renderResult(outputs, data.tool);
-
+  document.getElementById("tool-form").dispatchEvent(new Event("change"));
   if (it.data?.truncated || (!it.data && JSON.stringify(it).includes("…"))) {
     ui.toast("متن بلند بوده و فقط بخشی از آن ذخیره شده", "info", 4000);
   }
@@ -1311,25 +1303,6 @@ function formatBytes(n) {
   if (n < 1024) return `${n} ب`;
   if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} ک‌ب`;
   return `${(n / 1024 / 1024).toFixed(2)} م‌ب`;
-}
-
-// ============================================================
-// Ephemeral toggle
-// ============================================================
-function wireEphemeralToggle() {
-  const toggle = document.getElementById("ephemeral-toggle");
-  if (!toggle) return;
-  toggle.checked = storage.isEphemeral();
-  toggle.addEventListener("change", () => {
-    storage.setEphemeral(toggle.checked);
-    ui.toast(
-      toggle.checked
-        ? "حالت خصوصی روشن است — تاریخچه ذخیره نمی‌شود"
-        : "حالت خصوصی خاموش شد",
-      "info",
-      2200
-    );
-  });
 }
 
 // ============================================================
@@ -1397,4 +1370,7 @@ function deepEqual(a, b) {
 // ============================================================
 boot().catch((err) => {
   console.error("[app] boot error:", err);
+  if (inExtension) {
+    document.getElementById("tool-container").textContent = "بارگذاری ابزار انجام نشد. افزونه را دوباره باز کنید.";
+  }
 });
