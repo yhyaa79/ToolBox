@@ -12,8 +12,8 @@
 <div class="tool-page">
   <nav class="tool-navigation" aria-label="بازگشت به فهرست ابزارها">
   <a class="icon-btn back-link" href="/#all" aria-label="همهٔ ابزارها">
-    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     <span>همهٔ ابزارها</span>
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
   </a>
   </nav>
 
@@ -23,6 +23,9 @@
       <h1 id="tool-title">{{ tool.title }}</h1>
       <p id="tool-description" class="tool-desc">{{ tool.description }}</p>
     </div>
+    <button class="icon-btn tool-info-toggle" type="button" aria-label="توضیحات ابزار" aria-expanded="false" aria-controls="tool-description">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg>
+    </button>
     {% if has_extension %}
       <a class="icon-btn tool-extension" href="{% url 'tool_extension' tool.slug %}" data-tip="افزودن به مرورگر" aria-label="افزودن به مرورگر">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h5a3 3 0 1 1 6 0h5v5a3 3 0 1 0 0 6v3H4v-5a3 3 0 1 0 0-6Z"/></svg>
@@ -55,5 +58,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script type="module" src="{% static 'js/core/app.js' %}"></script>
+<script type="module" src="{% static 'js/core/app.js' %}?v=controls-5"></script>
 {% endblock %}

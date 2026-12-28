@@ -150,6 +150,17 @@ async function initHome() {
       </button>`;
   }).join("");
 
+  const categoryToggle = document.getElementById("category-toggle");
+  if (categoryToggle) {
+    categoryToggle.hidden = categories.length <= 6;
+    categoryToggle.addEventListener("click", () => {
+      const expanded = categoryToggle.getAttribute("aria-expanded") !== "true";
+      catFilters.classList.toggle("is-expanded", expanded);
+      categoryToggle.setAttribute("aria-expanded", String(expanded));
+      categoryToggle.textContent = expanded ? "دسته‌های کمتر" : "دسته‌های بیشتر";
+    });
+  }
+
   const suggestions = ["تبدیل وزن", "تبدیل تاریخ", "کم کردن حجم عکس", "شمارش کلمات"];
   if (tagCloud) tagCloud.innerHTML = suggestions.map((tag) => `<button type="button" class="chip" data-tag="${ui.escapeAttr(tag)}">${ui.escapeHtml(tag)}</button>`).join("");
   let expanded = false;
@@ -174,6 +185,13 @@ async function initHome() {
   const render = () => {
     const favs = getFavorites();
     const searching = !!normalize(query);
+    // Keep filters within reach when browsing a category or the full directory.
+    const categorySection = document.getElementById("category-section");
+    const listingSection = list.closest(".home-section");
+    if (categorySection && listingSection) {
+      if (expanded || selectedCat) listingSection.before(categorySection);
+      else listingSection.after(categorySection);
+    }
     if (resetSearch) resetSearch.hidden = !query;
     document.getElementById("listing-title").textContent = searching ? "نتیجهٔ جستجو" : selectedCat || (expanded ? "همهٔ ابزارها" : "کارهای روزمره");
     main.classList.toggle("searching", searching);
@@ -300,6 +318,13 @@ async function initTool() {
   const descEl = document.getElementById("tool-description");
   if (titleEl && tool.title) titleEl.textContent = tool.title;
   if (descEl && tool.description) descEl.textContent = tool.description;
+  const infoToggle = document.querySelector(".tool-info-toggle");
+  infoToggle?.addEventListener("click", () => {
+    const expanded = infoToggle.getAttribute("aria-expanded") !== "true";
+    infoToggle.setAttribute("aria-expanded", String(expanded));
+    infoToggle.closest(".tool-header").classList.toggle("description-open", expanded);
+  });
+
 
   const kind = kindFor(data.toolMeta);
   const badge = document.getElementById("tool-badge");

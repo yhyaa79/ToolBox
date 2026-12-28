@@ -7,26 +7,20 @@
 
 {% block content %}
 <section class="hero">
+  <p class="hero-eyebrow">ابزارهای کوچک، برای کارهای هر روز</p>
   <h1>چه کاری می‌خواهید انجام دهید؟</h1>
+  <p class="hero-caption" id="search-hint">از تبدیل فایل تا محاسبه و ویرایش متن؛ ابزار مورد نیازتان را پیدا کنید.</p>
 
   <div class="search-wrap">
     <svg class="ic search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input type="search" id="home-search" class="search-input" autocomplete="off"
-           placeholder="مثلاً تبدیل وزن یا کم کردن حجم عکس" aria-label="جستجو در ابزارها">
+           placeholder="مثلاً تبدیل وزن یا کم کردن حجم عکس" aria-label="جستجو در ابزارها" aria-describedby="search-hint" enterkeyhint="search">
     <button type="button" id="search-clear" class="icon-btn search-clear" aria-label="پاک کردن جستجو" hidden>×</button>
   </div>
   <div id="tag-cloud" class="tag-cloud"></div>
-
-  <p class="hero-caption">ابزارتان را پیدا کنید، اطلاعات را وارد کنید و نتیجه را بگیرید.</p>
-  <ol class="simple-steps" aria-label="روش کار"><li>۱. انتخاب ابزار</li><li>۲. ورود اطلاعات</li><li>۳. دریافت نتیجه</li></ol>
 </section>
 
 <section id="quick-section" class="home-section" hidden></section>
-
-<section class="home-section" id="category-section">
-  <h2>چه نوع ابزاری لازم دارید؟</h2>
-  <div id="category-filters" class="cat-grid"></div>
-</section>
 
 <section class="home-section">
   <div class="section-head">
@@ -36,9 +30,15 @@
   <div id="tool-list"><div class="loading"><span class="spinner"></span></div></div>
 </section>
 
+<section class="home-section" id="category-section">
+  <h2>چه نوع ابزاری لازم دارید؟</h2>
+  <div id="category-filters" class="cat-grid"></div>
+  <button type="button" class="btn btn-ghost category-toggle" id="category-toggle" aria-expanded="false" aria-controls="category-filters">دسته‌های بیشتر</button>
+</section>
+
 <section class="ad-slot ad-slot-mid" data-ad-slot="mid" aria-hidden="true"></section>
 {% endblock %}
 
 {% block scripts %}
-<script type="module" src="{% static 'js/core/app.js' %}"></script>
+<script type="module" src="{% static 'js/core/app.js' %}?v=ui-3"></script>
 {% endblock %}
