@@ -3,15 +3,12 @@ from django.urls import path
 from django.views.generic import TemplateView
 
 from . import views, views_api
-from . import sharing, offline
+from . import sharing
 
 urlpatterns = [
     path("", views.home, name="home"),
     path("workspace/", views.workspace, name="workspace"),
-    path("sw.js", offline.service_worker, name="service_worker"),
-    path("offline/catalog.json", offline.catalog, name="offline_catalog"),
-    path("toolbox.webmanifest", offline.webmanifest, name="webmanifest"),
-    path("offline/fallback/", TemplateView.as_view(template_name="core/offline.html"), name="offline_fallback"),
+    path("notebooks/", views.personal_page, {"section": "notebooks"}, name="notebooks"),
     path("api/shares/", sharing.create_snapshot, name="share_create"),
     path("api/shares/<str:token>/", sharing.snapshot_detail, name="share_detail"),
     path("tool/<slug:slug>/", views.tool_page, name="tool_page"),

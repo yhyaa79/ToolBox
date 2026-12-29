@@ -16,6 +16,7 @@
     <span>همهٔ ابزارها</span>
     <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
   </a>
+  <div id="personal-tool-actions" class="personal-tool-actions" aria-label="ذخیره و اشتراک ابزار"></div>
   </nav>
 
   <div class="tool-header">
@@ -34,7 +35,6 @@
     {% endif %}
   </div>
 
-  <div id="personal-tool-actions" class="personal-tool-actions" aria-label="ذخیره و اشتراک ابزار"></div>
   <p id="snapshot-notice" class="snapshot-notice" role="status" hidden></p>
   <div id="chain-bar" class="chain-bar" hidden></div>
 
@@ -58,8 +58,4 @@
 
 </div>
 <section id="related" class="home-section" aria-label="ابزارهای مشابه" hidden></section>
-{% endblock %}
-
-{% block scripts %}
-<script type="module" src="{% static 'js/core/app.js' %}?v=personal-1"></script>
 {% endblock %}

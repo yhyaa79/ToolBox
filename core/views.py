@@ -49,7 +49,15 @@ def home(request):
 
 @ensure_csrf_cookie
 def workspace(request):
-    return render(request, "core/workspace.html", {"page": "workspace"})
+    return render(request, "core/workspace_legacy.html")
+
+
+@ensure_csrf_cookie
+def personal_page(request, section):
+    titles = {"notebooks": "یادداشت‌ها"}
+    return render(request, "core/workspace.html", {
+        "page": section, "section": section, "section_title": titles[section],
+    })
 
 
 @ensure_csrf_cookie

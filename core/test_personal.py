@@ -9,7 +9,6 @@ from django.test import Client, SimpleTestCase, TestCase
 from django.utils import timezone
 
 from .models import SharedSnapshot
-from .offline import build_catalog, dependencies
 
 
 class SharingTests(TestCase):
@@ -79,42 +78,29 @@ class SharingTests(TestCase):
 
 
 class PersonalPagesTests(SimpleTestCase):
-    def test_workspace_and_offline_shell(self):
-        self.assertContains(self.client.get('/workspace/'), 'دفترچه‌ها')
-        self.assertContains(self.client.get('/offline/fallback/'), 'برای آفلاین')
-        response = self.client.get('/sw.js')
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(response['Service-Worker-Allowed'], '/')
-        response.close()
-        manifest = self.client.get('/toolbox.webmanifest').json()
-        self.assertEqual(manifest['scope'], '/')
-        self.assertEqual(manifest['start_url'], '/workspace/')
+    def test_home_has_connected_need_discovery_and_header_shortcuts(self):
+        response = self.client.get('/')
+        self.assertContains(response, 'id="needs-section"')
+        self.assertContains(response, 'id="need-list"')
+        self.assertContains(response, 'id="needs-more"')
+        self.assertContains(response, 'class="header-shortcuts"')
+        self.assertContains(response, 'aria-controls="header-menu"')
+        self.assertNotContains(response, 'offline-client.js')
+        self.assertNotContains(response, 'href="/toolbox.webmanifest"')
+        self.assertNotContains(response, 'id="tag-cloud"')
 
-    def test_offline_packs_have_complete_local_dependencies_and_pages(self):
-        catalog = build_catalog()
-        self.assertEqual(len(catalog['packs']), 5)
-        slugs = set()
-        for pack in catalog['packs']:
-            self.assertRegex(pack['version'], r'^[a-f0-9]{16}$')
-            self.assertGreater(pack['bytes'], 0)
-            self.assertEqual(pack['count'], len(pack['slugs']))
-            assets = {asset.removeprefix('/static/') for asset in pack['assets']}
-            self.assertEqual(assets, dependencies(assets))
-            self.assertIn('js/core/personal-store.js', assets)
-            self.assertIn('js/core/snapshot.js', assets)
-            self.assertIn('css/workspace.css', assets)
-            for slug in pack['slugs']:
-                self.assertIn(f'/tool/{slug}/', pack['pages'])
-            self.assertFalse(any('/api/' in path or '?' in path for path in pack['pages']))
-            slugs.update(pack['slugs'])
-        self.assertTrue({'word-count', 'persian-normalize', 'unit-converter', 'date-converter', 'resize', 'csv-file-to-json'}.issubset(slugs))
-        self.assertFalse({'video-compress', 'heic-to-jpg', 'pdf-merge', 'image-to-pdf', 'exif-view'}.intersection(slugs))
-        self.assertEqual(catalog, build_catalog())
+    def test_notes_remain_available_and_removed_sections_are_gone(self):
+        response = self.client.get('/notebooks/')
+        self.assertContains(response, '<h1>یادداشت‌ها</h1>', html=True)
+        self.assertContains(self.client.get('/workspace/'), 'یادداشت‌ها')
+        for path in ('/offline/', '/offline/catalog.json', '/offline/fallback/', '/sw.js', '/toolbox.webmanifest', '/recipes/', '/shares/'):
+            with self.subTest(path=path):
+                self.assertEqual(self.client.get(path).status_code, 404)
 
     def test_extension_includes_new_app_imports(self):
         from zipfile import ZipFile
         from io import BytesIO
         response = self.client.get('/extension/word-count/download.zip')
         with ZipFile(BytesIO(response.content)) as archive:
-            for name in ('personal-tools', 'personal-store', 'snapshot'):
+            for name in ('personal-tools', 'personal-store', 'snapshot', 'needs'):
                 self.assertIn(f'static/js/core/{name}.js', archive.namelist())

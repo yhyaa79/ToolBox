@@ -59,37 +59,42 @@ function isTypo(a, b) {
   return a.slice(i + 1) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || a.slice(i) === b.slice(i + 1);
 }
 
+export function searchTokens(query) {
+  const tokens = normalize(query).split(' ').filter(Boolean);
+  const useful = tokens.filter(token => !STOP.has(token));
+  return useful.length ? useful : tokens;
+}
+
+export function scoreFields(fields, tokens) {
+  const prepared = fields.map(([text, weight]) => ({words: normalize(text).split(' '), weight}));
+  let score = 0, matched = 0;
+  for (const token of tokens) {
+    let best = 0;
+    for (const [variant, factor] of variants(token)) {
+      for (const {words, weight} of prepared) {
+        if (words.some(word => word.startsWith(variant) || (variant.length >= 4 && word.includes(variant)))) best = Math.max(best, weight * factor);
+      }
+    }
+    if (!best && token.length >= 4 && prepared.some(({words}) => words.some(word => isTypo(token, word)))) best = 2;
+    if (best) matched++;
+    score += best;
+  }
+  return {score: score * matched / (tokens.length || 1), matched};
+}
+
 export function search(manifest, query, categoryName) {
-  let tokens = normalize(query).split(" ").filter(Boolean);
-  const useful = tokens.filter((t) => !STOP.has(t));
-  if (useful.length) tokens = useful;
+  const tokens = searchTokens(query);
 
   const scored = manifest.map((tool) => {
     const fields = [
       [tool.title, 6], [(tool.tags || []).join(" "), 5], [tool.slug, 4],
       [`${categoryName(tool)} ${tool.category}`, 3], [tool.description, 2],
-    ].map(([text, weight]) => ({ words: normalize(text).split(" "), weight }));
-
-    let score = 0;
-    let matched = 0;
-    for (const token of tokens) {
-      let best = 0;
-      for (const [v, factor] of variants(token)) {
-        for (const { words, weight } of fields) {
-          // کلمه‌های خیلی کوتاه فقط از ابتدای کلمه تطبیق داده می‌شوند
-          const hit = words.some((w) => w.startsWith(v) || (v.length >= 4 && w.includes(v)));
-          if (hit) best = Math.max(best, weight * factor);
-        }
-      }
-      if (!best && token.length >= 4 && fields.some(({ words }) => words.some((w) => isTypo(token, w)))) best = 2;
-      if (best) matched++;
-      score += best;
-    }
-    return { tool, score: score * (matched / (tokens.length || 1)) };
+    ];
+    return {tool, ...scoreFields(fields, tokens)};
   });
 
   const found = scored.filter((x) => x.score > 0).sort((a, b) => b.score - a.score).map((x) => x.tool);
   const cats = new Set(found.slice(0, 3).map(categoryName));
   const related = manifest.filter((t) => !found.includes(t) && cats.has(categoryName(t))).slice(0, 6);
-  return { found, related };
+  return { found, related, scores: new Map(scored.map(entry => [entry.tool.slug, entry.score])) };
 }

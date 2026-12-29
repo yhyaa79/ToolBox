@@ -10,11 +10,12 @@ import * as netmonitor from "./netmonitor.js";
 import * as auth from "./auth.js";
 import { icon, kindOf, toolKind, catName } from "./icons.js";
 import { search, normalize } from "./search.js";
+import {findNeeds, toolsForNeed, searchWithNeeds} from './needs.js?v=discover-5';
 import { filePreview } from "./preview.js";
 import { structuredResult } from "./result-report.js?v=collections-8";
-import { revealResult } from "./result-scroll.js";
+import { revealResult, revealNeedResults } from "./result-scroll.js?v=polish-6";
 import { collectionSpec, buildCollectionRow, buildLinkedCollectionRow } from "./collection-input.js?v=collection-style-9";
-import {initPersonalTools, restoreSnapshot, resultActions, reportError} from './personal-tools.js';
+import {initPersonalTools, restoreSnapshot, resultActions, reportError} from './personal-tools.js?v=discover-5';
 
 const data = {
   manifest: [],
@@ -55,6 +56,7 @@ async function boot() {
   try {
     if (page === "home") await initHome();
     else if (page === "tool") await initTool();
+    else data.manifest = await registry.loadManifest();
   } catch (err) {
     console.error("[app] page error:", err);
     const box = document.getElementById(page === "home" ? "tool-list" : "tool-container");
@@ -127,13 +129,20 @@ async function initHome() {
   const list = document.getElementById("tool-list");
   const catFilters = document.getElementById("category-filters");
   const count = document.getElementById("tool-count");
-  const tagCloud = document.getElementById("tag-cloud");
   const quick = document.getElementById("quick-section");
+  const needsSection = document.getElementById('needs-section');
+  const needList = document.getElementById('need-list');
+  const needsMore = document.getElementById('needs-more');
+  const clearNeed = document.getElementById('clear-need');
 
   if (!searchInput || !list) return;
 
   let selectedCat = "";
   let query = "";
+  let selectedNeed = null;
+  let needsLimit = 6;
+  const initialNeed = new URLSearchParams(location.search).get('need');
+  const tasks = findNeeds(data.manifest);
 
   const priorities = ["date-converter", "unit-converter", "compress", "resize", "crop", "any-to-jpg", "image-info", "strip-metadata", "images-to-pdf", "pdf-merge", "pdf-split", "pdf-compress", "pdf-to-text", "txt-to-pdf", "word-count", "remove-duplicates-lines", "sort-lines", "reverse", "mp4-to-mp3", "video-compress", "mute", "trim", "audio-trim", "wav-to-mp3", "audio-info", "percentage-calculator", "age-calculator"];
   const priority = t => { const i = priorities.indexOf(t.slug); return i < 0 ? 999 : i; };
@@ -164,8 +173,6 @@ async function initHome() {
     });
   }
 
-  const suggestions = ["تبدیل وزن", "تبدیل تاریخ", "کم کردن حجم عکس", "شمارش کلمات"];
-  if (tagCloud) tagCloud.innerHTML = suggestions.map((tag) => `<button type="button" class="chip" data-tag="${ui.escapeAttr(tag)}">${ui.escapeHtml(tag)}</button>`).join("");
   let expanded = false;
   const popular = ["date-converter", "unit-converter", "compress", "percentage-calculator", "word-count", "images-to-pdf"];
   const resetSearch = document.getElementById("search-clear");
@@ -178,12 +185,24 @@ async function initHome() {
     const recent = history.getAll().map((h) => findToolForHistory(h)?.slug).filter(Boolean);
     const slugs = [...new Set([...favs, ...recent])].slice(0, 6);
     const tools = slugs.map((s) => registry.findToolBySlug(data.manifest, s)).filter(Boolean);
-    quick.hidden = !tools.length || !!selectedCat;
+    quick.hidden = !tools.length || !!selectedCat || !!normalize(query) || !!selectedNeed;
     quick.innerHTML = `<h2>دم دست شما</h2><div class="tool-grid">${tools.map((t) => toolCard(t, favs)).join("")}</div>`;
   };
 
   const main = document.querySelector("main");
   const fa = (n) => n.toLocaleString("fa-IR");
+
+  const renderNeeds = () => {
+    if (!needsSection || !needList) return;
+    const matches = query ? findNeeds(data.manifest, query) : tasks;
+    needsSection.hidden = !matches.length;
+    document.getElementById('needs-title').textContent = query ? 'کارهای مرتبط' : 'می‌خواهم…';
+    needList.innerHTML = matches.slice(0, needsLimit).map(task => `<a href="/?need=${encodeURIComponent(task.id)}" class="need-link" data-need="${ui.escapeAttr(task.id)}"${selectedNeed?.id === task.id ? ' aria-current="true"' : ''} aria-controls="tool-list">${ui.escapeHtml(task.title)}</a>`).join('');
+    needsMore.hidden = matches.length <= 6;
+    needsMore.querySelector('span').textContent = needsLimit >= matches.length ? 'نمایش کمتر' : 'نمایش بیشتر';
+    needsMore.setAttribute('aria-expanded', String(needsLimit > 6));
+    needsMore.classList.toggle('is-expanded', needsLimit >= matches.length);
+  };
 
   const render = () => {
     const favs = getFavorites();
@@ -196,12 +215,21 @@ async function initHome() {
       else listingSection.after(categorySection);
     }
     if (resetSearch) resetSearch.hidden = !query;
-    document.getElementById("listing-title").textContent = searching ? "نتیجهٔ جستجو" : selectedCat || (expanded ? "همهٔ ابزارها" : "کارهای روزمره");
-    main.classList.toggle("searching", searching);
+    document.getElementById("listing-title").textContent = selectedNeed?.title || (searching ? "نتیجهٔ جستجو" : selectedCat || (expanded ? "همهٔ ابزارها" : "کارهای روزمره"));
+    clearNeed.hidden = !selectedNeed;
+    main.classList.toggle("searching", searching || !!selectedNeed);
     renderQuick();
+    renderNeeds();
+
+    if (selectedNeed) {
+      const tools = toolsForNeed(data.manifest, selectedNeed.id);
+      count.textContent = `${fa(tools.length)} ابزار`;
+      list.innerHTML = toolGrid(tools, favs);
+      return;
+    }
 
     if (searching) {
-      const { found } = search(data.manifest, query, categoryOf);
+      const { found } = searchWithNeeds(data.manifest, query, categoryOf);
       count.textContent = `${fa(found.length)} نتیجه`;
       if (found.length) {
         list.innerHTML = toolGrid(found, favs);
@@ -243,10 +271,18 @@ async function initHome() {
     catFilters.querySelectorAll(".cat-card").forEach((c) => { c.classList.toggle("active", c.dataset.cat === name); c.setAttribute("aria-pressed", String(c.dataset.cat === name)); });
   };
 
-  const setQuery = (value) => {
+  const writeNeedURL = id => {
+    const url = new URL(location.href);
+    if (id) { url.searchParams.set('need', id); url.hash = ''; }
+    else url.searchParams.delete('need');
+    window.history.replaceState(window.history.state, '', url);
+  };
+
+  const setQuery = (value, {preserveNeed = false} = {}) => {
     query = value.trim();
+    selectedNeed = null; needsLimit = 6;
+    if (!preserveNeed) writeNeedURL(null);
     if (query && selectedCat) selectCategory("");
-    tagCloud?.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c.dataset.tag === query));
     render();
   };
 
@@ -255,12 +291,20 @@ async function initHome() {
     if (e.key === "Enter") { e.preventDefault(); document.getElementById("listing-title")?.scrollIntoView({block:"start"}); }
   });
 
-  tagCloud?.addEventListener("click", (e) => {
-    const btn = e.target.closest(".chip");
-    if (!btn) return;
-    searchInput.value = btn.classList.contains("active") ? "" : btn.dataset.tag;
-    setQuery(searchInput.value);
+  needList?.addEventListener('click', event => {
+    const link = event.target.closest('[data-need]');
+    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    selectedNeed = tasks.find(task => task.id === link.dataset.need);
+    selectCategory(''); expanded = false; render();
+    writeNeedURL(selectedNeed.id);
+    void revealNeedResults(list);
   });
+  needsMore?.addEventListener('click', () => {
+    const matches = query ? findNeeds(data.manifest, query) : tasks;
+    needsLimit = needsLimit >= matches.length ? 6 : Math.min(needsLimit + 6, matches.length); renderNeeds();
+  });
+  clearNeed?.addEventListener('click', () => { selectedNeed = null; writeNeedURL(null); render(); });
 
   catFilters.addEventListener("click", (e) => {
     const btn = e.target.closest(".cat-card");
@@ -280,9 +324,19 @@ async function initHome() {
   });
 
   expanded = location.hash === "#all";
-  setQuery(searchInput.value);
+  setQuery(searchInput.value, {preserveNeed: true});
+  if (initialNeed) {
+    selectedNeed = tasks.find(task => task.id === initialNeed) || null;
+    if (selectedNeed) { selectCategory(''); expanded = false; render(); void revealNeedResults(list); }
+  }
   if (expanded) count.closest(".home-section").scrollIntoView();
   if (new URLSearchParams(location.search).has("focus")) searchInput.focus();
+  window.addEventListener('hashchange', () => {
+    if (location.hash !== '#all') return;
+    writeNeedURL(null);
+    searchInput.value = ''; query = ''; selectedNeed = null; selectCategory(''); expanded = true; render();
+    document.getElementById('listing-title').scrollIntoView({block: 'start'});
+  });
 }
 
 // ============================================================
@@ -343,7 +397,7 @@ async function initTool() {
     return;
   }
   renderRelated();
-  initPersonalTools({tool, readInputs: collectCurrentInputs});
+  initPersonalTools({tool});
 
   // Chain URL params
   const params = new URLSearchParams(window.location.search);
@@ -362,7 +416,7 @@ async function initTool() {
       renderResult(saved.outputs, tool, saved.inputs);
       const notice = document.getElementById('snapshot-notice');
       notice.hidden = false;
-      notice.textContent = saved.shared ? 'نسخهٔ اشتراک‌گذاری‌شده: ورودی و خروجیِ زمان ساخت لینک نمایش داده می‌شود. برای ساخت نتیجهٔ تازه، ورودی‌ها را تغییر دهید و «دریافت نتیجه» را بزنید.' : 'نتیجهٔ دستورکار شما بازیابی شد.';
+      notice.textContent = 'نتیجهٔ اشتراک‌گذاری‌شده';
     }
   } catch (error) {
     const notice = document.getElementById('snapshot-notice'); notice.hidden = false;
@@ -510,16 +564,6 @@ function fillInputs(values, withFiles = false) {
   }
 }
 
-function collectCurrentInputs() {
-  return Object.fromEntries((data.tool.inputs || []).map(spec => {
-    const control = document.getElementById(`input-${spec.name}`);
-    if (!control) return [spec.name, null];
-    if (control.validateCollection) return [spec.name, control.validateCollection()];
-    if (spec.type === 'file') return [spec.name, spec.multiple ? [...control.files] : control.files[0] || null];
-    return [spec.name, spec.type === 'checkbox' ? control.checked : control.value];
-  }));
-}
-
 let resultUrls = [];
 
 function clearResult() {
@@ -528,7 +572,7 @@ function clearResult() {
   const panel = document.getElementById("output-panel");
   if (panel.hidden && !resultUrls.length) return;
   const notice = document.getElementById('snapshot-notice');
-  if (notice && !notice.hidden) notice.textContent = 'ورودی تغییر کرده است. برای دیدن نتیجهٔ تازه، «دریافت نتیجه» را بزنید. بازکردن دوبارهٔ لینک، نسخهٔ اصلی اشتراک را نمایش می‌دهد.';
+  if (notice && !notice.hidden) notice.hidden = true;
   panel.hidden = true;
   panel.querySelector(".panel-title .result-actions")?.remove();
   document.getElementById("tool-result").replaceChildren();

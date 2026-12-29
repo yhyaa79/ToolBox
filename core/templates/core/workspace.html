@@ -1,20 +1,18 @@
 {% extends "core/base.html" %}
 {% load static %}
-{% block title %}میز من | جعبه‌ابزار{% endblock %}
-{% block page %}workspace{% endblock %}
+{% block title %}{{ section_title }} | جعبه‌ابزار{% endblock %}
+{% block page %}{{ section }}{% endblock %}
+{% block body_attrs %}data-section="{{ section }}"{% endblock %}
+{% block site_footer %}{% endblock %}
 {% block content %}
-<section class="workspace-intro">
-  <p class="hero-eyebrow">جعبه‌ابزار، به روش شما</p>
-  <h1>میز من</h1>
-  <p>دفترچه‌ها، دستورکارهای ذخیره‌شده و ابزارهای آفلاین، یک‌جا.</p>
-  <p class="field-hint">دفترچه‌ها و دستورکارها فقط در همین مرورگر ذخیره می‌شوند. از آن‌ها پشتیبان بگیرید.</p>
-</section>
-<nav class="workspace-tabs" aria-label="بخش‌های میز من">
-  <a href="#notebooks" class="btn">دفترچه‌ها</a>
-  <a href="#recipes" class="btn">دستورکارها</a>
-  <a href="#shares" class="btn">اشتراک‌های من</a>
-  <a href="#offline" class="btn">همیشه همراه</a>
-</nav>
-<section id="workspace-content" class="workspace-content" aria-live="polite"></section>
+<div class="personal-page personal-{{ section }}">
+  <header class="personal-page-head">
+    <div class="personal-page-title"><h1>{{ section_title }}</h1></div>
+    <div id="page-actions" class="page-actions"></div>
+  </header>
+  <section id="workspace-content" class="workspace-content" aria-label="{{ section_title }}"></section>
+</div>
 {% endblock %}
-{% block scripts %}<script type="module" src="{% static 'js/core/workspace.js' %}"></script>{% endblock %}
+{% block scripts %}
+<script type="module" src="{% static 'js/core/workspace.js' %}?v=discover-5"></script>
+{% endblock %}

@@ -4,6 +4,7 @@
 
 {% block title %}جعبه‌ابزار آنلاین — تبدیل سریع در مرورگر{% endblock %}
 {% block page %}home{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/discovery.css' %}?v=polish-6">{% endblock %}
 
 {% block content %}
 <section class="hero">
@@ -15,9 +16,14 @@
     <svg class="ic search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input type="search" id="home-search" class="search-input" autocomplete="off"
            placeholder="مثلاً تبدیل وزن یا کم کردن حجم عکس" aria-label="جستجو در ابزارها" aria-describedby="search-hint" enterkeyhint="search">
-    <button type="button" id="search-clear" class="icon-btn search-clear" aria-label="پاک کردن جستجو" hidden>×</button>
+    <button type="button" id="search-clear" class="icon-btn search-clear" aria-label="پاک کردن جستجو" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
   </div>
-  <div id="tag-cloud" class="tag-cloud"></div>
+</section>
+
+<section id="needs-section" class="needs-section" aria-labelledby="needs-title" hidden>
+  <h2 id="needs-title">می‌خواهم…</h2>
+  <div id="need-list" class="need-grid"></div>
+  <button type="button" id="needs-more" class="needs-more" aria-controls="need-list" aria-expanded="false"><span>نمایش بیشتر</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
 </section>
 
 <section id="quick-section" class="home-section" hidden></section>
@@ -25,6 +31,7 @@
 <section class="home-section">
   <div class="section-head">
     <h2 id="listing-title">کارهای روزمره</h2>
+    <button type="button" id="clear-need" class="icon-btn clear-need" aria-label="بستن کار انتخاب‌شده" title="بازگشت" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     <span id="tool-count" class="tool-count" aria-live="polite"></span>
   </div>
   <div id="tool-list"><div class="loading"><span class="spinner"></span></div></div>
@@ -37,8 +44,4 @@
 </section>
 
 <section class="ad-slot ad-slot-mid" data-ad-slot="mid" aria-hidden="true"></section>
-{% endblock %}
-
-{% block scripts %}
-<script type="module" src="{% static 'js/core/app.js' %}?v=ui-3"></script>
 {% endblock %}
