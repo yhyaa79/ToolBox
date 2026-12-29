@@ -4,14 +4,17 @@
 const NOTE = "فقط جنبه راهنما دارد.";
 
 function calc(inputs) {
-  const raw = String(inputs.buys || "").trim();
+  const raw = String(inputs.buys || "").trim()
+    .replace(/[۰-۹]/g, c => String(c.charCodeAt(0) - 1776))
+    .replace(/[٠-٩]/g, c => String(c.charCodeAt(0) - 1632))
+    .replaceAll("٫", ".").replaceAll("٬", "");
   if (!raw) throw new Error("خریدها را وارد کنید");
   const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
   if (lines.length === 0) throw new Error("حداقل یک خرید لازم است");
   let totalCost = 0, totalUnits = 0;
   for (const line of lines) {
-    const parts = line.split(/[,\s]+/).map(Number);
-    if (parts.length < 2 || !Number.isFinite(parts[0]) || !Number.isFinite(parts[1])) {
+    const parts = line.split(/[,،\s]+/).map(Number);
+    if (parts.length !== 2 || !Number.isFinite(parts[0]) || !Number.isFinite(parts[1])) {
       throw new Error(`خط نامعتبر: «${line}» — قالب: قیمت مقدار`);
     }
     const [price, amount] = parts;
@@ -20,6 +23,7 @@ function calc(inputs) {
     totalCost += price * amount;
     totalUnits += amount;
   }
+  if (!Number.isFinite(totalCost) || !Number.isFinite(totalUnits)) throw new Error("مقادیر خارج از محدودهٔ محاسبه هستند");
   if (totalUnits <= 0) throw new Error("مجموع واحد باید مثبت باشد");
   return {
     total_invested: totalCost,
@@ -33,13 +37,13 @@ export default {
   id: "calculator.crypto.dca",
   slug: "dca-calculator",
   title: "میانگین هزینه خرید (DCA)",
-  description: "محاسبه میانگین قیمت خرید از چند خرید. هر خط: «قیمت مقدار». فقط جنبه راهنما دارد.",
+  description: "محاسبه میانگین قیمت خرید با افزودن قیمت و مقدار هر خرید. فقط جنبه راهنما دارد.",
   category: "calculator/crypto",
   tags: ["DCA", "میانگین", "خرید پله‌ای", "کریپتو"],
   inputs: [
     {
       name: "buys", type: "textarea",
-      label: "خریدها (هر خط: قیمت مقدار)", required: true,
+      label: "خریدها", required: true,
     },
   ],
   outputs: [

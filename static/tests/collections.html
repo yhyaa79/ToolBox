@@ -1,0 +1,66 @@
+<!doctype html><meta charset="utf-8"><title>Collection UI checks</title>
+<h1>Collection UI checks</h1><pre id="status">Running…</pre><div id="fixture"></div>
+<script type="module">
+import {collectionSpecs} from '../js/core/collection-specs.js?v=collections-8';
+import {buildCollectionRow, buildLinkedCollectionRow} from '../js/core/collection-input.js?v=collection-style-9';
+import {importTool,loadManifest} from '../js/core/registry.js';
+import {structuredResult} from '../js/core/result-report.js?v=collections-8';
+const manifest=await loadManifest();
+const fixture=document.getElementById('fixture');
+const failures=[];let passed=0;
+const check=(condition,message)=>{if(!condition)throw Error(message);};
+for(const [slug,configs] of Object.entries(collectionSpecs)){
+ try{
+  const tool=await importTool(manifest.find(t=>t.slug===slug));
+  fixture.replaceChildren();
+  const linked=tool.inputs.filter(s=>configs[s.name]?.format==='numbers');
+  for(const spec of tool.inputs){
+   if(!configs[spec.name])continue;
+   if(linked.length>1&&linked.includes(spec)){
+    if(spec===linked[0])fixture.appendChild(buildLinkedCollectionRow(linked,configs));
+   }else fixture.appendChild(buildCollectionRow(spec,configs[spec.name]));
+  }
+  const inputs={...tool.examples[0].inputs};
+  for(const name of Object.keys(configs))document.getElementById('input-'+name).value=inputs[name];
+  for(const name of Object.keys(configs))inputs[name]=document.getElementById('input-'+name).validateCollection();
+  check(JSON.stringify(await tool.compute(inputs))===JSON.stringify(await tool.compute(tool.examples[0].inputs)),'DOM serialization changed result');
+  for(const label of fixture.querySelectorAll('label'))check(document.getElementById(label.htmlFor),'label without input');
+  fixture.querySelectorAll('.collection-field').forEach(row=>row.resetCollection());
+  check([...fixture.querySelectorAll('input[type="text"]')].every(el=>el.value===''),'reset left data behind');
+  passed++;
+ }catch(error){failures.push(slug+': '+error.message);}
+}
+try{
+ const tool=await importTool(manifest.find(t=>t.slug==='dca-calculator'));
+ fixture.replaceChildren(buildCollectionRow(tool.inputs[0],collectionSpecs[tool.slug].buys));
+ const row=fixture.firstChild,bridge=document.getElementById('input-buys');
+ let changes=0;fixture.addEventListener('input',()=>changes++);
+ bridge.value='100 10\n200 5';
+ const list=row.querySelector('.collection-list');
+ list.lastElementChild.click();
+ check(row.querySelectorAll('.collection-entry').length===3,'add failed');
+ check(changes>0,'add did not invalidate old result');
+ let rejected=false;try{bridge.validateCollection();}catch{rejected=true;}
+ check(rejected,'blank row became zero');
+ row.querySelectorAll('.collection-remove')[2].click();
+ check(bridge.validateCollection()==='100 10\n200 5','delete changed surviving values');
+ row.querySelectorAll('.collection-remove')[1].click();row.querySelector('.collection-remove').click();
+ check(bridge.value==='','last row could not be removed');
+ list.lastElementChild.click();
+ check(row.querySelectorAll('.collection-entry').length===1,'cannot add after emptying');
+ passed++;
+}catch(error){failures.push('row lifecycle: '+error.message);}
+try {
+ const report=structuredResult('{"subtotal":250,"discount":25,"tax":22.5,"total":247.5}',{category:'business/operations'});
+ fixture.replaceChildren(report);
+ check(report.querySelectorAll('dt').length===4,'missing result labels');
+ check(report.textContent.includes('جمع اقلام')&&report.textContent.includes('۲۴۷٫۵'),'report is not localized');
+ check(structuredResult('{"total":1}',{category:'data/transform'})===null,'source JSON was reformatted');
+ const table=structuredResult('[{"name":"<script>bad<\/script>","score":2}]',{category:'analysis/advanced'});
+ check(table.querySelectorAll('tbody tr').length===1&&!table.querySelector('script'),'table or escaping failed');
+ check(structuredResult('plain text',{category:'engineering/lab'})===null,'plain text report changed');
+ passed++;
+}catch(error){failures.push('structured report: '+error.message);}
+fixture.remove();
+document.getElementById('status').textContent=JSON.stringify({passed,failures},null,2);
+</script>

@@ -38,6 +38,8 @@ class ToolDirectoryTests(SimpleTestCase):
             self.assertEqual(manifest['manifest_version'], 3)
             self.assertIn(manifest['action']['default_popup'], archive.namelist())
             self.assertNotIn('host_permissions', manifest)
+            for dependency in ('collection-input.js', 'collection-specs.js', 'result-scroll.js', 'result-report.js'):
+                self.assertIn('static/js/core/' + dependency, archive.namelist())
             catalog = json.loads(archive.read('static/js/tools/manifest.json'))['tools']
             self.assertEqual(catalog[0]['slug'], 'aspect-ratio')
             self.assertIn('scientific-calculator', {tool['slug'] for tool in catalog})

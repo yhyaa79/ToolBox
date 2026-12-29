@@ -54,7 +54,7 @@ export function findCompatibleTools(manifest, producedTypes, excludeSlug) {
 
 export async function importTool(meta) {
   // Module path in manifest is relative to /static/
-  const url = `/static/${meta.module}`;
+  const url = `/static/${meta.module}?v=collections-8`;
   const mod = await import(/* @vite-ignore */ url);
   const tool = Array.isArray(mod.default) ? findToolBySlug(mod.default, meta.slug) : mod.default;
   if (!tool) throw new Error("ابزار در ماژول پیدا نشد");

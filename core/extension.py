@@ -22,6 +22,8 @@ ASSETS = (
     "extension/icon16.png", "extension/icon32.png", "extension/icon48.png",
     "extension/icon128.png",
     "js/core/app.js", "js/core/registry.js", "js/core/ui.js",
+    "js/core/collection-input.js", "js/core/collection-specs.js",
+    "js/core/result-scroll.js", "js/core/result-report.js",
     "js/core/icons.js", "js/core/search.js", "js/core/preview.js",
     "js/core/storage.js", "js/core/history.js", "js/core/chain.js",
     "js/core/auth.js", "js/core/netmonitor.js",

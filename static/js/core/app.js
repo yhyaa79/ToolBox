@@ -1,7 +1,7 @@
 // path: static/js/core/app.js
 // Bootstrap. Handles home page listing and tool page form + result + chain + history.
 
-import * as registry from "./registry.js";
+import * as registry from "./registry.js?v=collections-8";
 import * as ui from "./ui.js";
 import * as storage from "./storage.js";
 import * as history from "./history.js";
@@ -11,7 +11,9 @@ import * as auth from "./auth.js";
 import { icon, kindOf, toolKind, catName } from "./icons.js";
 import { search, normalize } from "./search.js";
 import { filePreview } from "./preview.js";
+import { structuredResult } from "./result-report.js?v=collections-8";
 import { revealResult } from "./result-scroll.js";
+import { collectionSpec, buildCollectionRow, buildLinkedCollectionRow } from "./collection-input.js?v=collection-style-9";
 
 const data = {
   manifest: [],
@@ -367,7 +369,13 @@ function renderToolForm(tool) {
   advanced.innerHTML = '<summary>تنظیمات بیشتر <small>اختیاری</small></summary>';
   const extraFields = document.createElement("div");
   extraFields.className = "advanced-fields";
+  const linked = inputs.filter(spec => collectionSpec(tool, spec)?.format === "numbers");
   for (const spec of inputs) {
+    if (linked.length > 1 && linked.includes(spec)) {
+      if (spec === linked[0]) form.appendChild(buildLinkedCollectionRow(linked,
+        Object.assign(Object.fromEntries(linked.map(s => [s.name, collectionSpec(tool, s)])), {title: tool.title})));
+      continue;
+    }
     (spec.advanced ? extraFields : form).appendChild(buildInputRow(spec));
   }
   if (extraFields.children.length) {
@@ -416,7 +424,10 @@ function renderToolForm(tool) {
     }
   };
   form.addEventListener("change", syncFields);
-  form.addEventListener("reset", () => queueMicrotask(syncFields));
+  form.addEventListener("reset", () => {
+    form.querySelectorAll(".collection-field").forEach(row => row.resetCollection());
+    queueMicrotask(syncFields);
+  });
   syncFields();
   const pair = inputs.find(spec => spec.swapWith);
   if (pair) addSwapButton(form, pair.name, pair.swapWith);
@@ -462,7 +473,13 @@ function fillInputs(values) {
     const v = values?.[spec.name];
     if (!el || spec.type === "file" || v === undefined || v === null) continue;
     if (spec.type === "checkbox") el.checked = !!v;
-    else el.value = v;
+    else {
+      try { el.value = v; }
+      catch (error) {
+        if (!el.validateCollection) throw error;
+        showFieldError(spec.name, "بازیابی این ورودی ممکن نشد؛ مقادیر را دوباره وارد کنید");
+      }
+    }
   }
 }
 
@@ -502,6 +519,8 @@ function renderRelated() {
 }
 
 function buildInputRow(spec) {
+  const collection = collectionSpec(data.tool, spec);
+  if (collection) return buildCollectionRow(spec, collection);
   const row = document.createElement("div");
   row.className = "form-row";
   row.dataset.inputName = spec.name;
@@ -794,12 +813,16 @@ async function runCompute() {
 
   const inputs = {};
   const errors = [];
+  clearErrors();
 
   for (const spec of tool.inputs || []) {
     const el = document.querySelector(`#input-${spec.name}`);
     if (!el || el.disabled) continue;
     let value;
-    if (spec.type === "file") {
+    if (el.validateCollection) {
+      try { value = el.validateCollection(); }
+      catch (error) { errors.push({ name: spec.name, message: error.message }); continue; }
+    } else if (spec.type === "file") {
       value = spec.multiple ? Array.from(el.files) : (el.files[0] || null);
     } else if (spec.type === "checkbox") {
       value = el.checked;
@@ -826,7 +849,6 @@ async function runCompute() {
     inputs[spec.name] = value;
   }
 
-  clearErrors();
   if (errors.length) {
     for (const e of errors) showFieldError(e.name, e.message);
     const first = document.getElementById(`input-${errors[0].name}`);
@@ -900,6 +922,7 @@ function renderResult(outputs, tool) {
   details.innerHTML = '<summary>جزئیات فایل</summary>';
   const numericResults = !fileResult && (tool.outputs || []).filter(spec => typeof outputs?.[spec.name] === "number").length > 1;
   container.classList.toggle("numeric-results", numericResults);
+  container.classList.toggle("multiple-results", !fileResult && (tool.outputs || []).filter(spec => outputs?.[spec.name] != null).length > 1);
 
   const visibleOutputs = (tool.outputs || []).filter(spec => outputs?.[spec.name] != null);
   for (const spec of visibleOutputs) {
@@ -907,6 +930,7 @@ function renderResult(outputs, tool) {
     const card = document.createElement("div");
     card.className = "result-card";
     if (typeof val === "number") card.classList.add("numeric-card");
+    if (typeof val === "number" || (typeof val === "string" && !val.includes("\n") && val.length < 160)) card.classList.add("scalar-card");
 
     const label = document.createElement("div");
     label.className = "result-label";
@@ -942,10 +966,12 @@ function renderResult(outputs, tool) {
       card.appendChild(p);
     } else {
       const text = typeof val === "object" ? JSON.stringify(val, null, 2) : String(val);
-      const pre = document.createElement("pre");
-      pre.className = "result-value";
-      pre.textContent = displayResult(val, spec, tool);
-      pre.dir = "rtl";
+      const report = structuredResult(val, tool);
+      const pre = report || document.createElement("pre");
+      pre.classList.add("result-value");
+      if (!report) pre.textContent = displayResult(val, spec, tool);
+      pre.dir = report ? "rtl" : typeof val === "object" ||
+        (typeof val === "string" && /^[\s]*[\[{]/.test(val)) ? "ltr" : "auto";
       card.appendChild(pre);
 
       const row = document.createElement("div");
@@ -967,7 +993,7 @@ function renderResult(outputs, tool) {
         document.querySelector("#output-panel .panel-title").appendChild(row);
       } else {
         const head = document.createElement("div");
-        head.className = "field-head";
+        head.className = "result-head";
         head.append(label, row);
         card.prepend(head);
       }

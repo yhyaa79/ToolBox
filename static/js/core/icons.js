@@ -2,6 +2,7 @@
 // آیکون‌های SVG داخلی (بدون وابستگی خارجی، سازگار با CSP)
 
 const P = {
+  plus: '<path d="M12 5v14M5 12h14"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
   text: '<path d="M4 6h16M4 12h16M4 18h10"/>',
   image: '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/>',
