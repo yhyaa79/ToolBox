@@ -1,8 +1,8 @@
 # path: core/models.py
 """Models for core app.
 
-Per section 8 of the shared spec: only HistoryEntry exists here.
-No transformation logic lives in models. Files are never stored server-side.
+History stores metadata; SharedSnapshot stores explicitly published content.
+No transformation logic lives in models. Ordinary tool execution stays local.
 """
 from django.conf import settings
 from django.db import models
@@ -32,3 +32,13 @@ class HistoryEntry(models.Model):
 
     def __str__(self):
         return f"{self.user} · {self.tool_id} · {self.created_at:%Y-%m-%d %H:%M}"
+
+
+class SharedSnapshot(models.Model):
+    """An explicitly published snapshot, never an implicit processing upload."""
+    token = models.CharField(max_length=48, unique=True)
+    delete_token = models.CharField(max_length=64)
+    tool_slug = models.SlugField(max_length=200)
+    payload = models.JSONField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField(db_index=True)

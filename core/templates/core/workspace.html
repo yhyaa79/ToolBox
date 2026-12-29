@@ -1,0 +1,20 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}میز من | جعبه‌ابزار{% endblock %}
+{% block page %}workspace{% endblock %}
+{% block content %}
+<section class="workspace-intro">
+  <p class="hero-eyebrow">جعبه‌ابزار، به روش شما</p>
+  <h1>میز من</h1>
+  <p>دفترچه‌ها، دستورکارهای ذخیره‌شده و ابزارهای آفلاین، یک‌جا.</p>
+  <p class="field-hint">دفترچه‌ها و دستورکارها فقط در همین مرورگر ذخیره می‌شوند. از آن‌ها پشتیبان بگیرید.</p>
+</section>
+<nav class="workspace-tabs" aria-label="بخش‌های میز من">
+  <a href="#notebooks" class="btn">دفترچه‌ها</a>
+  <a href="#recipes" class="btn">دستورکارها</a>
+  <a href="#shares" class="btn">اشتراک‌های من</a>
+  <a href="#offline" class="btn">همیشه همراه</a>
+</nav>
+<section id="workspace-content" class="workspace-content" aria-live="polite"></section>
+{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'js/core/workspace.js' %}"></script>{% endblock %}

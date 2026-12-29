@@ -1,7 +1,7 @@
 // path: static/js/core/netmonitor.js
 // Monitors outgoing network bytes. Patches fetch and XMLHttpRequest.
 // Categorises requests: "user" = contains user data, "meta" = metadata/API.
-// Since server never receives user file bytes in local tools, "user" bytes stay 0.
+// Ordinary tool execution is local. Explicit snapshot publication counts as user data.
 
 const state = {
   userBytes: 0,
@@ -16,6 +16,7 @@ function isMetaRequest(url) {
   // API calls and static assets count as metadata, not user data.
   try {
     const u = new URL(url, window.location.origin);
+    if (u.pathname.startsWith('/api/shares/')) return false;
     if (u.pathname.startsWith("/api/")) return true;
     if (u.pathname.startsWith("/static/")) return true;
     if (u.pathname === "/" || u.pathname.startsWith("/tool/") || u.pathname.startsWith("/privacy/"))
@@ -127,7 +128,7 @@ export function renderIndicator() {
   state.indicatorEl = el;
   el.innerHTML = `
     <details>
-      <summary>🔒 فایل شما آپلود نمی‌شود</summary>
+      <summary>🔒 پردازش محلی؛ ارسال فقط با اشتراک صریح</summary>
       <div class="privacy-details">
         <span>از فایل شما ارسال شده: <span class="sent-bytes">۰ بایت</span></span>
         <span class="meta-bytes">متادیتا/API: ۰ بایت · ۰ درخواست</span>

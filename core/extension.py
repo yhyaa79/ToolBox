@@ -27,6 +27,7 @@ ASSETS = (
     "js/core/icons.js", "js/core/search.js", "js/core/preview.js",
     "js/core/storage.js", "js/core/history.js", "js/core/chain.js",
     "js/core/auth.js", "js/core/netmonitor.js",
+    "js/core/personal-tools.js", "js/core/personal-store.js", "js/core/snapshot.js",
     "js/tools/file/_helpers.js", "js/tools/image/_helpers.js",
     "js/tools/image/_crop_ui.js", "js/tools/text/_helpers.js",
     "js/tools/unit/_base.js", "js/tools/unit/_factors.js",

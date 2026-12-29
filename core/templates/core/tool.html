@@ -5,6 +5,7 @@
 {% block title %}{{ tool.title }} | جعبه‌ابزار{% endblock %}
 {% block page %}tool{% endblock %}
 {% block body_attrs %}data-tool-slug="{{ tool.slug }}"{% endblock %}
+{% block extra_head %}{% if request.GET.share %}<meta name="robots" content="noindex,nofollow,noarchive">{% endif %}{% endblock %}
 {% block site_header %}{% endblock %}
 {% block site_footer %}{% endblock %}
 
@@ -33,6 +34,8 @@
     {% endif %}
   </div>
 
+  <div id="personal-tool-actions" class="personal-tool-actions" aria-label="ذخیره و اشتراک ابزار"></div>
+  <p id="snapshot-notice" class="snapshot-notice" role="status" hidden></p>
   <div id="chain-bar" class="chain-bar" hidden></div>
 
   <section id="tool-container">
@@ -58,5 +61,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script type="module" src="{% static 'js/core/app.js' %}?v=collection-style-9"></script>
+<script type="module" src="{% static 'js/core/app.js' %}?v=personal-1"></script>
 {% endblock %}

@@ -72,9 +72,10 @@ export function filePreview(file, url) {
     media.onerror = cantShow;
     media.src = url;
     stage.append(media);
-  } else if (kind === "pdf") {
+  } else if (kind === "pdf" && file.type === 'application/pdf') {
     const frame = el("iframe");
     frame.title = name;
+    frame.setAttribute('sandbox', '');
     frame.src = url;
     const open = el("a", "icon-btn", icon("expand"));
     open.dataset.tip = "تمام‌صفحه";

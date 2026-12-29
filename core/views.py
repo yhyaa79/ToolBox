@@ -48,6 +48,11 @@ def home(request):
 
 
 @ensure_csrf_cookie
+def workspace(request):
+    return render(request, "core/workspace.html", {"page": "workspace"})
+
+
+@ensure_csrf_cookie
 def tool_page(request, slug):
     manifest = _read_manifest()
     tool = next((t for t in manifest if t.get("slug") == slug), None)

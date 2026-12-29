@@ -98,7 +98,7 @@ export function createProgressBox(message = "در حال پردازش...") {
     "padding:12px; background:var(--bg-muted); border-radius:8px; margin-bottom:12px;";
   box.innerHTML = `<div class="fp-status" style="font-weight:500">${message}</div>
     <div style="margin-top:6px; font-size:.85em; color:var(--text-muted);">
-      فایل شما در مرورگر پردازش می‌شود و هرگز آپلود نمی‌شود.
+      پردازش این فایل در مرورگر انجام می‌شود؛ انتشار نتیجه فقط با تأیید اشتراک شماست.
     </div>`;
   container.prepend(box);
   return {

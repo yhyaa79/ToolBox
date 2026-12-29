@@ -14,6 +14,7 @@ import { filePreview } from "./preview.js";
 import { structuredResult } from "./result-report.js?v=collections-8";
 import { revealResult } from "./result-scroll.js";
 import { collectionSpec, buildCollectionRow, buildLinkedCollectionRow } from "./collection-input.js?v=collection-style-9";
+import {initPersonalTools, restoreSnapshot, resultActions, reportError} from './personal-tools.js';
 
 const data = {
   manifest: [],
@@ -342,6 +343,7 @@ async function initTool() {
     return;
   }
   renderRelated();
+  initPersonalTools({tool, readInputs: collectCurrentInputs});
 
   // Chain URL params
   const params = new URLSearchParams(window.location.search);
@@ -349,6 +351,23 @@ async function initTool() {
   if (from) await handleChainIncoming(params);
   if (from || window.history.state?.transferred) renderChainBar();
   if (params.get("h")) restoreFromHistory();
+
+  try {
+    const saved = await restoreSnapshot(slug);
+    if (saved) {
+      fillInputs(saved.inputs, true);
+      // Rebuild dependent selects/visibility, then restore values a second time.
+      document.getElementById('tool-form').dispatchEvent(new Event('change', {bubbles: true}));
+      fillInputs(saved.inputs, true);
+      renderResult(saved.outputs, tool, saved.inputs);
+      const notice = document.getElementById('snapshot-notice');
+      notice.hidden = false;
+      notice.textContent = saved.shared ? 'نسخهٔ اشتراک‌گذاری‌شده: ورودی و خروجیِ زمان ساخت لینک نمایش داده می‌شود. برای ساخت نتیجهٔ تازه، ورودی‌ها را تغییر دهید و «دریافت نتیجه» را بزنید.' : 'نتیجهٔ دستورکار شما بازیابی شد.';
+    }
+  } catch (error) {
+    const notice = document.getElementById('snapshot-notice'); notice.hidden = false;
+    notice.textContent = `بازیابی محتوا انجام نشد: ${error.message || 'برای دریافت اشتراک به اینترنت وصل شوید'}`;
+  }
 
   // Self-test
   if (params.get("selftest") === "1") {
@@ -467,11 +486,19 @@ function renderToolForm(tool) {
   });
 }
 
-function fillInputs(values) {
+function fillInputs(values, withFiles = false) {
   for (const spec of data.tool.inputs || []) {
     const el = document.getElementById(`input-${spec.name}`);
     const v = values?.[spec.name];
-    if (!el || spec.type === "file" || v === undefined || v === null) continue;
+    if (!el || v === undefined || v === null) continue;
+    if (spec.type === 'file') {
+      if (withFiles) {
+        const files = [v].flat().filter(x => x instanceof File);
+        const transfer = new DataTransfer(); files.forEach(file => transfer.items.add(file));
+        el.files = transfer.files; el.dispatchEvent(new Event('change', {bubbles: true}));
+      }
+      continue;
+    }
     if (spec.type === "checkbox") el.checked = !!v;
     else {
       try { el.value = v; }
@@ -483,12 +510,25 @@ function fillInputs(values) {
   }
 }
 
+function collectCurrentInputs() {
+  return Object.fromEntries((data.tool.inputs || []).map(spec => {
+    const control = document.getElementById(`input-${spec.name}`);
+    if (!control) return [spec.name, null];
+    if (control.validateCollection) return [spec.name, control.validateCollection()];
+    if (spec.type === 'file') return [spec.name, spec.multiple ? [...control.files] : control.files[0] || null];
+    return [spec.name, spec.type === 'checkbox' ? control.checked : control.value];
+  }));
+}
+
 let resultUrls = [];
 
 function clearResult() {
+  document.getElementById('personal-result-actions')?.remove();
   document.getElementById("compute-feedback").textContent = "";
   const panel = document.getElementById("output-panel");
   if (panel.hidden && !resultUrls.length) return;
+  const notice = document.getElementById('snapshot-notice');
+  if (notice && !notice.hidden) notice.textContent = 'ورودی تغییر کرده است. برای دیدن نتیجهٔ تازه، «دریافت نتیجه» را بزنید. بازکردن دوبارهٔ لینک، نسخهٔ اصلی اشتراک را نمایش می‌دهد.';
   panel.hidden = true;
   panel.querySelector(".panel-title .result-actions")?.remove();
   document.getElementById("tool-result").replaceChildren();
@@ -885,7 +925,7 @@ async function runCompute() {
     return;
   }
   feedback.textContent = "";
-  renderResult(outputs, tool);
+  renderResult(outputs, tool, inputs);
   void revealResult(document.getElementById("output-panel"));
   if (!inExtension) await recordHistory(inputs, outputs);
 }
@@ -914,7 +954,7 @@ function displayResult(value, spec, tool) {
   return value;
 }
 
-function renderResult(outputs, tool) {
+function renderResult(outputs, tool, inputs = {}) {
   const container = document.getElementById("tool-result");
   const fileResult = Object.values(outputs || {}).some(v => v instanceof Blob || (Array.isArray(v) && v.some(x => x instanceof Blob)));
   const details = document.createElement("details");
@@ -1006,6 +1046,7 @@ function renderResult(outputs, tool) {
     for (const action of document.querySelectorAll("#output-panel [data-tip]")) action.title = action.dataset.tip;
   }
   document.getElementById("output-panel").hidden = false;
+  if (!inExtension) resultActions({tool, inputs, outputs});
 }
 
 function addTransferAction(actions, value) {
